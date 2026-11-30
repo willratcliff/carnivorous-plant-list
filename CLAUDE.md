@@ -19,7 +19,8 @@ This project is regularly updated via Claude Code. Common tasks include:
 - **Committing and pushing** — commit via Claude Code, push via GitHub Desktop
 
 Other pages: `care.html` (care guide), `dormancy.html` (dormancy essay), `nutricote.html`
-(trap-feeding method). The Reviews and Trading pages were removed in September 2026.
+(trap-feeding method), `game/index.html` (Phamcliff Farm Stand, a farm game, at phamcliff.com/game).
+The Reviews and Trading pages were removed in September 2026.
 
 After changes are committed, the user pushes via **GitHub Desktop**.
 GitHub Pages redeploys automatically within ~30 seconds of a push.
@@ -33,6 +34,9 @@ plants.js         — ALL inventory data lives here (edit this to update the sit
 sales.js          — time-boxed promotions, discount codes, and the EXPERIMENT toggle
 apps-script.gs    — Google Apps Script the cart posts to (emails + experiment sheet); redeploy after edits
 experiment/       — flytrap citizen-science tracker (README + gitignored participants.csv)
+game/index.html   — Phamcliff Farm Stand game (phamcliff.com/game); site header/nav/footer wrap a self-contained
+                    #hh-game block (its own CSS, JS and localStorage save). Links use ../ paths. No shipping or
+                    sale banners on this page, so sales.js is not loaded. Nav on every page links to game/.
 images/           — full-size plant photos (JPG, 1200px wide) used in the detail modal
 images/thumbs/    — 700px card thumbnails, same filenames (regenerate when adding a photo)
 CLAUDE.md         — this file
