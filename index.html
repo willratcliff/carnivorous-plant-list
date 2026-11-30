@@ -435,14 +435,14 @@
       <div class="cart-pause" id="cart-shipping-pause" style="display:none;">
         <label class="cart-pause-label">
           <input type="checkbox" id="cart-pause-chk">
-          <span><strong>Shipping pause, Nov 23&ndash;27.</strong> I understand that all orders placed between Nov 21 and Nov 29 will ship on <strong>November 30</strong>.</span>
+          <span><strong>Winter shipping: Mondays only.</strong> So plants don&rsquo;t sit in a cold warehouse over the weekend, I only ship on Mondays this winter. I understand my order will ship <strong>the following Monday morning</strong>.</span>
         </label>
       </div>
       <button id="cart-email-btn" class="cart-email-btn">Send Order</button>
     </div>
   </div>
 
-  <script src="sales.js?v=7"></script>
+  <script src="sales.js?v=8"></script>
   <script src="plants.js?v=5"></script>
   <script>
     (function () {
@@ -1710,7 +1710,7 @@
         if (pauseAgreed && !pauseChk.checked) {
           pauseBlock.classList.add('needs-check');
           pauseBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          alert('Please check the box confirming you understand the Nov 23\u201327 shipping pause: orders placed Nov 21\u201329 ship on November 30.');
+          alert('Please check the box confirming you understand that winter orders ship the following Monday morning.');
           return;
         }
         var t = calcTotals();
@@ -1772,7 +1772,7 @@
         if (t.rewardSub >= 50) rewardLines.push('• Free small flytrap/ping: ' + rewardFlytrapChoice);
         if (t.free)          rewardLines.push('• Free shipping');
         if (rewardLines.length) body += '\n\n──────────────────\nOrder Rewards:\n' + rewardLines.join('\n');
-        if (pauseAgreed) body += '\n\n──────────────────\nShipping Pause Acknowledged: Customer agreed that, because of the Nov 23\u201327 shipping pause, this order will ship on November 30.';
+        if (pauseAgreed) body += '\n\n──────────────────\nWinter Shipping Acknowledged: Customer agreed that, because winter orders ship on Mondays only, this order will ship the following Monday morning.';
         var comments = cartComments.value.trim();
         if (comments) body += '\n\n──────────────────\nNotes:\n' + comments;
 

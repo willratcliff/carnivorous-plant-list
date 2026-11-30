@@ -58,10 +58,12 @@ window.FROST_BONUS = {
 // The wording is static HTML (#cart-shipping-pause in index.html); change it
 // there if the dates change. Set `active` to false (or let `ends` pass) to
 // take it down. Thanksgiving 2026: pause Nov 23-27, orders Nov 21-29 ship Nov 30.
+// Winter 2026-27 (from Nov 29): Mondays-only shipping; customer ticks that the
+// order ships the following Monday morning. No end date yet (ends: null).
 window.SHIPPING_PAUSE = {
   active: true,
-  starts: '2026-11-21T00:00:00-05:00',
-  ends:   '2026-11-29T23:59:59-05:00',
+  starts: '2026-11-29T00:00:00-05:00',
+  ends:   null,
 };
 
 // ── Helpers consumed by the cart and card-rendering code ────────────

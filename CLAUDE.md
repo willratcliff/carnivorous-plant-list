@@ -151,10 +151,12 @@ Both live in `sales.js`. Codes are SHA-256 hashes in `window.DISCOUNT_CODES`
 A required checkbox just above Send Order (`#cart-shipping-pause` in `index.html`) while a shipping
 pause is on. Not a banner. Driven by `window.SHIPPING_PAUSE` in `sales.js` (`active`, `starts`, `ends`);
 outside the window the box is hidden and not required. The wording is static HTML; edit it there when
-the dates change. Send Order is blocked until it is ticked, and the order email gains a
-`Shipping Pause Acknowledged:` section (before Notes). Nov 2026: pause Nov 23-27, orders Nov 21-29
-ship Nov 30 (box shows Nov 21 00:00 ET to Nov 29 11:59 PM ET). Bump the `sales.js?v=` number in
-`index.html` when editing `sales.js`. To remove: set `active: false`.
+the dates change. Send Order is blocked until it is ticked, and the order email gains an
+acknowledgement section (before Notes). Nov 2026: pause Nov 23-27, orders Nov 21-29 ship Nov 30.
+**Winter 2026-27 (from Nov 29):** the same box now reads "Winter shipping: Mondays only ... my order
+will ship the following Monday morning", and the email section is `Winter Shipping Acknowledged:`.
+`ends: null` (no end date yet); set `ends` or `active: false` when Monday-only shipping stops.
+Bump the `sales.js?v=` number in `index.html` when editing `sales.js`.
 
 ## Flytrap Citizen-Science Bonus
 
