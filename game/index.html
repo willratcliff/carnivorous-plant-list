@@ -16,9 +16,9 @@
     footer { margin-top: 24px; }
     /* The game has its own sticky bar. On short landscape phones, let the site header
        scroll away so the farm gets the whole screen (the game sizes itself to fit). */
-    @media (orientation: landscape) and (max-height: 500px) {
-      .site-header { position: relative; }
-    }
+    /* Only the game's own bar stays pinned on this page: two pinned bars made phone scrolling jumpy. */
+    .site-header { position: relative; }
+    html { scroll-behavior: auto; }
   </style>
 </head>
 <body>
@@ -276,8 +276,8 @@
 #hh-game .topgrid>.counts b{font-size:14px}
 #hh-game .topgrid>.money{font-size:22px}
 #hh-game .topgrid>#note{margin:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#hh-game .wrap>div>.stage,#hh-game #gbody>.stage,#hh-game #bbody>.stage,#hh-game #ebody>.stage{max-width:calc((100vh - var(--hhoff,60px) - 16px)*2.5);max-width:calc((100dvh - var(--hhoff,60px) - 16px)*2.5);margin-left:auto;margin-right:auto}
-#hh-game .ftstage{max-width:calc((100vh - var(--hhoff,60px) - 16px)*1.78);max-width:calc((100dvh - var(--hhoff,60px) - 16px)*1.78);margin-left:auto;margin-right:auto}
+#hh-game .wrap>div>.stage,#hh-game #gbody>.stage,#hh-game #bbody>.stage,#hh-game #ebody>.stage{max-width:calc((100vh - var(--hhoff,60px) - 16px)*2.5);max-width:calc((100svh - var(--hhoff,60px) - 16px)*2.5);margin-left:auto;margin-right:auto}
+#hh-game .ftstage{max-width:calc((100vh - var(--hhoff,60px) - 16px)*1.78);max-width:calc((100svh - var(--hhoff,60px) - 16px)*1.78);margin-left:auto;margin-right:auto}
 #hh-game .fthud,#hh-game .ftmeter{max-width:none}
 }
 #hh-game #escene{display:block;width:100%;height:auto}
@@ -316,13 +316,47 @@
 #hh-game section{padding:0;border:0;background:none}
 #hh-game .card,#hh-game .up,#hh-game .grid,#hh-game .ups,#hh-game .stage,#hh-game .wheel{margin-left:0;margin-right:0}#hh-game .card,#hh-game .up{margin-top:0;margin-bottom:0}#hh-game .wheel{margin:8px auto 0}
 #hh-game a.boost{color:#2a1f16}
+
+#hh-game .pcstage{background:#cfe9f5}
+#hh-game .pcstage svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#hh-game .pzhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+#hh-game .pzstat{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}#hh-game .pzstat b{font:600 18px Fredoka,sans-serif;color:var(--ink);margin-left:4px}
+#hh-game .pzrules{font-size:15px;max-width:62ch}
+#hh-game .pzboard{max-width:440px;width:100%;margin:4px auto 0}
+#hh-game #pzSvg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#hh-game .pzboard{position:relative}
+#hh-game .pzwin{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#2a1f1633;border-radius:12px;padding:10px}
+#hh-game .pzwin .card{max-width:320px;text-align:center;box-shadow:0 10px 30px #0004;gap:8px}
+#hh-game .pzwin h3{font:600 28px Fredoka,sans-serif;margin:0;color:#24601f}
+#hh-game .pzwin .row{justify-content:center}
+#hh-game .pzdone{background:#f3f8ec;border-radius:10px;padding:10px 12px;font-size:15px}
+/* Farm news: a fixed two-line slot in the pinned bar. New messages are bold, then fade to grey but stay readable. */
+#hh-game #note,#hh-game #note:empty{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2.7em;line-height:1.35;color:var(--muted);font-weight:600;transition:color .4s}
+#hh-game #note.fresh{color:var(--ink);font-weight:700}
+@media(max-width:600px){#hh-game #note,#hh-game #note:empty{font-size:13px;margin-top:4px}}
+/* Phone scrolling: the pinned bar keeps one fixed height, so the page never jumps under your finger. */
+#hh-game .hhtoast{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,560px);margin:0!important;padding:10px 14px;border-radius:12px;background:#2a1f16;color:#fff8ea;box-shadow:0 6px 20px #0004;z-index:40;pointer-events:none;text-align:center;font-weight:700;font-size:14px;line-height:1.35}
+#hh-game .hhtoast:empty{display:none}
+@media(max-width:600px){
+#hh-game .top{padding:6px 0}
+#hh-game .brand h1{display:none}
+#hh-game .money{font-size:28px}
+#hh-game .counts,#hh-game .row2{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#hh-game .counts::-webkit-scrollbar,#hh-game .row2::-webkit-scrollbar{display:none}
+#hh-game .counts{height:24px;align-items:center;margin-top:2px}
+#hh-game .counts>*{flex:none}
+#hh-game .row2{height:38px;align-items:center;margin-top:4px}
+#hh-game .row2>*{flex:none!important}
+#hh-game .row2>.tabs{flex-wrap:nowrap}
+#hh-game .row2 .boost{white-space:nowrap}
+}
 </style>
 <div id="hh-game">
 <header class="top"><div class="topgrid">
 <div class="brand"><h1>Phamcliff Farm Stand</h1><span class="hstars" id="hdrStars"></span></div><div class="money" id="money" aria-live="off">$0</div>
 <div class="counts" id="counts"></div>
-<div class="row2"><div class="tabs" role="tablist"><button class="tab" role="tab" id="tabHens" data-tab="hens">Hens</button><button class="tab" role="tab" id="tabTraps" data-tab="traps">Flytraps</button><button class="tab" role="tab" id="tabGoats" data-tab="goats">Goats</button><button class="tab" role="tab" id="tabBirds" data-tab="birds">Birds</button><button class="tab" role="tab" id="tabBees" data-tab="bees">Bees</button></div><div class="boosts" id="boosts"></div><button class="tab menub" data-menu="1" aria-label="Farm info and settings">☰ More</button></div>
-<div id="note" aria-live="polite"></div>
+<div class="row2"><div class="tabs" role="tablist"><button class="tab" role="tab" id="tabHens" data-tab="hens">Hens</button><button class="tab" role="tab" id="tabTraps" data-tab="traps">Flytraps</button><button class="tab" role="tab" id="tabGoats" data-tab="goats">Goats</button><button class="tab" role="tab" id="tabBirds" data-tab="birds">Peacocks</button><button class="tab" role="tab" id="tabBees" data-tab="bees">Bees</button><button class="tab" role="tab" id="tabPuzzle" data-tab="puzzle">Puzzle</button></div><div class="boosts" id="boosts"></div><button class="tab menub" data-menu="1" aria-label="Farm info and settings">☰ More</button></div>
+<div id="note" aria-live="polite">Farm news shows up here.</div>
 </div></header>
 <div class="wrap">
 <div id="tab-hens">
@@ -489,52 +523,46 @@
 <section hidden><h2>Goat upgrades</h2><div class="sub" id="gnext"></div><div class="ups" id="gups"></div></section>
 </div></div>
 <div id="tab-birds" hidden>
-<div class="card lockcard" id="blocked"><h2>Exotic bird aviary (locked)</h2><p style="margin:0">Your next farm expansion: peacocks that drop valuable feathers, rare chicks to hatch and visitors who pay to see them show off. You'll get a pair of peacocks to start.</p><div class="big" id="blockTxt"></div><div class="bar"><i class="tip" id="blockBar"></i></div></div>
+<div class="card lockcard" id="blocked"><h2>Peacock show (locked)</h2><p style="margin:0">A peacock struts through your garden, shedding its feathers. Catch them in your basket in a quick 45-second round, whenever you like.</p><div class="big" id="blockTxt"></div><div class="bar"><i class="tip" id="blockBar"></i></div></div>
 <div id="bbody" hidden>
-<div class="stage"><svg id="bscene" viewBox="0 0 800 320" role="img" aria-label="Your aviary: peacocks in a garden with an incubator">
-<defs><linearGradient id="bskyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient><symbol id="bperson" viewBox="0 0 40 80">
-<ellipse cx="20" cy="77" rx="13" ry="3" fill="#000" opacity=".18"/>
-<rect x="12" y="52" width="7" height="24" rx="3" fill="#3a3550"/><rect x="21" y="52" width="7" height="24" rx="3" fill="#3a3550"/>
-<path d="M8 57Q7 30 20 28Q33 30 32 57z" style="fill:var(--shirt)"/>
-<circle cx="20" cy="18" r="10" style="fill:var(--skin)"/>
-<path d="M10 17Q11 5 20 6Q29 5 30 17Q26 10 20 11Q14 10 10 17z" style="fill:var(--hair)"/>
-</symbol><symbol id="begg" viewBox="0 0 10 13"><ellipse cx="5" cy="7" rx="4.4" ry="5.6" fill="#fbf4e6" stroke="#c9b48c" stroke-width=".8"/></symbol>
-<symbol id="peacock" viewBox="0 0 70 56">
-<ellipse cx="32" cy="53" rx="20" ry="3" fill="#000" opacity=".18"/>
-<path d="M28 38Q8 44 0 53h12q12-6 19-10z" style="fill:var(--pt)"/><circle cx="8" cy="50" r="1.6" fill="#e9b949"/><circle cx="15" cy="47" r="1.6" fill="#e9b949"/>
-<path d="M30 41v11M37 41v11" stroke="#8a7a5a" stroke-width="2.2" stroke-linecap="round"/>
-<ellipse cx="34" cy="34" rx="12" ry="9" style="fill:var(--pc)"/>
-<ellipse cx="31" cy="35" rx="8" ry="5" fill="#b59a6a" opacity=".55"/>
-<path d="M40 30Q44 18 46 10l4 2q-2 10-6 22z" style="fill:var(--pc)"/>
-<circle cx="48" cy="10" r="4.6" style="fill:var(--pc)"/>
-<path d="M52 9l5 2-5 1.5z" fill="#c9b48c"/><circle cx="49" cy="9" r="1.2" fill="#1d1d1d"/><path d="M47 7.5h4" stroke="#fff" stroke-width="1"/>
-<path d="M47 6l-2-5M48 5.5V0M49 6l2-5" stroke="var(--pc)" stroke-width="1"/><circle cx="45" cy="1" r="1.2" style="fill:var(--pc)"/><circle cx="48" cy="0" r="1.2" style="fill:var(--pc)"/><circle cx="51" cy="1" r="1.2" style="fill:var(--pc)"/>
-</symbol></defs>
-<rect width="800" height="320" fill="url(#bskyg)"/>
-<circle cx="40" cy="40" r="20" style="fill:var(--sun)"/>
-<path d="M0 190C140 156 300 166 430 184S660 152 800 172V320H0z" style="fill:var(--hill)"/>
-<rect y="212" width="800" height="108" style="fill:var(--grass)"/>
-<rect y="199" width="800" height="11" fill="#cdb48a"/><path d="M0 204.5H800" stroke="#fffaf0" stroke-width="1.5" stroke-dasharray="14 12"/>
-<g id="bvans"></g>
-<g id="garden"></g>
-<g><path d="M60 222V150a110 90 0 0 1 220 0v72" fill="none" stroke="#7a8a7f" stroke-width="4"/><path d="M60 222V150a110 90 0 0 1 220 0v72" fill="#cfe6d8" opacity=".35"/>
-<path d="M115 222V100M170 222V61M225 222V100M60 170h220M66 125h208" stroke="#7a8a7f" stroke-width="2" opacity=".7"/></g>
-<g transform="translate(620 160)"><rect width="110" height="56" rx="8" fill="#c97b4a"/><rect x="10" y="10" width="90" height="30" rx="5" fill="#f6e7c8"/><text x="55" y="52" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="9" fill="#fffaf0">INCUBATOR</text><g id="incEggs"></g></g>
-<g id="basket"></g>
-<g id="fan"></g>
-<g id="birds"></g>
-<g id="bcrew"></g>
-</svg><div class="ov"><button class="btn ob" id="oGather" style="left:26%">Gather</button><button class="btn ob" id="oShow" style="left:56%" hidden>Show</button><button class="btn ob" id="oInc" style="left:84%">Incubator</button><button class="btn ob upb" data-upopen="birds" id="upb-birds">Upgrades</button></div><div class="upov" id="upov-birds" hidden><div class="uppanel"><div class="uphead"><h2>Upgrades</h2><button class="btn alt" data-upclose="1">Close</button></div><div class="sub" id="upnext-birds"></div><div class="uplist" id="uplist-birds"></div></div></div></div>
-<div class="grid work">
-<div class="card"><h2>Aviary</h2><div class="big" id="flock">0</div><div class="sub" id="flockSub"></div><div class="row" id="showRow" hidden><button class="btn" id="showBtn">Show the visitors</button></div><div class="staff" id="bstK"></div></div>
-<div class="card"><h2>Feathers</h2><div class="big" id="featN">0 / 0</div><div class="sub" id="featSub"></div>
-<div class="row"><button class="btn" id="gatherBtn">Gather feathers</button></div></div>
-<div class="card stand"><h2>Eggs and incubator</h2><div class="sub" id="incSub"></div><div id="incList"></div>
-<div class="row"><button class="btn" id="incBtn">Incubate an egg</button><button class="btn alt" id="hatchBtn">Collect hatched chicks</button></div></div>
-<div class="card stand"><h2>Chicks</h2><div class="sub">Keep a chick to grow your flock, or sell it to a collector. Rarer breeds are worth more.</div><div id="chicks"></div></div>
-</div>
-<section hidden><h2>Bird upgrades</h2><div class="sub" id="bnext"></div><div class="ups" id="bups"></div></section>
+<div class="ftmeter"><span>Feather meter</span><div class="bar"><i id="pMeterBar"></i></div><span id="pMeterTxt"></span></div>
+<div class="fthud"><span class="t">Time<b id="pTime">45</b></span><span>Score<b id="pScore">0</b></span><span>Combo<b id="pCombo">×1</b></span><span>Caught<b id="pCaught">0</b></span></div>
+<div class="stage ftstage pcstage">
+<svg id="pcscene" viewBox="0 0 800 450" aria-label="A garden where a peacock struts along a wall, dropping feathers toward your basket">
+<defs><linearGradient id="pc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f5"/><stop offset="1" stop-color="#eef8f2"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#pc-sky)"/>
+<path d="M0 230C150 190 300 205 430 225S650 190 800 210V450H0z" fill="#9fcf7a"/>
+<rect y="150" width="800" height="22" fill="#c9b08a"/><rect y="150" width="800" height="5" fill="#a88f68"/>
+<g fill="#5f9a4a"><circle cx="40" cy="250" r="34"/><circle cx="760" cy="250" r="34"/><circle cx="100" cy="262" r="24"/><circle cx="700" cy="262" r="24"/></g>
+<rect y="372" width="800" height="78" fill="#7cb356"/><path d="M0 372H800" stroke="#5e9a3e" stroke-width="3"/>
+<g id="pcBird"></g><g id="pcItems"></g><g id="pcBasket"></g><g id="pcFx"></g>
+</svg>
+<div class="ftmsg" id="pcMsg" aria-live="polite"></div>
+<div class="ftov" id="pcStartOv"><div class="card">
+<h2>The peacock is molting!</h2>
+<p style="margin:0">Every year a peacock sheds its long train feathers. <b>Slide the basket</b> to catch them as they drift down: drag anywhere on the garden, or use the arrow keys.</p>
+<ul class="eff"><li>Plain feathers are 5 points, eye feathers 15, and rare white feathers 50.</li><li>Catch feathers in a row to build a combo, up to ×5.</li><li>Dodge the <b>falling leaves</b>: catching one costs 10 points and your combo.</li></ul>
+<p class="sub" id="pcBeeNote" style="margin:0"></p><p class="sub" id="pcPay" style="margin:0"></p>
+<div class="row"><button class="btn" id="pcStartBtn">Start the show (45 seconds)</button></div>
 </div></div>
+<div class="ftov" id="pcEndOv" hidden><div class="card">
+<h2 id="pcEndTitle">Show's over!</h2>
+<p id="pcReward" style="margin:0"></p>
+<div class="ftstats" id="pcEndStats"></div>
+<div class="ftfact" id="pcFact"></div>
+<div class="row"><button class="btn" id="pcAgainBtn">Play again</button><button class="btn alt" data-tab="hens">Back to the farm</button></div>
+</div></div>
+</div>
+</div></div>
+<div id="tab-puzzle" hidden>
+<div class="card pzcard">
+<div class="pzhead"><div><h2 id="pzTitle">Daily puzzle</h2><div class="sub" id="pzSub"></div></div><div class="pzstat" id="pzStat"></div></div>
+<div class="pzrules" id="pzRules"></div>
+<div class="pzboard"><svg id="pzSvg" viewBox="0 0 360 360" role="img" aria-label="Today's puzzle"></svg><div class="pzwin" id="pzWin" hidden></div></div>
+<div class="row" style="margin-top:4px"><button class="btn alt" id="pzReset">Start over</button><span class="sub" id="pzInfo" style="align-self:center"></span></div>
+<div class="pzdone" id="pzDone" hidden></div>
+</div>
+</div>
 <div id="tab-bees" hidden>
 <div class="card lockcard" id="elocked"><h2>Bee meadow (locked)</h2><p style="margin:0">Your next farm expansion: beehives in a wildflower meadow. Harvest honey, make beeswax candles and earn pollination money. Fair warning: more bees means more bees buzzing into your flytrap greenhouse.</p><div class="big" id="elockTxt"></div><div class="bar"><i class="tip" id="elockBar"></i></div></div>
 <div id="ebody" hidden>
@@ -575,12 +603,13 @@
 <div class="menuov" id="menuov" hidden><div class="menupanel" role="dialog" aria-label="Farm info"><div class="uphead"><h2>Farm info</h2><button class="btn alt" data-menuclose="1">Close</button></div><div class="mtabs"><button class="tab" data-mtab="wheel">Lucky wheel</button><button class="tab" data-mtab="how">How to play</button><button class="tab" data-mtab="rep">Reputation</button><button class="tab" data-mtab="work">Workers</button><button class="tab" data-mtab="rec">Farm record</button></div><div class="mpane" id="mp-wheel" hidden><section id="lucky"><h2>Lucky wheel</h2><div class="grid" style="margin-top:10px">
 <div class="card"><div class="wheelbox"><div class="wheel"><svg id="wheelSpin" viewBox="-110 -110 220 220" aria-hidden="true"></svg><div class="ptr"></div></div>
 <div style="flex:1 1 170px"><div class="prize" id="prize" aria-live="polite">Spin for a prize!</div><div class="sub" id="spinTxt"></div><div class="row" style="margin-top:10px"><button class="btn" id="spinBtn">Spin</button></div></div></div><div class="sub" id="poolTxt"></div><div class="chips" id="pool"></div></div>
-</div></section></div><div class="mpane" id="mp-how" hidden><section><h2>How to play</h2><div class="grid" style="margin-top:10px"><div class="card"><p class="how"><b>On a phone?</b> Turn it sideways for a bigger view of the farm.</p><p class="how" style="margin-top:10px">After 10 cartons sold, the <b>Flytraps</b> tab opens: your hens and goats fill a fly meter, and you can play a quick feeding round any time. A full meter pays the full cash reward.</p><p class="how" style="margin-top:10px">After you buy the grocery contract, the <b>Goats</b> tab opens: milk your goats, sell the milk or age it into cheese, and fill restaurant orders. After the cheese shop contract, the <b>Birds</b> tab opens: peacocks drop feathers worth a surprise amount, and their eggs hatch into chicks of random breeds. Plant the wildflower meadow there to open the <b>Bees</b> tab: harvest honey and make candles, but more hives send more bees into your flytrap greenhouse.</p><p class="how" style="margin-top:10px">Gather eggs from the coop, pack 6 into a carton, and sell to buyers at your stand. Serve them while their bar is gold for a tip and a 5★ review. Let them walk off and you get a 1★ review. Sell more to unlock staff and machines. Watch for golden eggs, lucky moments and free spins on the lucky wheel. Your farm keeps running (up to 4 hours) while you're away.</p></div><div class="card"><h2>Surprises</h2><ul class="eff">
+</div></section></div><div class="mpane" id="mp-how" hidden><section><h2>How to play</h2><div class="grid" style="margin-top:10px"><div class="card"><p class="how"><b>On a phone?</b> Turn it sideways for a bigger view of the farm.</p><p class="how" style="margin-top:10px">After 10 cartons sold, the <b>Flytraps</b> tab opens: your hens and goats fill a fly meter, and you can play a quick feeding round any time. A full meter pays the full cash reward.</p><p class="how" style="margin-top:10px">After you buy the grocery contract, the <b>Goats</b> tab opens: milk your goats, sell the milk or age it into cheese, and fill restaurant orders. After the cheese shop contract, the <b>Peacocks</b> tab opens: a mini game where you catch a molting peacock's feathers in a basket. Play the show 3 times to open the <b>Bees</b> tab: harvest honey and make candles, but more hives send more bees into your flytrap greenhouse.</p><p class="how" style="margin-top:10px">Gather eggs from the coop, pack 6 into a carton, and sell to buyers at your stand. Serve them while their bar is gold for a tip and a 5★ review. Let them walk off and you get a 1★ review. Sell more to unlock staff and machines. Watch for golden eggs, lucky moments and free spins on the lucky wheel. Your farm keeps running (up to 4 hours) while you're away.</p></div><div class="card"><h2>Surprises</h2><ul class="eff">
 <li><b>Golden eggs.</b> Now and then a hen lays one. Collect it for a cash bonus. Your staff leave them for you.</li>
 <li><b>Lucky moments.</b> Every few minutes something good happens: a sunny spell, a gift from the neighbours, a patient crowd, a VIP who pays triple, or a busy market day when the whole town shows up.</li>
 <li><b>Free spins.</b> You earn one every 10 minutes, even while you're away. Up to 3 wait for you. The wheel shows 8 prizes and reshuffles after every spin, and new prizes join as you open the greenhouse, the goat dairy and the aviary.</li>
 <li><b>Need a break?</b> Close the farm stand from the Hens or Goats tab. No new egg buyers or cheese orders come, cheese order timers pause, and anyone who leaves while it's closed doesn't leave a review.</li></ul></div></div></section></div><div class="mpane" id="mp-rep" hidden><section><h2>Reputation</h2><div class="grid" style="margin-top:10px">
 <div class="card"><h2>Farm rating</h2><div class="bigstars" id="repStars"></div><div class="sub" id="repSub"></div><ul class="eff" id="repEff"></ul></div>
+<div class="card"><h2>Five-star perks</h2><div class="sub" id="fiveTxt"></div><div id="perks"></div></div>
 <div class="card"><h2>Latest reviews</h2><div id="reviews"></div></div></div></section></div><div class="mpane" id="mp-work" hidden><div class="sub" id="noWorkers">Once you hire staff or sign contracts, you can see who's working and recent deliveries here.</div><section id="auto"><h2>Automation</h2><div class="grid" style="margin-top:10px">
 <div class="card"><h2>Who's working</h2><div id="autoStat"></div></div>
 <div class="card"><h2>Recent deliveries</h2><div id="alog"></div></div></div></section></div><div class="mpane" id="mp-rec" hidden><section><h2>Farm record</h2><div class="stats" id="stats"></div>
@@ -591,9 +620,12 @@
 <script>
 {
 const KEY='henhouse-stand-v1';
-const fresh=()=>({money:10,hens:2,nest:6,loose:0,cartons:0,sold:0,earned:0,eggs:0,missed:0,unl:0,saved:0,rev:[],log:[],five:0,tips:0,rn:0,closed:false,gold:0,goldTot:0,spins:1,spinAt:Date.now()+600000,b:{rush:0,help:0,calm:0,dbl:0,market:0},evAcc:0,evNext:60,auto:{eggs:0,packed:0,cn:0,cv:0,gn:0,gv:0,gp:0,gpv:0},alog:[],tab:'hens',bee:{on:false,seen:false,hives:2,honey:0,acc:0,jars:0,wax:0,candles:0,lv:{},sold:0,earned:0,harvests:0,w:{k:0,p:0}},ft:{on:false,seen:false,meter:0.5,best:0,rounds:0,caught:0,earned:0},av:{on:false,seen:false,birds:['blue','blue'],basket:0,acc:0,eggs:0,eacc:0,inc:[],chicks:[],lv:{},hatched:0,sold:0,earned:0,fsold:0,whites:0,show:null,showAcc:0,showNext:90,gacc:0,w:{k:0}},g:{on:false,seen:false,goats:2,udder:0,milk:0,chev:0,tom:0,acc:0,slots:[],lv:{},orders:[],ordAcc:45,sold:0,earned:0,w:{m:0,c:0,s:0},make:'auto',mk2:true,nid:1},lv:{},layAcc:0,spawnAcc:14,queue:[],w:{c:0,p:0,s:0,g:0},nextId:1,last:Date.now()});
+const fresh=()=>({money:10,hens:2,nest:6,loose:0,cartons:0,sold:0,earned:0,eggs:0,missed:0,unl:0,saved:0,rev:[],log:[],five:0,tips:0,rn:0,closed:false,gold:0,goldTot:0,spins:1,spinAt:Date.now()+600000,b:{rush:0,help:0,calm:0,dbl:0,market:0},evAcc:0,evNext:60,auto:{eggs:0,packed:0,cn:0,cv:0,gn:0,gv:0,gp:0,gpv:0},alog:[],tab:'hens',bee:{on:false,seen:false,hives:2,honey:0,acc:0,jars:0,wax:0,candles:0,lv:{},sold:0,earned:0,harvests:0,w:{k:0,p:0}},ft:{on:false,seen:false,meter:0.5,best:0,rounds:0,caught:0,earned:0},pc:{on:false,seen:false,meter:0.5,best:0,rounds:0,caught:0,earned:0},pz:{last:-1,streak:0,solved:0,earned:0},av:{on:false,seen:false,birds:['blue','blue'],basket:0,acc:0,eggs:0,eacc:0,inc:[],chicks:[],lv:{},hatched:0,sold:0,earned:0,fsold:0,whites:0,show:null,showAcc:0,showNext:90,gacc:0,w:{k:0}},g:{on:false,seen:false,goats:2,udder:0,milk:0,chev:0,tom:0,acc:0,slots:[],lv:{},orders:[],ordAcc:45,sold:0,earned:0,w:{m:0,c:0,s:0},make:'auto',mk2:true,nid:1},lv:{},layAcc:0,spawnAcc:14,queue:[],w:{c:0,p:0,s:0,g:0},nextId:1,last:Date.now()});
 let S=fresh();
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(fresh(),d)}catch(e){}
+// Bird farming became the Peacock show mini game: switch old bird farms off (money already earned stays).
+function migrate(){if(S.av&&S.av.on){S.av.on=false;S.av.lv={};S.av.chicks=[];if(Array.isArray(S.wheel)&&S.wheel.some(k=>k==='feather'||k==='chick'))S.wheel=null}}
+migrate();
 const save=()=>{S.saved=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const _pT=Object.getOwnPropertyDescriptor(Node.prototype,'textContent'),_pH=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML'),_ec={};
 // Skip DOM writes that wouldn't change anything: the game redraws 4 times a second, and needless writes make phones stutter.
@@ -610,14 +642,17 @@ const coopCap=()=>4+lv('coop')*4;
 const nestCap=()=>4+S.hens*2*(1+lv('nest'));
 const layTime=()=>8/(1+0.25*lv('feed'));
 const rating=()=>S.rev.length?S.rev.reduce((a,b)=>a+b,0)/S.rev.length:3;
-const repMult=()=>0.6+0.2*(rating()-1);
-const haggle=()=>rating()<2.5;
+const repMult=()=>{const r=rating();return r>=3?1+0.2*(r-3):1-0.1*(3-r)};
+const haggle=()=>rating()<2;
 const tipPct=()=>rating()>=4.5?0.3:0.2;
+const PERKS=[{n:10,name:'Regulars',d:'Buyers wait 25% longer'},{n:25,name:'Word of mouth',d:'One more spot in line'},{n:50,name:'County fair ribbon',d:'+$2 per carton'},{n:100,name:'Farm famous',d:'All upgrades 15% cheaper'},{n:200,name:'Loyal customers',d:'Stand clerks earn tips too'}];
+const perk=i=>S.five>=PERKS[i].n;
+const pdisc=()=>perk(3)?0.85:1;
 const SAY={5:['Fastest eggs in the county!','Lovely service, keep the change.','In and out in no time!','Best stand around. Here\'s a little extra.'],4:['Good eggs, short wait.','Nice stand, friendly service.','Would come back.'],3:['Eggs were fine, the wait was long.','Took a while, but I got my eggs.'],1:['Waited forever and left with nothing.','No eggs, no service. Not coming back.','Gave up waiting. Disappointing.']};
 const starTxt=n=>'<i>'+'★'.repeat(n)+'</i>'+'☆'.repeat(5-n);
-const price=()=>4+lv('price')-(haggle()?1:0);
+const price=()=>4+lv('price')+(perk(2)?2:0)-(haggle()?1:0);
 const spawnTime=()=>20/((1+0.3*lv('ads'))*(1+0.25*lv('social')))/repMult()/(S.b.market>0?3.5:1);
-const maxQueue=()=>(lv('ads')>=3?4:3)+(lv('social')>=3?1:0)+(S.b.market>0?3:0);
+const maxQueue=()=>(lv('ads')>=3?4:3)+(lv('social')>=3?1:0)+(perk(1)?1:0)+(S.b.market>0?3:0);
 const maxWant=()=>Math.min(8,2+Math.floor(S.sold/25));
 const collectRate=()=>lv('collector')*0.5*(lv('belt')?3:1)*(lv('rollaway')?2:1);
 const packRate=()=>lv('packer')/8*(lv('packmach')?3:1);
@@ -632,6 +667,7 @@ const UP=[
 {id:'coop',name:'Expand the coop',at:4,base:80,m:2.3,max:6,d:()=>'Room for 4 more hens.'},
 {id:'feed',name:'Better feed',at:6,base:40,m:1.9,max:8,d:()=>'Hens lay 25% faster per level.'},
 {id:'ads',name:'Roadside signs',at:8,base:45,m:1.9,max:6,d:()=>'Buyers stop by more often. Level 3 opens a 4th spot in line.'},
+{id:'price',name:'Painted stand sign',at:10,base:60,m:2.1,max:3,d:()=>'+$1 per carton of eggs.'},
 {id:'collector',name:'Hire an egg collector',at:20,base:150,m:1.9,max:10,d:()=>'Each collector gathers an egg every 2 seconds.'},
 {id:'packer',name:'Hire a packer',at:35,base:250,m:1.9,max:10,d:()=>'Each packer fills a carton every 8 seconds.'},
 {id:'clerk',name:'Hire a stand clerk',at:50,base:400,m:2.2,max:3,d:()=>'Serves buyers for you, one every 4 seconds per clerk. Clerks don\'t earn tips.'},
@@ -642,23 +678,24 @@ const UP=[
 {id:'rollaway',name:'Roll-away nest boxes',at:150,base:6000,m:1,max:1,d:()=>'Eggs roll to the front of the nest, so collectors work 2× faster. Stacks with the conveyor belt.'},
 {id:'grocer',name:'Grocery store contract',at:200,base:4000,m:2.4,max:5,d:()=>'Bulk buyer for your surplus. A truck comes every 30 seconds and takes up to 15 spare cartons per level at 75% price. Always leaves enough on your shelf for the buyers in line.'},
 ];
-const cost=u=>u.id==='hen'?Math.round(15*1.12**(S.hens-2)):Math.round(u.base*u.m**lv(u.id));
+const cost=u=>Math.round((u.id==='hen'?15*1.12**(S.hens-2):u.base*u.m**lv(u.id))*pdisc());
 const maxed=u=>u.id==='hen'?S.hens>=coopCap():lv(u.id)>=u.max;
 const lvTxt=u=>u.id==='hen'?`${S.hens} hens`:u.max===1?(lv(u.id)?'Owned':''):`Level ${lv(u.id)} of ${u.max}`;
 const VIPS=['A food critic','The mayor','A famous chef','A cookbook author','A TV gardener'];
-const newBuyer=vip=>{const want=vip?Math.min(maxWant(),1+Math.floor(Math.random()*3)):1+Math.floor(Math.random()**1.7*maxWant()),max=(60+want*5)*(vip?1.5:1);return{id:S.nextId++,name:vip?pick(VIPS):pick(NAMES),why:vip?pick(['for a big dinner','for a party','for the town fair']):pick(WHY),want,left:max,max,skin:pick(SKIN),shirt:vip?'#e9b949':pick(SHIRT),hair:pick(HAIR),vip:!!vip}};
+const newBuyer=vip=>{const want=vip?Math.min(maxWant(),1+Math.floor(Math.random()*3)):1+Math.floor(Math.random()**1.7*maxWant()),max=(60+want*5)*(perk(0)?1.25:1)*(vip?1.5:1);return{id:S.nextId++,name:vip?pick(VIPS):pick(NAMES),why:vip?pick(['for a big dinner','for a party','for the town fair']):pick(WHY),want,left:max,max,skin:pick(SKIN),shirt:vip?'#e9b949':pick(SHIRT),hair:pick(HAIR),vip:!!vip}};
 const pay=c=>c.want*price()*(c.vip?3:1)*(S.b.dbl>0?2:1);
 function float(txt,x,y,cls){const e=document.createElement('span');e.className='float'+(cls?' '+cls:'');e.textContent=txt;e.style.left=x+'%';e.style.top=y+'%';$('stage').appendChild(e);setTimeout(()=>e.remove(),1500)}
-let noteT;function note(t){$('note').textContent=t;clearTimeout(noteT);noteT=setTimeout(()=>$('note').textContent='',7000)}
+let noteT;function note(t){const n=$('note');n.textContent=t;n.classList.add('fresh');clearTimeout(noteT);noteT=setTimeout(()=>n.classList.remove('fresh'),6000)}
 const SAYC={5:['Our customers loved it!','Right on time. Superb cheese.','Best cheese in the county.','Perfect wheels, delivered fast.'],4:['Good cheese, cut it close on timing.','Solid wheels, a little late.'],1:['Our order never came. Had to change the menu.','No cheese, no call. Finding a new supplier.','Waited all day for nothing.']};
+SAY[2]=['Waited too long and gave up.','Nobody got to me in time.','Left empty-handed. Maybe next time.'];SAYC[2]=['Our order never showed up.','Missed our delivery. Disappointing.'];
 function review(st,name,quiet,kind){
 S.rev.push(st);if(S.rev.length>20)S.rev.shift();
-if(st===5)S.five++;
+if(st===5){S.five++;const pk=PERKS.find(x=>x.n===S.five);if(pk&&!quiet)setTimeout(()=>note(`Five-star perk unlocked: ${pk.name}. ${pk.d}!`),2500)}
 if(!quiet){S.log.unshift({name,st,t:pick((kind==='cheese'?SAYC:SAY)[st]),k:kind||''});S.log.length=Math.min(S.log.length,6);S.rn++}
 }
 function sell(c,quiet,auto){
 if(S.cartons<c.want)return;
-const f=c.left/c.max,base=pay(c),tip=!auto&&f>0.6?Math.max(1,Math.round(base*tipPct())):0,st=tip||c.vip?5:auto||f>0.3?4:3;
+const f=c.left/c.max,base=pay(c),tip=(!auto||perk(4))&&f>0.6?Math.max(1,Math.round(base*tipPct())):0,st=tip||c.vip?5:auto||f>0.3?4:3;
 S.cartons-=c.want;S.money+=base+tip;S.earned+=base+tip;S.tips+=tip;S.sold+=c.want;S.queue=S.queue.filter(x=>x!==c);
 review(st,c.name,quiet);
 if(!quiet){float(tip?`+$${base} +$${tip} tip!`:`+$${base}`,80,24);float('★'.repeat(st),80,40,'star');
@@ -754,8 +791,8 @@ const glv=k=>S.g.lv[k]||0;
 const penCap=()=>4+glv('pen')*4;
 const udderCap=()=>S.g.goats*4*(1+glv('stands'));
 const milkTime=()=>6/(1+0.25*glv('hay'));
-const milkPrice=()=>3;
-const CH={chevre:{n:'Chèvre',milk:5,age:40,val:45},tomme:{n:'Tomme',milk:12,age:180,val:180}};
+const milkPrice=()=>5;
+const CH={chevre:{n:'Chèvre',milk:3,age:40,val:18},tomme:{n:'Tomme',milk:9,age:180,val:70}};
 const cheeseVal=t=>Math.round(CH[t].val*(1+0.2*glv('label')));
 const ageTime=t=>CH[t].age/(1+0.25*glv('climate'));
 const slotCap=()=>2+glv('cave');
@@ -792,61 +829,61 @@ if(n){addCash(v);G.sold+=n;G.earned+=v;if(!quiet){van('CHEESE','#8f2d56','gvans'
 }
 const GUP=[
 {id:'goat',name:'Buy a goat',at:0,d:()=>`${S.g.goats} of ${penCap()} pen spaces used.`},
-{id:'stands',name:'Milking stands',at:0,base:1500,m:1.9,max:5,d:()=>'Goats hold more milk before they need milking.'},
-{id:'pen',name:'Bigger goat barn',at:2,base:2500,m:2.2,max:5,d:()=>'Room for 4 more goats.'},
-{id:'hay',name:'Alfalfa hay',at:3,base:2000,m:2,max:6,d:()=>'Goats give milk 25% faster per level.'},
-{id:'market',name:'Farmers market booth',at:4,base:2500,m:2,max:5,d:()=>'Cheese orders arrive 30% faster per level. Levels 2 and 4 each open another order slot.'},
-{id:'cave',name:'Dig out the cheese cave',at:5,base:3000,m:1.9,max:6,d:()=>'One more aging spot per level.'},
-{id:'milker',name:'Hire a milker',at:8,base:3000,m:1.9,max:4,d:()=>'Each milker collects 1 liter of milk a second.'},
-{id:'tastings',name:'Cheese tastings',at:10,base:4000,m:2.1,max:5,d:()=>'Orders pay 10% more per level, and customers order more wheels at levels 2 and 4.'},
-{id:'climate',name:'Cave climate control',at:12,base:4000,m:2,max:4,d:()=>'Cheese ages 25% faster per level.'},
-{id:'maker',name:'Hire a cheesemaker',at:13,base:6000,m:2,max:3,d:()=>'Collects finished cheese and starts new wheels whenever a cave spot and milk are free. It looks at your open orders to decide between chèvre and tomme. Faster per level.'},
-{id:'runner',name:'Hire an order runner',at:15,base:7000,m:2,max:3,d:()=>'Fills cheese orders as soon as you have the wheels, most urgent first. Checks every 10 seconds, faster per level. Reviews work the same as filling them yourself.'},
-{id:'label',name:'Award-winning label',at:18,base:5000,m:2.1,max:5,d:()=>'+20% on every cheese sale per level.'},
-{id:'club',name:'Cheese club subscriptions',at:30,base:9000,m:2.2,max:4,d:()=>'Club members pick up 1 wheel per level every minute at full price. They never take wheels promised to orders.'},
-{id:'machine',name:'Milking machine',at:45,base:15000,m:1,max:1,d:()=>'Milkers work 3× faster.'},
-{id:'shop',name:'Cheese shop contract',at:60,base:20000,m:2.3,max:4,d:()=>'A cheese shop picks up 2 spare wheels per level every 30 seconds at 80% price. It never takes wheels promised to orders.'},
+{id:'stands',name:'Milking stands',at:0,base:570,m:1.9,max:5,d:()=>'Goats hold more milk before they need milking.'},
+{id:'pen',name:'Bigger goat barn',at:2,base:910,m:2.2,max:5,d:()=>'Room for 4 more goats.'},
+{id:'hay',name:'Alfalfa hay',at:3,base:760,m:2,max:6,d:()=>'Goats give milk 25% faster per level.'},
+{id:'market',name:'Farmers market booth',at:4,base:910,m:2,max:5,d:()=>'Cheese orders arrive 30% faster per level. Levels 2 and 4 each open another order slot.'},
+{id:'cave',name:'Dig out the cheese cave',at:5,base:1100,m:1.9,max:6,d:()=>'One more aging spot per level.'},
+{id:'milker',name:'Hire a milker',at:8,base:1100,m:1.9,max:4,d:()=>'Each milker collects 1 liter of milk a second.'},
+{id:'tastings',name:'Cheese tastings',at:10,base:1500,m:2.1,max:5,d:()=>'Orders pay 10% more per level, and customers order more wheels at levels 2 and 4.'},
+{id:'climate',name:'Cave climate control',at:12,base:1500,m:2,max:4,d:()=>'Cheese ages 25% faster per level.'},
+{id:'maker',name:'Hire a cheesemaker',at:13,base:2300,m:2,max:3,d:()=>'Collects finished cheese and starts new wheels whenever a cave spot and milk are free. It looks at your open orders to decide between chèvre and tomme. Faster per level.'},
+{id:'runner',name:'Hire an order runner',at:15,base:2700,m:2,max:3,d:()=>'Fills cheese orders as soon as you have the wheels, most urgent first. Checks every 10 seconds, faster per level. Reviews work the same as filling them yourself.'},
+{id:'label',name:'Award-winning label',at:18,base:1900,m:2.1,max:5,d:()=>'+20% on every cheese sale per level.'},
+{id:'club',name:'Cheese club subscriptions',at:30,base:3400,m:2.2,max:4,d:()=>'Club members pick up 1 wheel per level every minute at full price. They never take wheels promised to orders.'},
+{id:'machine',name:'Milking machine',at:45,base:5700,m:1,max:1,d:()=>'Milkers work 3× faster.'},
+{id:'shop',name:'Cheese shop contract',at:60,base:7600,m:2.3,max:4,d:()=>'A cheese shop picks up 2 spare wheels per level every 30 seconds at 80% price. It never takes wheels promised to orders.'},
 ];
-const gcost=u=>Math.round((u.id==='goat'?600*1.25**(S.g.goats-2):u.base*u.m**glv(u.id)));
+const gcost=u=>Math.round((u.id==='goat'?300*1.25**(S.g.goats-2):u.base*u.m**glv(u.id))*pdisc());
 const gmaxed=u=>u.id==='goat'?S.g.goats>=penCap():glv(u.id)>=u.max;
 const glvTxt=u=>u.id==='goat'?`${S.g.goats} goats`:u.max===1?(glv(u.id)?'Owned':''):`Level ${glv(u.id)} of ${u.max}`;
 const blv=k=>S.av.lv[k]||0;
-const BR={blue:{n:'Indian Blue',c:'#1f5fa8',t:'#2f6b3a',p:800,w:60},green:{n:'Green',c:'#2f8a5a',t:'#4a7a2a',p:1500,w:30},white:{n:'White',c:'#f4f1ea',t:'#e6e0d2',p:4000,w:10}};
+const BR={blue:{n:'Indian Blue',c:'#1f5fa8',t:'#2f6b3a',p:70,w:60},green:{n:'Green',c:'#2f8a5a',t:'#4a7a2a',p:1500,w:10},white:{n:'White',c:'#f4f1ea',t:'#e6e0d2',p:85,w:30}};
 const aviCap=()=>4+3*blv('aviary');
 const basketCap=()=>S.av.birds.length*5;
 const featherTime=()=>40/(1+0.25*blv('feed'));
 const incCap=()=>1+blv('incubator');
 const hatchTime=()=>120;
-const rollBreed=()=>{const r=blv('rare'),w={blue:BR.blue.w,green:BR.green.w*(1+0.3*r),white:BR.white.w*(1+0.5*r)},t=w.blue+w.green+w.white;let x=Math.random()*t;for(const k in w){if((x-=w[k])<0)return k}return 'blue'};
+const rollBreed=()=>{const r=blv('rare'),w={blue:BR.blue.w,green:BR.green.w*(1+0.5*r),white:BR.white.w*(1+0.3*r)},t=w.blue+w.green+w.white;let x=Math.random()*t;for(const k in w){if((x-=w[k])<0)return k}return 'blue'};
 const chickPrice=k=>BR[k].p;
 function gatherFeathers(quiet){const B=S.av;let v=0,whites=0,eyes=0;const wc=3+2*blv('rare')+B.birds.filter(x=>x==='white').length;
-for(let i=0;i<B.basket;i++){const x=Math.random()*100;if(x<wc){v+=600;whites++}else if(x<wc+22){v+=90;eyes++}else v+=30}
+for(let i=0;i<B.basket;i++){const x=Math.random()*100;if(x<wc){v+=30;whites++}else if(x<wc+22){v+=20;eyes++}else v+=1}
 const n=B.basket;B.basket=0;if(!n)return 0;addCash(v);B.earned+=v;B.fsold+=n;B.whites+=whites;
 if(!quiet){float(`+$${fmt(v)} feathers`,40,40,'star');if(whites)note(`Lucky! ${whites} rare white feather${whites>1?'s':''} in that bunch. ${n} feathers sold for $${fmt(v)}.`);else note(`${n} feathers sold for $${fmt(v)} (${eyes} eye feather${eyes===1?'':'s'}).`)}return v}
 function incubate(){const B=S.av;if(!B.eggs||B.inc.length>=incCap())return false;B.eggs--;B.inc.push({left:hatchTime(),max:hatchTime()});return true}
-function hatch(quiet){const B=S.av;let n=0;while(B.inc.some(x=>x.left<=0)&&B.chicks.length<4){B.inc.splice(B.inc.findIndex(x=>x.left<=0),1);const k=rollBreed();B.chicks.push({id:Math.random().toString(36).slice(2,8),k});B.hatched++;n++;if(!quiet&&k!=='blue')note(`A ${BR[k].n.toLowerCase()} peacock chick hatched!${k==='white'?' That one is rare.':''}`)}return n}
+function hatch(quiet){const B=S.av;let n=0;while(B.inc.some(x=>x.left<=0)&&B.chicks.length<4){B.inc.splice(B.inc.findIndex(x=>x.left<=0),1);const k=rollBreed();B.chicks.push({id:Math.random().toString(36).slice(2,8),k});B.hatched++;n++;if(!quiet&&k!=='blue')note(`A ${BR[k].n.toLowerCase()} peacock chick hatched!${k==='green'?' That one is rare.':''}`)}return n}
 function bTick(dt,quiet){
 const B=S.av,nb=B.birds.length;
 B.acc+=dt*nb/featherTime();while(B.acc>=1){B.acc--;if(B.basket<basketCap())B.basket++}
 B.eacc+=dt*Math.floor(nb/2)/150;while(B.eacc>=1){B.eacc--;if(B.eggs<6)B.eggs++}
 for(const x of B.inc)x.left-=dt;
 if(blv('keeper')){B.w.k+=dt*blv('keeper')/10;while(B.w.k>=1){B.w.k--;gatherFeathers(true);while(incubate());hatch(true);
-for(const c of [...B.chicks])if(c.k!=='white'){const v=chickPrice(c.k);addCash(v);B.earned+=v;B.sold++;B.chicks=B.chicks.filter(x=>x!==c);if(!quiet)alog(`Collector bought a ${BR[c.k].n} chick`,v)}}}
-if(blv('garden')){B.gacc+=dt/30;while(B.gacc>=1){B.gacc--;const v=Math.round(nb*8*blv('garden')/2);addCash(v);B.earned+=v;if(!quiet&&S.tab==='birds'){van('TOURS','#6a4c93','bvans');float(`+$${v} visitors`,50,60)}}}
+for(const c of [...B.chicks])if(c.k!=='green'){const v=chickPrice(c.k);addCash(v);B.earned+=v;B.sold++;B.chicks=B.chicks.filter(x=>x!==c);if(!quiet)alog(`Collector bought a ${BR[c.k].n} chick`,v)}}}
+if(blv('garden')){B.gacc+=dt/30;while(B.gacc>=1){B.gacc--;const v=Math.round(nb*1*blv('garden')/2);addCash(v);B.earned+=v;if(!quiet&&S.tab==='birds'){van('TOURS','#6a4c93','bvans');float(`+$${v} visitors`,50,60)}}}
 if(B.show){B.show.left-=dt;if(B.show.left<=0){B.show=null;if(!quiet&&S.tab==='birds')note('The peacock folded its tail. Next time!')}}
-else if(!quiet&&S.tab==='birds'){B.showAcc+=dt;if(B.showAcc>=B.showNext){B.showAcc=0;B.showNext=120+Math.random()*120;B.show={left:15,v:Math.round(150*nb*(1+0.5*blv('garden')))};note('A peacock is fanning its tail! Tap "Show the visitors" for a bonus.')}}
+else if(!quiet&&S.tab==='birds'){B.showAcc+=dt;if(B.showAcc>=B.showNext){B.showAcc=0;B.showNext=120+Math.random()*120;B.show={left:15,v:Math.round(18*nb*(1+0.5*blv('garden')))};note('A peacock is fanning its tail! Tap "Show the visitors" for a bonus.')}}
 }
 const BUP=[
 {id:'bird',name:'Buy a peacock',at:0,d:()=>`${S.av.birds.length} of ${aviCap()} aviary spaces used.`},
-{id:'aviary',name:'Bigger aviary',at:0,base:12000,m:2.1,max:5,d:()=>'Room for 3 more birds.'},
-{id:'feed',name:'Fancy bird feed',at:2,base:10000,m:2,max:5,d:()=>'Birds drop feathers 25% more often per level.'},
-{id:'incubator',name:'Extra incubator',at:4,base:15000,m:2,max:3,d:()=>'Hatch one more egg at a time.'},
-{id:'garden',name:'Garden paths for visitors',at:6,base:20000,m:2,max:5,d:()=>'Visitors pay $8 per bird per minute per level, and peacock shows pay more.'},
-{id:'rare',name:'Rare breed program',at:10,base:30000,m:2.2,max:4,d:()=>'More white feathers and more Green and White chicks.'},
-{id:'meadow',name:'Wildflower meadow',at:8,base:60000,m:1,max:1,d:()=>'Plant a meadow full of wildflowers next to the aviary. Opens the Bees tab with two beehives.'},
-{id:'keeper',name:'Hire a bird keeper',at:14,base:40000,m:2,max:3,d:()=>'Gathers and sells feathers, incubates eggs and sells chicks to collectors. Always saves White chicks for you to decide.'},
+{id:'aviary',name:'Bigger aviary',at:0,base:1000,m:2.1,max:5,d:()=>'Room for 3 more birds.'},
+{id:'feed',name:'Fancy bird feed',at:2,base:870,m:2,max:5,d:()=>'Birds drop feathers 25% more often per level.'},
+{id:'incubator',name:'Extra incubator',at:4,base:1300,m:2,max:3,d:()=>'Hatch one more egg at a time.'},
+{id:'garden',name:'Garden paths for visitors',at:6,base:1700,m:2,max:5,d:()=>'Visitors pay $1 per bird per minute per level, and peacock shows pay more.'},
+{id:'rare',name:'Rare breed program',at:10,base:2600,m:2.2,max:4,d:()=>'More white feathers and more Green and White chicks.'},
+{id:'meadow',name:'Wildflower meadow',at:8,base:5200,m:1,max:1,d:()=>'Plant a meadow full of wildflowers next to the aviary. Opens the Bees tab with two beehives.'},
+{id:'keeper',name:'Hire a bird keeper',at:14,base:3500,m:2,max:3,d:()=>'Gathers and sells feathers, incubates eggs and sells chicks to collectors. Always saves rare Green chicks for you to decide.'},
 ];
-const bcost=u=>Math.round((u.id==='bird'?8000*1.3**(S.av.birds.length-2):u.base*u.m**blv(u.id)));
+const bcost=u=>Math.round((u.id==='bird'?500*1.3**(S.av.birds.length-2):u.base*u.m**blv(u.id))*pdisc());
 const bmaxed=u=>u.id==='bird'?S.av.birds.length>=aviCap():blv(u.id)>=u.max;
 const blvTxt=u=>u.id==='bird'?`${S.av.birds.length} birds`:`Level ${blv(u.id)} of ${u.max}`;
 // ---- Bees and honey ----
@@ -854,8 +891,8 @@ const elv=k=>S.bee.lv[k]||0;
 const apiCap=()=>4+3*elv('apiary');
 const hiveCap=()=>S.bee.hives*6*(1+elv('supers'));
 const honeyTime=()=>20/(1+0.25*elv('flowers'));
-const jarVal=()=>Math.round(250*(1+0.2*elv('label')));
-const candleVal=()=>Math.round(900*(1+0.2*elv('label')));
+const jarVal=()=>Math.round(14*(1+0.2*elv('label')));
+const candleVal=()=>Math.round(25*(1+0.2*elv('label')));
 const WAX_PER_CANDLE=3;
 function harvest(quiet){const E=S.bee,n=E.honey;if(!n)return 0;const jars=Math.round(n*(1+0.25*elv('extractor')));E.jars+=jars;E.wax+=n/4;E.honey=0;E.harvests++;if(!quiet&&S.tab==='bees')note(`You harvested ${jars} jar${jars>1?'s':''} of honey${Math.floor(E.wax)>=WAX_PER_CANDLE?' and have enough wax for a candle':''}.`);return jars}
 function sellJars(k,mult){const E=S.bee;k=Math.min(k,E.jars);if(!k)return 0;const v=Math.round(k*jarVal()*(mult||1));E.jars-=k;E.sold+=k;E.earned+=v;addCash(v);return v}
@@ -864,20 +901,20 @@ function sellCandles(){const E=S.bee,n=E.candles;if(!n)return 0;const v=n*candle
 function beeTick(dt,quiet){
 const E=S.bee;E.acc+=dt*E.hives/honeyTime();while(E.acc>=1){E.acc--;if(E.honey<hiveCap())E.honey++}
 if(elv('keeper')){E.w.k+=dt*elv('keeper')/10;while(E.w.k>=1){E.w.k--;harvest(true);makeCandles();const n=E.jars,v=sellJars(n)+sellCandles();if(v&&!quiet){alog(`Beekeeper sold honey and candles`,v);if(S.tab==='bees')van('HONEY','#c98a12','evans')}}}
-if(elv('pollinate')){E.w.p+=dt/60;while(E.w.p>=1){E.w.p--;const v=40*E.hives*elv('pollinate');addCash(v);E.earned+=v;if(!quiet&&S.tab==='bees')float(`+$${fmt(v)} pollination`,50,60)}}
+if(elv('pollinate')){E.w.p+=dt/60;while(E.w.p>=1){E.w.p--;const v=11*E.hives*elv('pollinate');addCash(v);E.earned+=v;if(!quiet&&S.tab==='bees')float(`+$${fmt(v)} pollination`,50,60)}}
 }
 const BEUP=[
 {id:'hive',name:'Buy a beehive',at:0,d:()=>`${S.bee.hives} of ${apiCap()} hive spots used. More hives mean more honey, and more bees buzzing into your flytrap greenhouse.`},
-{id:'apiary',name:'Bigger apiary',at:0,base:40000,m:2.1,max:5,d:()=>'Room for 3 more hives.'},
-{id:'flowers',name:'More wildflowers',at:3,base:35000,m:2,max:6,d:()=>'Bees make honey 25% faster per level.'},
-{id:'supers',name:'Honey supers',at:6,base:45000,m:2,max:5,d:()=>'Extra boxes on each hive, so they hold more honey before you harvest.'},
-{id:'screens',name:'Greenhouse bee screens',at:8,base:30000,m:2,max:3,d:()=>'Fewer bees wander into the flytrap greenhouse: 25% fewer per level.'},
-{id:'extractor',name:'Honey extractor',at:12,base:60000,m:2,max:4,d:()=>'Get 25% more jars from every harvest per level.'},
-{id:'label',name:'Local honey label',at:16,base:70000,m:2.1,max:5,d:()=>'+20% on honey and candle sales per level.'},
-{id:'pollinate',name:'Pollination contracts',at:20,base:90000,m:2.2,max:4,d:()=>'Neighbouring farms pay $40 per hive per minute, per level, for your bees to pollinate their crops.'},
-{id:'keeper',name:'Hire a beekeeper',at:30,base:120000,m:2,max:3,d:()=>'Harvests the hives, makes candles and sells everything for you. Faster per level.'},
+{id:'apiary',name:'Bigger apiary',at:0,base:9800,m:2.1,max:5,d:()=>'Room for 3 more hives.'},
+{id:'flowers',name:'More wildflowers',at:3,base:8800,m:2,max:6,d:()=>'Bees make honey 25% faster per level.'},
+{id:'supers',name:'Honey supers',at:6,base:12000,m:2,max:5,d:()=>'Extra boxes on each hive, so they hold more honey before you harvest.'},
+{id:'screens',name:'Greenhouse bee screens',at:8,base:7500,m:2,max:3,d:()=>'Fewer bees wander into the flytrap greenhouse: 25% fewer per level.'},
+{id:'extractor',name:'Honey extractor',at:12,base:15000,m:2,max:4,d:()=>'Get 25% more jars from every harvest per level.'},
+{id:'label',name:'Local honey label',at:16,base:18000,m:2.1,max:5,d:()=>'+20% on honey and candle sales per level.'},
+{id:'pollinate',name:'Pollination contracts',at:20,base:22000,m:2.2,max:4,d:()=>'Neighbouring farms pay $11 per hive per minute, per level, for your bees to pollinate their crops.'},
+{id:'keeper',name:'Hire a beekeeper',at:30,base:30000,m:2,max:3,d:()=>'Harvests the hives, makes candles and sells everything for you. Faster per level.'},
 ];
-const becost=u=>Math.round((u.id==='hive'?30000*1.3**(S.bee.hives-2):u.base*u.m**elv(u.id)));
+const becost=u=>Math.round((u.id==='hive'?400*1.3**(S.bee.hives-2):u.base*u.m**elv(u.id))*pdisc());
 const bemaxed=u=>u.id==='hive'?S.bee.hives>=apiCap():elv(u.id)>=u.max;
 const belvTxt=u=>u.id==='hive'?`${S.bee.hives} hives`:`Level ${elv(u.id)} of ${u.max}`;
 const beeShare=()=>Math.min(0.5,(0.18+(S.bee.on?0.05*S.bee.hives:0))*(1-0.25*elv('screens')));
@@ -901,9 +938,9 @@ if(lv('cafe')){S.w.k=(S.w.k||0)+dt*lv('cafe')/60;while(S.w.k>=1){S.w.k--;const n
 if(lv('grocer')){S.w.g+=dt/30;while(S.w.g>=1){S.w.g--;const n=Math.min(15*lv('grocer'),S.cartons-Math.max(6,...S.queue.map(c=>c.want)));if(n>0){const v=n*Math.ceil(price()*0.75);S.cartons-=n;addCash(v);S.sold+=n;S.auto.gn+=n;S.auto.gv+=v;if(!quiet){van('GROCER','#4f9d69');alog(`Grocery truck picked up ${n} carton${n>1?'s':''}`,v);float(`+$${v} grocer`,80,60)}}}}
 if(!S.g.on&&lv('grocer')>0){S.g.on=true;if(!quiet)note('Goat dairy unlocked! Open the Goats tab: two goats are waiting for you.')}
 if(S.g.on)gTick(dt,quiet);
-if(!S.av.on&&glv('shop')>0){S.av.on=true;if(!quiet)note('Exotic birds unlocked! Open the Birds tab: a pair of peacocks just arrived.')}
-if(S.av.on)bTick(dt,quiet);
-if(!S.bee.on&&blv('meadow')>0){S.bee.on=true;if(!quiet)note('Bees unlocked! Open the Bees tab: two beehives are buzzing in your new wildflower meadow.')}
+if(!S.pc.on&&glv('shop')>0){S.pc.on=true;if(!quiet)note('Peacock show unlocked! A molting peacock is shedding feathers in your garden. Open the Peacocks tab to catch them.')}
+if(S.pc.on)S.pc.meter=Math.min(1,S.pc.meter+dt*pcRate());
+if(!S.bee.on&&S.pc.rounds>=3){S.bee.on=true;if(!quiet)note('Bees unlocked! Open the Bees tab: two beehives are buzzing beside your peacock garden.')}
 if(S.bee.on)beeTick(dt,quiet);
 if(!S.ft.on&&S.sold>=10){S.ft.on=true;if(!quiet)note('Flytrap greenhouse unlocked! Your hens attract flies, and the flytraps are hungry. Open the Flytraps tab.')}
 if(S.ft.on)S.ft.meter=Math.min(1,S.ft.meter+dt*ftRate());
@@ -1017,13 +1054,13 @@ const B=S.av;
 $('blocked').hidden=B.on;$('bbody').hidden=!B.on;if(!B.on)return;
 const nb=B.birds.length,cnt={blue:0,green:0,white:0};B.birds.forEach(k=>cnt[k]++);
 $('flock').textContent=`${nb} bird${nb>1?'s':''}`;
-$('flockSub').textContent=Object.keys(cnt).filter(k=>cnt[k]).map(k=>`${cnt[k]} ${BR[k].n}`).join(' · ')+(blv('garden')?` · visitors pay $${fmt(nb*8*blv('garden'))}/min`:'');
+$('flockSub').textContent=Object.keys(cnt).filter(k=>cnt[k]).map(k=>`${cnt[k]} ${BR[k].n}`).join(' · ')+(blv('garden')?` · visitors pay $${fmt(nb*1*blv('garden'))}/min`:'');
 $('showRow').hidden=!B.show;if(B.show)$('showBtn').textContent=`Show the visitors +$${fmt(B.show.v)} (${fmtT(B.show.left)})`;
 if(sig.fan!==!!B.show){drawFan(!!B.show);sig.fan=!!B.show}
 $('bstK').textContent=blv('keeper')?`Bird keeper level ${blv('keeper')} is looking after the flock`:'';
 const full=B.basket>=basketCap();
 $('featN').textContent=`${B.basket} / ${basketCap()}`;
-$('featSub').textContent=full?'The basket is full! Gather feathers so birds keep dropping them.':`feathers waiting · plain $30, eye $90, or rare white $600`;
+$('featSub').textContent=full?'The basket is full! Gather feathers so birds keep dropping them.':`feathers waiting · plain $1, eye $20, or rare white $30`;
 $('featSub').style.color=full?'var(--red)':'';
 $('gatherBtn').disabled=!B.basket;
 $('incSub').textContent=`${B.eggs} egg${B.eggs===1?'':'s'} waiting (holds 6). ${B.inc.length} of ${incCap()} incubator spot${incCap()>1?'s':''} in use. Hatching takes ${fmtT(hatchTime())}.`+(nb<2?' You need at least 2 birds for eggs.':'');
@@ -1047,11 +1084,10 @@ function lockInfo(){
 const gro=UP.find(u=>u.id==='grocer'),shop=GUP.find(u=>u.id==='shop');
 const gT=S.g.on?'':S.sold<gro.at?`Sell ${fmt(gro.at-S.sold)} more cartons to unlock the grocery store contract on the Hens tab, then buy it ($${fmt(cost(gro))}).`:`Buy the grocery store contract ($${fmt(cost(gro))}) in the Hens tab upgrades.`;
 const gP=S.g.on?1:S.sold<gro.at?0.5*S.sold/gro.at:0.5+0.5*Math.min(1,S.money/cost(gro));
-const bT=S.av.on?'':!S.g.on?'First open the goat dairy, then reach the cheese shop contract there.':S.g.sold<shop.at?`Sell ${fmt(shop.at-S.g.sold)} more wheels of cheese to unlock the cheese shop contract on the Goats tab, then buy it ($${fmt(gcost(shop))}).`:`Buy the cheese shop contract ($${fmt(gcost(shop))}) in the Goat upgrades.`;
-const bP=S.av.on?1:!S.g.on?0:S.g.sold<shop.at?0.5*S.g.sold/shop.at:0.5+0.5*Math.min(1,S.money/gcost(shop));
-const mead=BUP.find(u=>u.id==='meadow');
-const eT=S.bee.on?'':!S.av.on?'First open the bird aviary, then plant a wildflower meadow there.':S.av.hatched<mead.at?`Hatch ${mead.at-S.av.hatched} more peacock chick${mead.at-S.av.hatched>1?'s':''} to unlock the wildflower meadow on the Birds tab, then plant it ($${fmt(bcost(mead))}).`:`Plant the wildflower meadow ($${fmt(bcost(mead))}) in the Bird upgrades.`;
-const eP=S.bee.on?1:!S.av.on?0:S.av.hatched<mead.at?0.5*S.av.hatched/mead.at:0.5+0.5*Math.min(1,S.money/bcost(mead));
+const bT=S.pc.on?'':!S.g.on?'First open the goat dairy, then reach the cheese shop contract there.':S.g.sold<shop.at?`Sell ${fmt(shop.at-S.g.sold)} more wheels of cheese to unlock the cheese shop contract on the Goats tab, then buy it ($${fmt(gcost(shop))}).`:`Buy the cheese shop contract ($${fmt(gcost(shop))}) in the Goat upgrades.`;
+const bP=S.pc.on?1:!S.g.on?0:S.g.sold<shop.at?0.5*S.g.sold/shop.at:0.5+0.5*Math.min(1,S.money/gcost(shop));
+const eT=S.bee.on?'':!S.pc.on?'First open the peacock show (it unlocks with the cheese shop contract on the Goats tab).':`Play the peacock show ${3-S.pc.rounds} more time${3-S.pc.rounds===1?'':'s'} to unlock bees.`;
+const eP=S.bee.on?1:!S.pc.on?0:Math.min(1,S.pc.rounds/3);
 return{gT,gP,bT,bP,eT,eP};
 }
 const nextBuyer=()=>S.queue.filter(c=>c.want<=S.cartons).sort((a,b)=>a.left/a.max-b.left/b.max)[0];
@@ -1146,7 +1182,7 @@ else{c.disabled=true;c.textContent=`Wax ${w}/${WAX_PER_CANDLE}`}
 let menuTab='wheel';function menuOpen(t){menuTab=t;$('menuov').hidden=false;for(const p of ROOT.querySelectorAll('.mpane'))p.hidden=p.id!=='mp-'+t;for(const b of ROOT.querySelectorAll('[data-mtab]'))b.setAttribute('aria-selected',b.dataset.mtab===t);sig.rn=null;sig.pool=null;sig.al=null;render()}
 const tipUntil=Date.now()+7000;
 function rotTip(){const show=!S.tipRot&&Date.now()<tipUntil&&matchMedia('(orientation:portrait) and (max-width:600px)').matches;$('rottip').hidden=!show}
-function boostsHTML(){return [S.b.rush>0?`<span class="boost">Egg rush ${fmtT(S.b.rush)}</span>`:'',S.b.help>0?`<span class="boost">Helping hands ${fmtT(S.b.help)}</span>`:'',S.b.calm>0?`<span class="boost">Calm crowd ${fmtT(S.b.calm)}</span>`:'',S.b.dbl>0?`<span class="boost">Double sales ${fmtT(S.b.dbl)}</span>`:'',S.b.market>0?`<span class="boost" style="background:#b8382c;color:#fff">Market day ${fmtT(S.b.market)}</span>`:'',S.closed?'<span class="boost off">Stand closed</span>':'',S.g.on&&S.g.orders.length&&S.tab!=='goats'?(()=>{const m=Math.min(...S.g.orders.map(o=>o.left));return`<button class="boost" data-tab="goats" style="border:0;cursor:pointer${m<90?';background:#d1495b;color:#fff':''}">${m<90?`Cheese order ending in ${fmtT(m)}`:`${S.g.orders.length} cheese order${S.g.orders.length>1?'s':''} waiting`}</button>`})():'',S.ft.on&&S.ft.meter>=1&&S.tab!=='traps'?'<button class="boost" data-tab="traps" style="border:0;cursor:pointer;background:#3f8f3a;color:#fff">The greenhouse is buzzing! Feed your flytraps</button>':'',S.spins>0&&!spinning?`<button class="boost" data-menuwheel="1" style="border:0;cursor:pointer">${S.spins} free spin${S.spins>1?'s':''} ready: spin the wheel</button>`:''].join('')}
+function boostsHTML(){return [S.b.rush>0?`<span class="boost">Egg rush ${fmtT(S.b.rush)}</span>`:'',S.b.help>0?`<span class="boost">Helping hands ${fmtT(S.b.help)}</span>`:'',S.b.calm>0?`<span class="boost">Calm crowd ${fmtT(S.b.calm)}</span>`:'',S.b.dbl>0?`<span class="boost">Double sales ${fmtT(S.b.dbl)}</span>`:'',S.b.market>0?`<span class="boost" style="background:#b8382c;color:#fff">Market day ${fmtT(S.b.market)}</span>`:'',S.closed?'<span class="boost off">Stand closed</span>':'',S.g.on&&S.g.orders.length&&S.tab!=='goats'?(()=>{const m=Math.min(...S.g.orders.map(o=>o.left));return`<button class="boost" data-tab="goats" style="border:0;cursor:pointer${m<90?';background:#d1495b;color:#fff':''}">${m<90?`Cheese order ending in ${fmtT(m)}`:`${S.g.orders.length} cheese order${S.g.orders.length>1?'s':''} waiting`}</button>`})():'',S.pc.on&&S.pc.meter>=1&&S.tab!=='birds'?'<button class="boost" data-tab="birds" style="border:0;cursor:pointer;background:#1f5fa8;color:#fff">The peacock is molting! Catch its feathers</button>':'',S.ft.on&&S.ft.meter>=1&&S.tab!=='traps'?'<button class="boost" data-tab="traps" style="border:0;cursor:pointer;background:#3f8f3a;color:#fff">The greenhouse is buzzing! Feed your flytraps</button>':'',S.spins>0&&!spinning?`<button class="boost" data-menuwheel="1" style="border:0;cursor:pointer">${S.spins} free spin${S.spins>1?'s':''} ready: spin the wheel</button>`:''].join('')}
 function wheelRender(){
 {const el=Object.keys(PRZ).filter(pOk),ps=el.join()+'|'+S.wheel.join();if(sig.pool!==ps){const lock=Object.keys(PRZ).length-el.length;$('poolTxt').textContent=`The wheel picks 8 of your ${el.length} prizes and reshuffles after every spin.`+(lock?` ${lock} more prize${lock>1?'s':''} unlock as your farm grows.`:' Every prize is unlocked!');$('pool').innerHTML=el.map(k=>`<span class="chip${S.wheel.includes(k)?' on':''}${PRZ[k].rare?' rare':''}">${PRZ[k].l}</span>`).join('');sig.pool=ps}}
 $('spinBtn').disabled=spinning||S.spins<1;$('spinBtn').textContent=spinning?'Spinning…':S.spins?`Spin (${S.spins} left)`:'No spins yet';
@@ -1155,16 +1191,16 @@ $('spinTxt').textContent=S.spins>=3?'Your spins are full. Use one so the next ca
 function render(){
 $('money').textContent='$'+fmt(S.money);rotTip();upRender();if(S.tab==='hens')ovHens();if(S.g.on&&S.tab==='goats')ovGoats();if(S.av.on&&S.tab==='birds')ovBirds();if(S.bee.on&&S.tab==='bees')ovBees();
 const mOpen=!$('menuov').hidden;
-const onG=S.tab==='goats',onB=S.tab==='birds',onT=S.tab==='traps',onE=S.tab==='bees',L=lockInfo();
+const onG=S.tab==='goats',onB=S.tab==='birds',onT=S.tab==='traps',onE=S.tab==='bees',onP=S.tab==='puzzle',L=lockInfo();
 $('tab-bees').hidden=!onE;$('tabBees').setAttribute('aria-selected',onE);
-$('tab-hens').hidden=onG||onB||onT||onE;$('tab-traps').hidden=!onT;$('tabTraps').setAttribute('aria-selected',onT);$('tab-goats').hidden=!onG;$('tab-birds').hidden=!onB;
-$('tabHens').setAttribute('aria-selected',!onG&&!onB&&!onT&&!onE);$('tabGoats').setAttribute('aria-selected',onG);$('tabBirds').setAttribute('aria-selected',onB);
+$('tab-hens').hidden=onG||onB||onT||onE||onP;$('tab-puzzle').hidden=!onP;$('tabPuzzle').setAttribute('aria-selected',onP);$('tab-traps').hidden=!onT;$('tabTraps').setAttribute('aria-selected',onT);$('tab-goats').hidden=!onG;$('tab-birds').hidden=!onB;
+$('tabHens').setAttribute('aria-selected',!onG&&!onB&&!onT&&!onE&&!onP);$('tabGoats').setAttribute('aria-selected',onG);$('tabBirds').setAttribute('aria-selected',onB);
 const tl=(el,name,on,seen)=>{el.classList.toggle('locked',!on);el.setAttribute('title',on?'':'Locked: tap to see how to unlock');el.innerHTML=name+(on?(seen?'':'<span class="new">New</span>'):'<svg class="lk" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="2" fill="currentColor"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>')};
-tl($('tabGoats'),'Goats',S.g.on,S.g.seen);tl($('tabBees'),'Bees',S.bee.on,S.bee.seen);$('elockTxt').textContent=L.eT;$('elockBar').style.width=(100*L.eP).toFixed(1)+'%';tl($('tabTraps'),'Flytraps',S.ft.on,S.ft.seen);tl($('tabBirds'),'Birds',S.av.on,S.av.seen);
+tl($('tabGoats'),'Goats',S.g.on,S.g.seen);tl($('tabBees'),'Bees',S.bee.on,S.bee.seen);$('elockTxt').textContent=L.eT;$('elockBar').style.width=(100*L.eP).toFixed(1)+'%';tl($('tabTraps'),'Flytraps',S.ft.on,S.ft.seen);tl($('tabBirds'),'Peacocks',S.pc.on,S.pc.seen);$('tabPuzzle').innerHTML='Puzzle'+(S.pz.last!==pzDay()&&!onP?'<span class="new">Today</span>':'');
 $('glockTxt').textContent=L.gT;$('glockBar').style.width=(100*L.gP).toFixed(1)+'%';$('blockTxt').textContent=L.bT;$('blockBar').style.width=(100*L.bP).toFixed(1)+'%';
-if(onE){eRender();$('counts').innerHTML=S.bee.on?`<span>Honey in hives <b>${S.bee.honey}/${hiveCap()}</b></span><span>Jars <b>${fmt(S.bee.jars)}</b></span><span>Wax <b>${Math.floor(S.bee.wax)}</b></span><span>Candles <b>${S.bee.candles}</b></span><span>Jars sold <b>${fmt(S.bee.sold)}</b></span>`:'<span>The bee meadow opens on the Birds tab</span>'}else
+if(onP){pzRender();$('counts').innerHTML=`<span>Today <b>${S.pz.last===pzDay()?'Solved':'Not solved yet'}</b></span><span>Streak <b>${fmt(S.pz.streak)} day${S.pz.streak===1?'':'s'}</b></span><span>Puzzles solved <b>${fmt(S.pz.solved)}</b></span>`}else if(onE){eRender();$('counts').innerHTML=S.bee.on?`<span>Honey in hives <b>${S.bee.honey}/${hiveCap()}</b></span><span>Jars <b>${fmt(S.bee.jars)}</b></span><span>Wax <b>${Math.floor(S.bee.wax)}</b></span><span>Candles <b>${S.bee.candles}</b></span><span>Jars sold <b>${fmt(S.bee.sold)}</b></span>`:'<span>The bee meadow opens on the Birds tab</span>'}else
 if(onT){ftRender();$('counts').innerHTML=S.ft.on?`<span>Fly meter <b>${Math.floor(S.ft.meter*100)}%</b></span><span>Best score <b>${fmt(S.ft.best)}</b></span><span>Flies caught <b>${fmt(S.ft.caught)}</b></span>`:'<span>The greenhouse opens after 10 cartons sold</span>'}else
-if(onB){bRender();$('counts').innerHTML=S.av.on?`<span>Feathers <b>${S.av.basket}/${basketCap()}</b></span><span>Eggs <b>${S.av.eggs}</b></span><span>Hatching <b>${S.av.inc.length}</b></span><span>Chicks <b>${S.av.chicks.length}</b></span>`+(S.av.show?'<span><b>Peacock show!</b></span>':''):'<span>Aviary opens with the cheese shop contract</span>'}else
+if(onB){pcRender();$('counts').innerHTML=S.pc.on?`<span>Feather meter <b>${Math.floor(S.pc.meter*100)}%</b></span><span>Best score <b>${fmt(S.pc.best)}</b></span><span>Shows played <b>${fmt(S.pc.rounds)}</b></span>`:'<span>The peacock show opens with the cheese shop contract</span>'}else
 if(onG){gRender();$('counts').innerHTML=S.g.on?`<span>Milk to collect <b>${S.g.udder}/${udderCap()}</b></span><span>Milk <b>${fmt(S.g.milk)} L</b></span><span>Chèvre <b>${S.g.chev}</b></span><span>Tomme <b>${S.g.tom}</b></span><span>Wheels sold <b>${fmt(S.g.sold)}</b></span>`+(S.g.orders.length?`<span>Orders <b>${S.g.orders.length}</b></span>`:''):'<span>Goat dairy opens with the grocery contract</span>'}
 else $('counts').innerHTML=`<span>Nest <b>${S.nest}/${nestCap()}</b></span><span>Loose eggs <b>${S.loose}</b></span><span>Cartons <b>${S.cartons}</b></span>`+(S.queue.length?`<span>In line <b>${S.queue.length}</b></span>`:'');
 const onH=!onG&&!onB&&!onT&&!onE;
@@ -1202,8 +1238,9 @@ for(const u of UP){const b=$('ub-'+u.id);if(b)b.disabled=maxed(u)||S.money<cost(
 const r=rating(),rr=Math.round(r),m=repMult();
 $('hdrStars').innerHTML=starTxt(rr)+' '+r.toFixed(1);
 if(mOpen&&menuTab==='rep'){$('repStars').innerHTML=starTxt(rr)+' '+r.toFixed(1);
+{const nx=PERKS.find(x=>S.five<x.n);$('fiveTxt').textContent=`${fmt(S.five)} five-star reviews.`+(nx?` ${nx.n-S.five} more to unlock ${nx.name}.`:' All perks unlocked!');$('perks').innerHTML=PERKS.map(x=>`<div class="perk${S.five>=x.n?'':' off'}"><span><b>${x.name}</b> · ${x.d}</span><span>${S.five>=x.n?'✓ Active':Math.min(S.five,x.n)+' / '+x.n}</span></div>`).join('')}
 $('repSub').textContent=S.rev.length?`Average of your last ${S.rev.length} review${S.rev.length>1?'s':''} (up to 20)${S.g.on?', from stand buyers and cheese customers':''}. Fast = 5★, slow = 3–4★, clerk = 4★, walked off or missed order = 1★.`:'New stand, no reviews yet. Your first buyers set your rating.';
-$('repEff').innerHTML=[S.g.on?`<li class="${m>=1?'good':'bad'}">Cheese orders arrive ${Math.abs(m-1)<0.01?'at the normal rate':Math.round(Math.abs(m-1)*100)+'% '+(m>1?'more':'less')+' often'}${haggle()?' and pay 10% less':''}</li>`:'',Math.abs(m-1)<0.01?'<li>Buyers stop by at the normal rate</li>':`<li class="${m>1?'good':'bad'}">Buyers come ${Math.round(Math.abs(m-1)*100)}% ${m>1?'more':'less'} often</li>`,r>=4.5?'<li class="good">Local favourite: tips are 30% instead of 20%</li>':'<li>Reach 4.5★ for bigger tips (30%)</li>',haggle()?'<li class="bad">Under 2.5★: buyers haggle $1 off every carton</li>':'<li>Drop under 2.5★ and buyers haggle $1 off</li>'].join('');
+$('repEff').innerHTML=[S.g.on?`<li class="${m>=1?'good':'bad'}">Cheese orders arrive ${Math.abs(m-1)<0.01?'at the normal rate':Math.round(Math.abs(m-1)*100)+'% '+(m>1?'more':'less')+' often'}${haggle()?' and pay 10% less':''}</li>`:'',Math.abs(m-1)<0.01?'<li>Buyers stop by at the normal rate</li>':`<li class="${m>1?'good':'bad'}">Buyers come ${Math.round(Math.abs(m-1)*100)}% ${m>1?'more':'less'} often</li>`,r>=4.5?'<li class="good">Local favourite: tips are 30% instead of 20%</li>':'<li>Reach 4.5★ for bigger tips (30%)</li>',haggle()?'<li class="bad">Under 2★: buyers haggle $1 off every carton</li>':'<li>Drop under 2★ and buyers haggle $1 off</li>'].join('');
 }
 if(mOpen&&menuTab==='rep'&&sig.rn!==S.rn){$('reviews').innerHTML=S.log.length?S.log.map(v=>`<div class="rv">${v.k==='cheese'?'<span class="vip">Cheese</span>':''}${starTxt(v.st)} <b>${v.name}</b> <q>${v.t}</q></div>`).join(''):'<div class="sub">Reviews from your buyers show up here.</div>';sig.rn=S.rn}
 if(mOpen&&menuTab==='rec')$('stats').innerHTML=`<span>Cartons sold <b>${fmt(S.sold)}</b></span><span>Money earned <b>$${fmt(S.earned)}</b></span><span>Eggs laid <b>${fmt(S.eggs)}</b></span><span>Tips earned <b>$${fmt(S.tips)}</b></span><span>Five-star reviews <b>${fmt(S.five)}</b></span><span>Golden eggs found <b>${fmt(S.goldTot)}</b></span><span>Buyers who walked off <b>${fmt(S.missed)}</b></span>`+(S.g.on?`<span>Wheels of cheese sold <b>${fmt(S.g.sold)}</b></span><span>Goat dairy earnings <b>$${fmt(S.g.earned)}</b></span><span>Cheese orders missed <b>${fmt(S.g.missed||0)}</b></span>`:'')+(S.ft.on?`<span>Feeding rounds <b>${fmt(S.ft.rounds)}</b></span><span>Flies fed to flytraps <b>${fmt(S.ft.caught)}</b></span><span>Best feeding score <b>${fmt(S.ft.best)}</b></span><span>Flytrap earnings <b>$${fmt(S.ft.earned)}</b></span>`:'')+(S.bee.on?`<span>Jars of honey sold <b>${fmt(S.bee.sold)}</b></span><span>Honey earnings <b>$${fmt(S.bee.earned)}</b></span>`:'')+(S.av.on?`<span>Chicks hatched <b>${fmt(S.av.hatched)}</b></span><span>Feathers sold <b>${fmt(S.av.fsold)}</b></span><span>Aviary earnings <b>$${fmt(S.av.earned)}</b></span>`:'');
@@ -1222,10 +1259,6 @@ if(S.gold){let v=0;for(let i=0;i<S.gold;i++)v+=Math.round(Math.max(15+Math.rando
 render()};
 $('closeBtn').onclick=$('closeBtn2').onclick=()=>{S.closed=!S.closed;note(S.closed?'You flipped the sign to Closed. Relax: no new egg buyers or cheese orders, and order timers are paused until you open again.':'The farm stand is open again!');cloudSave(false);render()};
 $('spinBtn').onclick=spin;
-$('gatherBtn').onclick=()=>{gatherFeathers(false);render()};
-$('incBtn').onclick=()=>{if(incubate())render()};
-$('hatchBtn').onclick=()=>{const n=hatch(false);if(n){float(`+${n} chick${n>1?'s':''}`,80,40,'star');render()}};
-$('showBtn').onclick=()=>{const B=S.av;if(!B.show)return;const v=B.show.v;addCash(v);B.earned+=v;B.show=null;float(`+$${fmt(v)} show!`,55,25,'star');note(`The visitors loved it! They tipped $${fmt(v)}.`);render()};
 $('milkBtn').onclick=()=>{const G=S.g;if(!G.udder)return;float(`+${G.udder} L milk`,20,40);G.milk+=G.udder;G.udder=0;render()};
 $('sellMilk').onclick=()=>{const G=S.g;if(!G.milk)return;const v=G.milk*milkPrice();addCash(v);G.earned+=v;float(`+$${fmt(v)}`,30,30,'star');G.milk=0;render()};
 $('mkChevre').onclick=()=>{if(startCheese('chevre'))render()};
@@ -1337,10 +1370,160 @@ if(!S.ft.on){$('tlockTxt').textContent=`Sell ${Math.max(0,10-S.sold)} more carto
 const p=Math.floor(S.ft.meter*100),mins=Math.ceil((1-S.ft.meter)/ftRate()/60);
 $('fMeterBar').style.width=p+'%';$('fMeterTxt').textContent=p>=100?'Full!':`${p}% · full in about ${mins} min`;
 $('ftBees').textContent=S.bee.on?`Your ${S.bee.hives} beehives send extra bees into the greenhouse: about ${Math.round(beeShare()*100)}% of the bugs are bees. Each bee you let fly away is +5 points.`:'Each bee you let fly away is +5 points.';
-$('ftPay').innerHTML=p>=100?`The fly meter is <b>full</b>, so this round pays the full reward. A 400-point round is worth about $${fmt(ftReward(400,1))}, about 2 minutes of what your farm earns.`:`The fly meter is <b>${p}% full</b>, so this round pays ${p}% of the full reward. You can play any time, just for fun too.`;
+$('ftPay').innerHTML=p>=100?`The fly meter is <b>full</b>, so this round pays the full reward. A 400-point round is worth about $${fmt(niceAmt(2*steadyIpm()))}, about 2 minutes of what your farm earns.`:`The fly meter is <b>${p}% full</b>, so this round pays ${p}% of the full reward. You can play any time, just for fun too.`;
 }
 $('ftStartBtn').onclick=ftStart;$('ftAgainBtn').onclick=()=>{$('ftEndOv').hidden=true;$('ftStartOv').hidden=false;render()};
 $('ftscene').addEventListener('pointerdown',e=>{const h=e.target.closest('.fthit');if(h){e.preventDefault();ftTap(+h.dataset.i)}});
+// ---- Peacock show (mini game): catch a molting peacock's feathers ----
+const pcRate=()=>(1+0.06*Math.max(0,(S.g.goats||2)-2))/600;
+const pcReward=(score,m)=>Math.round(Math.min(score/400*2,3)*ipm()*m);
+const PC_ROUND=45,PC_BY=392,PC_BIRDY=118;
+const PC_FACTS=['Only male peafowl, called peacocks, grow the long, colorful train. Females are called peahens.',
+'Peacocks shed their train feathers every year after the breeding season and grow a whole new set.',
+'The "eyes" on a peacock\'s train feathers are called ocelli.',
+'A peacock\'s train isn\'t its tail. Those long feathers grow from its back, and the shorter real tail feathers underneath help hold the train up when it fans out.',
+'White peafowl aren\'t albino. They\'re a color variety called leucistic.'];
+let pcFact=Math.floor(Math.random()*PC_FACTS.length),pcMsgT;
+const P={items:[],score:0,combo:0,best:0,caught:0,eye:0,white:0,missed:0,leaves:0,t0:0,last:0,left:PC_ROUND,running:false,spawnAcc:0,m:1,bx:400,tx:400,birdX:400,dir:1,keys:{}};
+const pcMsg=t=>{$('pcMsg').textContent=t;clearTimeout(pcMsgT);pcMsgT=setTimeout(()=>$('pcMsg').textContent='',2200)};
+const pcMult=()=>Math.min(5,1+Math.floor(P.combo/4));
+function pcFloat(txt,x,y,col){const t=ftEl('text',{x,y,'text-anchor':'middle',class:'ftfloat',fill:col||'#2a1f16',stroke:'#fffaf0','stroke-width':4,'paint-order':'stroke'},$('pcFx'));t.textContent=txt;const st=performance.now();
+(function up(){const k=(performance.now()-st)/900;if(k>=1){t.remove();return}t.setAttribute('y',y-40*k);t.setAttribute('opacity',1-k);requestAnimationFrame(up)})()}
+// the peacock (fanned train) and the basket
+{let h='';for(let i=0;i<13;i++){const a=(-165+i*(150/12))*Math.PI/180,x=Math.cos(a)*72,y=Math.sin(a)*60;
+h+=`<path d="M0 6L${(x*.9).toFixed(1)} ${(y*.9+6).toFixed(1)}" stroke="#2f6b3a" stroke-width="10" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="${(y+6).toFixed(1)}" r="8" fill="#2f8a5a"/><circle cx="${x.toFixed(1)}" cy="${(y+6).toFixed(1)}" r="4.5" fill="#e9b949"/><circle cx="${x.toFixed(1)}" cy="${(y+6).toFixed(1)}" r="2.2" fill="#1f5fa8"/>`}
+$('pcBird').innerHTML=`<g id="pcBirdIn">${h}<path d="M-4 18v14M6 18v14" stroke="#8a7a5a" stroke-width="2.5"/><ellipse cx="0" cy="8" rx="15" ry="11" fill="#1f5fa8"/><ellipse cx="-3" cy="10" rx="9" ry="6" fill="#b59a6a" opacity=".55"/><path d="M6 2Q12-12 12-22l5 2Q16-8 12 6z" fill="#1f5fa8"/><circle cx="14" cy="-24" r="5" fill="#1f5fa8"/><path d="M18-25l6 2-6 2z" fill="#c9b48c"/><circle cx="15" cy="-25" r="1.3" fill="#1d1d1d"/><path d="M13-29l-2-6M14-29v-7M15-29l2-6" stroke="#1f5fa8" stroke-width="1.2"/></g>`;
+$('pcBasket').innerHTML='<g id="pcBasketIn"><path d="M-56 -26h112l-12 34h-88z" fill="#b5834f" stroke="#7a5230" stroke-width="2"/><path d="M-52-15h104M-48-4h96M-30-26l-4 34M0-26v34M30-26l4 34" stroke="#8a5f36" stroke-width="2"/><path d="M-58-28h116" stroke="#7a5230" stroke-width="5" stroke-linecap="round"/></g>'}
+function pcMakeItem(){
+const el=(performance.now()-P.t0)/1000,r=Math.random(),leafShare=Math.min(0.22,0.1+el*0.003);
+const type=r<leafShare?'leaf':r<leafShare+0.04?'white':r<leafShare+0.3?'eye':'plain';
+const it={type,x0:Math.max(40,Math.min(760,P.birdX+(Math.random()*100-50))),x:0,y:PC_BIRDY+20,vy:70+Math.min(100,el*2.2)+Math.random()*25,ph:Math.random()*9,amp:20+Math.random()*30};
+const g=ftEl('g',{},$('pcItems'));it.g=g;
+if(type==='leaf'){ftEl('path',{d:'M0-16L4-6L14-9L8 0L14 7L4 5L0 16L-4 5L-14 7L-8 0L-14-9L-4-6Z',fill:'#e0602a',stroke:'#9a3f14','stroke-width':1.5},g);ftEl('path',{d:'M0-10V24',stroke:'#9a3f14','stroke-width':2},g)}
+else{const fill=type==='eye'?'#2f8a5a':type==='white'?'#fbfaf5':'#e2d3ad';
+ftEl('path',{d:'M0-24C5-13 5 13 0 24C-5 13-5-13 0-24Z',fill,stroke:type==='white'?'#bdb5a2':'#5f5a3a','stroke-width':1.2},g);ftEl('path',{d:'M0-20V26',stroke:'#5f5a3a','stroke-width':1.4},g);
+if(type==='eye'){ftEl('circle',{cx:0,cy:-8,r:5.5,fill:'#e9b949'},g);ftEl('circle',{cx:0,cy:-8,r:3.2,fill:'#2f6b9a'},g);ftEl('circle',{cx:0,cy:-8,r:1.5,fill:'#1d1d1d'},g)}
+if(type==='white')ftEl('circle',{cx:0,cy:0,r:24,fill:'none',stroke:'#ffd23f','stroke-width':1.5,opacity:.8},g)}
+P.items.push(it)}
+function pcFrame(now){
+if(!P.running)return;const dt=Math.min(0.05,(now-P.last)/1000);P.last=now;
+P.left=PC_ROUND-(now-P.t0)/1000;if(P.left<=0){pcEnd();return}
+const el=(now-P.t0)/1000,fs=ftFS();
+// peacock struts back and forth along the wall
+P.birdX+=P.dir*(60+el*0.8)*dt;if(P.birdX>700){P.birdX=700;P.dir=-1}if(P.birdX<100){P.birdX=100;P.dir=1}
+$('pcBird').setAttribute('transform',`translate(${P.birdX.toFixed(1)} ${PC_BIRDY}) scale(${P.dir} 1)`);
+// spawn feathers faster as the round goes on
+P.spawnAcc+=dt;if(P.spawnAcc>Math.max(0.32,0.62-el*0.007)){P.spawnAcc=0;pcMakeItem()}
+// basket: arrow keys or drag
+if(P.keys.L)P.tx-=560*dt;if(P.keys.R)P.tx+=560*dt;P.tx=Math.max(60,Math.min(740,P.tx));
+P.bx+=(P.tx-P.bx)*Math.min(1,dt*16);$('pcBasket').setAttribute('transform',`translate(${P.bx.toFixed(1)} ${PC_BY}) scale(${fs>1?1.25:1})`);
+const half=(fs>1?70:58);
+for(const it of P.items){it.y+=it.vy*dt;it.x=it.x0+Math.sin(now/600+it.ph)*it.amp;
+it.g.setAttribute('transform',`translate(${it.x.toFixed(1)} ${it.y.toFixed(1)}) rotate(${(Math.sin(now/500+it.ph)*30).toFixed(1)}) scale(${fs})`);
+if(!it.done&&it.y>=PC_BY-30&&it.y<=PC_BY+8&&Math.abs(it.x-P.bx)<half){it.done=1;
+if(it.type==='leaf'){P.score=Math.max(0,P.score-10);P.combo=0;P.leaves++;pcFloat('-10 leaf',it.x,it.y-20,'#b8382c');if(P.leaves===1)pcMsg('Careful! Leaves cost points. Dodge them.')}
+else{P.combo++;P.best=Math.max(P.best,P.combo);const base=it.type==='white'?50:it.type==='eye'?15:5,pts=base*pcMult();P.score+=pts;P.caught++;if(it.type==='eye')P.eye++;if(it.type==='white'){P.white++;pcMsg('A rare white feather!')}
+pcFloat(`+${pts}`,it.x,it.y-20,it.type==='white'?'#a86b00':it.type==='eye'?'#24601f':'#2a1f16')}}
+if(!it.done&&it.y>470){it.done=1;if(it.type!=='leaf'){P.missed++;if(it.type!=='plain')P.combo=0}}}
+for(const it of P.items)if(it.done)it.g.remove();P.items=P.items.filter(it=>!it.done);
+$('pTime').textContent=Math.ceil(P.left);$('pScore').textContent=P.score;$('pCombo').textContent='×'+pcMult();$('pCaught').textContent=P.caught;
+requestAnimationFrame(pcFrame)}
+function pcReset(){for(const it of P.items)it.g.remove();P.items=[];Object.assign(P,{score:0,combo:0,best:0,caught:0,eye:0,white:0,missed:0,leaves:0,spawnAcc:0.4,bx:400,tx:400,birdX:400,dir:1,keys:{}})}
+function pcStart(){if(!S.pc.on||P.running)return;pcReset();P.m=S.pc.meter;S.pc.meter=0;S.pc.rounds++;$('pcStartOv').hidden=true;$('pcEndOv').hidden=true;ftScrollTo($('pcscene'));$('pcscene').style.touchAction='none';P.running=true;P.t0=P.last=performance.now();pcMakeItem();requestAnimationFrame(pcFrame);save()}
+function pcEnd(){if(!P.running)return;P.running=false;$('pTime').textContent=0;$('pcscene').style.touchAction='';
+const reward=pcReward(P.score,P.m);addCash(reward);S.bonusTot=(S.bonusTot||0)+reward;S.pc.earned+=reward;S.pc.caught+=P.caught;S.pc.best=Math.max(S.pc.best,P.score);
+$('pcEndTitle').textContent=P.caught>=40?'What a haul of feathers!':P.caught>=20?'Lovely catch!':'Show\'s over!';
+$('pcEndStats').innerHTML=`<span>Score</span><b>${P.score}</b><span>Feathers caught</span><b>${P.caught}</b><span>Eye feathers</span><b>${P.eye}</b><span>White feathers</span><b>${P.white}</b><span>Missed</span><b>${P.missed}</b><span>Leaves caught</span><b>${P.leaves}</b><span>Best combo</span><b>${P.best}</b>`;
+const beeLine=S.bee.on?'':S.pc.rounds>=3?' <b>Bees are unlocked!</b> Open the Bees tab.':` Play ${3-S.pc.rounds} more show${3-S.pc.rounds===1?'':'s'} to unlock bees.`;
+$('pcReward').innerHTML=(reward?`You earned <b>$${fmt(reward)}</b> for the farm${P.m<0.995?` (the feather meter was ${Math.floor(P.m*100)}% full)`:''}.`:'The feather meter was empty, so this show was just for fun. It fills back up as you farm.')+beeLine;
+$('pcFact').innerHTML='<b>Peacock fact:</b> '+PC_FACTS[pcFact];pcFact=(pcFact+1)%PC_FACTS.length;$('pcEndOv').hidden=false;if(innerWidth<600)ftScrollTo($('pcEndOv'));
+for(const it of P.items)it.g.remove();P.items=[];save();render()}
+function pcAbort(){if(P.running)pcEnd()}
+// ---- Daily puzzle: one a day, alternating "fence the pens" and "honeycomb sorting" ----
+const steadyIpm=()=>{const v=ipm();if(!S.ipmS||Math.abs(v-S.ipmS)/S.ipmS>0.25)S.ipmS=v;return S.ipmS};
+const niceAmt=x=>{x=Math.round(x);if(x<100)return x;const d=10**(Math.floor(Math.log10(x))-1);return Math.round(x/d)*d};
+// The puzzle reward is set once per day (when first shown) so it doesn't jump around as income changes.
+const pzReward=()=>{const day=pzDay();if(S.pz.rday!==day){S.pz.rday=day;S.pz.rval=niceAmt(10*steadyIpm())}return S.pz.rval};
+const pzDay=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const pzType=day=>day%2===0?'fence':'hive';
+const pzRng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const PZ={day:-1,type:'',fence:null,pens:[],drag:null,hive:null,sel:-1,moves:0,solvedNow:false};
+// Fence the pens: split the grid into rectangles; each pen holds one sign whose number is its size.
+function genFence(r){const N=6,own=Array(N*N).fill(-1),signs=[];
+for(let i=0;i<N*N;i++){if(own[i]>=0)continue;const x=i%N,y=Math.floor(i/N),c=[];
+for(let h=1;h<=N-y;h++)for(let w=1;w<=N-x;w++){const a=w*h;if(a>6)continue;let ok=true;for(let yy=y;yy<y+h&&ok;yy++)for(let xx=x;xx<x+w;xx++)if(own[yy*N+xx]>=0){ok=false;break}if(ok)c.push({x,y,w,h,a})}
+const wt=c.map(q=>q.a===1?0.12:q.a>=3?1.3:1);let k=r()*wt.reduce((a,b)=>a+b,0),ch=c[0];for(let j=0;j<c.length;j++){k-=wt[j];if(k<0){ch=c[j];break}}
+for(let yy=ch.y;yy<ch.y+ch.h;yy++)for(let xx=ch.x;xx<ch.x+ch.w;xx++)own[yy*N+xx]=signs.length;
+signs.push({x:ch.x+Math.floor(r()*ch.w),y:ch.y+Math.floor(r()*ch.h),n:ch.a})}
+return{N,signs}}
+const penOk=(f,pn)=>{const inside=f.signs.filter(g=>g.x>=pn.x&&g.x<pn.x+pn.w&&g.y>=pn.y&&g.y<pn.y+pn.h);return inside.length===1&&inside[0].n===pn.w*pn.h};
+const fenceSolved=()=>{const f=PZ.fence;return PZ.pens.reduce((a,pn)=>a+pn.w*pn.h,0)===f.N*f.N&&PZ.pens.every(pn=>penOk(f,pn))};
+// Honeycomb sorting: swap neighbouring cells until each honey colour is one connected patch.
+const HEX_D=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
+const HONEY=[{c:'#f7dc7a',n:'Clover',d:1},{c:'#e3a12f',n:'Wildflower',d:2},{c:'#8d4f1e',n:'Buckwheat',d:3}];
+// 200 honeycomb puzzles, each with the fewest swaps that solve it (found by exhaustive search when the bank was built).
+// Each entry: 19 cells (honey type 0/1/2, in the board's cell order) then the fewest number of moves.
+const HIVE_BANK=["12110002221011002026","00011201220021212104","00012200100221121124","10122002121122100004","20120220221101011005","11020001020211102224","00202120021211210104","00111001201022221204","20011001002220211126","20222120002100111013","02210020002111120123","10001001120022121223","11010012200020122215","02200020112211112005","01011201202012012024","21111202100020212004","21112102201120200003","10121102021122002003","01011002110222201024","21010101100221202204","20212120122100010104","21122102200100102013","11020011210021202203","02010120022201121105","02000220201201111123","02100220022201111013","11001221100020201225","10010101102022212203","22122011122100000015","01012021000221201125","02021002111010022126","21011100110022202204","21122120210110002005","21222210211000010103","21202212012000110105","02102122002102011014","00120001112021021225","20001211000011221224","00010101012202222114","21111102202002002105","02002220102100121113","10021001110022222103","11001012201022002214","10102112102022100205","21122200001022110105","10001001101212202223","12101120211000202206","20201201110011002225","22022110012120110003","20220110211201200015","02212000000211211215","10011001202012210224","20011011221021002204","20210220022000111115","12020021000110221125","22110220012102000115","11121002020120012203","12220110121102002005","20102220201100120113","22102020012100112014","10012112021022002014","21121102100221000204","21202011122200010106","12210101010020201225","00012200101210221214","10011100212012002223","22210220100100110214","22111012210010022005","10112000110210202224","11121102120000202023","02000211102202101126","00001021020221121123","00220000122111121206","20000020012211211123","10021000012211221205","10001201100220122124","22200221210100110013","02200210012220111014","22121121001102002004","00212021021200120114","21112102201100220004","22022100022101111005","21112002211100000224","01220120202100121015","10201222002201110014","02010001220201211124","00120221002202111016","20020120012201210114","11120100110222002205","22121202001200100115","00220121001202201115","10121001010212002224","02200210002201112113","01122212002100120013","02220210211120000114","11022011220011002024","10012001010120122224","11122101000020212024","01011021110020220224","10012211210020200126","12222102000100110215","00201001102221201214","11121202200022011004","02000222002211110114","12020212211121000005","00200021112001221213","12101102200120212004","10000200202111221124","11110202211002002024","22121012002021110003","22210212210100000114","11001001110222022203","02122210201020110104","01220220012200101114","21121101020022000215","12022111221120000004","11010021210021002223","02200122001102210113","22102112001202100105","10002220102211001125","02222221100100110014","12010002101012222105","12012110120021002026","02022010001211121026","10122010201021010226","11010020002221011225","20211020001220110126","21122012011200020014","21122100001120212004","11010202221211002005","00012020022211101213","02010200010211221214","02001001212211200125","21202122021100010104","11021112220020000124","11221122200011002004","20122020001122010114","21122110000022211005","21121212020121000003","00021001112021021223","10001020121010222125","00220221002101121014","11012100120221022005","22102012011202110004","02000121012220021115","12021101201120202005","21120210011222100004","12111002122001020205","21011012201020010226","01021002021012211026","22002112201100210104","00021021002021211125","00012100002211212125","11120202202100110025","20122120211100002015","10010002121012221024","10100021002012211226","22200012120110210015","00011020100221221213","10022011120010102225","11010202121021022004","02000210012110221215","12222112121000010003","12122120211020010004","20200200211212011106","21200120221200100114","12201210210200210105","01122211121022000004","11122012220010100204","22120220011100121003","00102220021211011025","11010002102112002224","00011001121222021204","21122012011102000023","01112102110020202203","10112102100022102024","22122002011102100014","01012200110021201225","22102222101100100014","00020021101221221015","11120021122002102006","01112012120021002203","00002201100211211223","22122010012101012004","02001221002210120114","02101001110022202124","01011001202221021204","11111202201002002023","21010021100022011226","01011000022211220214","12122112000010012205","11120220220120100015","01011001210002222124","21202120221000110014","12120112210020010025","00212221100001121025","02010010120202221115","00000121012202122114","12222020121000110015","10222012111010200206"];
+function genHive(k){const cells=[];for(let q=-2;q<=2;q++)for(let rr=-2;rr<=2;rr++)if(Math.max(Math.abs(q),Math.abs(rr),Math.abs(q+rr))<=2)cells.push({q,r:rr});
+const idx={};cells.forEach((c,i)=>idx[c.q+','+c.r]=i);const nb=cells.map(c=>HEX_D.map(([dq,dr])=>idx[(c.q+dq)+','+(c.r+dr)]).filter(v=>v!==undefined));
+const n=HIVE_BANK.length,e=HIVE_BANK[((k%n)+n)%n],col=[...e.slice(0,19)].map(Number);return{cells,nb,col,start:col.slice(),par:+e[19]}}
+function hiveSolved(H){for(let t=0;t<3;t++){const cs=H.col.map((v,i)=>v===t?i:-1).filter(i=>i>=0);if(!cs.length)continue;const seen=new Set([cs[0]]),st=[cs[0]];
+while(st.length){const a=st.pop();for(const b of H.nb[a])if(H.col[b]===t&&!seen.has(b)){seen.add(b);st.push(b)}}if(seen.size!==cs.length)return false}return true}
+function pzSetup(){const day=pzDay();if(PZ.day===day)return;PZ.day=day;PZ.type=pzType(day);const r=pzRng(day*7919+13);
+PZ.practice=false;PZ.winClosed=false;PZ.perfDone=0;PZ.pens=[];PZ.drag=null;PZ.sel=-1;PZ.moves=0;PZ.solvedNow=false;if(PZ.type==='fence')PZ.fence=genFence(r);else PZ.hive=genHive(Math.floor(day/2));pzDraw()}
+function pzPractice(t){const r=pzRng((Math.random()*1e9)|0);PZ.practice=true;PZ.type=t;PZ.pens=[];PZ.drag=null;PZ.sel=-1;PZ.moves=0;PZ.solvedNow=false;PZ.winClosed=false;PZ.perfDone=0;PZ.reward=0;if(t==='fence')PZ.fence=genFence(r);else{const today=Math.floor(pzDay()/2)%HIVE_BANK.length;let k;do{k=Math.floor(Math.random()*HIVE_BANK.length)}while(k===today);PZ.hive=genHive(k)}pzDraw();render()}
+function pzCheck(){const solved=PZ.type==='fence'?fenceSolved():hiveSolved(PZ.hive);if(!solved||PZ.solvedNow)return;PZ.solvedNow=true;PZ.winClosed=false;if(PZ.type==='hive'&&PZ.moves===PZ.hive.par&&!PZ.perfDone){PZ.perfDone=1;S.pz.perfect=(S.pz.perfect||0)+1}pzDraw();if(PZ.practice){PZ.reward=0;note('Practice puzzle solved! Nice work.');render();return}
+const day=pzDay();if(S.pz.last!==day){const reward=pzReward();addCash(reward);S.bonusTot=(S.bonusTot||0)+reward;S.pz.earned+=reward;S.pz.solved++;S.pz.streak=S.pz.last===day-1?S.pz.streak+1:1;S.pz.last=day;PZ.reward=reward;
+note(`Puzzle solved! You earned $${fmt(reward)}. Streak: ${S.pz.streak} day${S.pz.streak===1?'':'s'}.`);cloudSave(false)}else PZ.reward=0;render()}
+function pzDraw(){const sv=$('pzSvg');if(!sv)return;let h='';
+if(PZ.type==='fence'){const f=PZ.fence,N=f.N,c=360/N;sv.setAttribute('viewBox','0 0 360 360');sv.style.touchAction='none';
+for(let y=0;y<N;y++)for(let x=0;x<N;x++)h+=`<rect x="${x*c+1}" y="${y*c+1}" width="${c-2}" height="${c-2}" rx="5" fill="${(x+y)%2?'#a8d27f':'#9cca72'}"/>`;
+for(const pn of PZ.pens){const ok=penOk(f,pn);h+=`<rect x="${pn.x*c+3}" y="${pn.y*c+3}" width="${pn.w*c-6}" height="${pn.h*c-6}" rx="8" fill="${ok?'#3f8f3a':'#d1495b'}" fill-opacity=".22" stroke="${ok?'#7a5230':'#b8382c'}" stroke-width="5" stroke-dasharray="${ok?'0':'10 6'}"/>`}
+if(PZ.drag){const d=PZ.drag,x0=Math.min(d.x0,d.x1),y0=Math.min(d.y0,d.y1),w=Math.abs(d.x1-d.x0)+1,hh=Math.abs(d.y1-d.y0)+1;h+=`<rect x="${x0*c+3}" y="${y0*c+3}" width="${w*c-6}" height="${hh*c-6}" rx="8" fill="#fffaf0" fill-opacity=".35" stroke="#2a1f16" stroke-width="3" stroke-dasharray="6 5"/><text x="${(x0+w/2)*c}" y="${(y0+hh/2)*c+7}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="20" fill="#2a1f16">${w*hh}</text>`}
+for(const g of f.signs)h+=`<g transform="translate(${g.x*c+c/2} ${g.y*c+c/2})"><rect x="-3" y="2" width="6" height="18" fill="#7a5230"/><rect x="-19" y="-19" width="38" height="28" rx="5" fill="#f3e6cc" stroke="#7a5230" stroke-width="3"/><text y="2" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="21" fill="#2a1f16">${g.n}</text></g>`}
+else{const H=PZ.hive,z=36,px=c=>[z*Math.sqrt(3)*(c.q+c.r/2),z*1.5*c.r];sv.setAttribute('viewBox','-180 -170 360 340');sv.style.touchAction='manipulation';
+const hex=(x,y,s)=>Array.from({length:6},(_,k)=>{const a=Math.PI/180*(60*k-30);return(x+s*Math.cos(a)).toFixed(1)+','+(y+s*Math.sin(a)).toFixed(1)}).join(' ');
+H.cells.forEach((c,i)=>{const[x,y]=px(c),t=HONEY[H.col[i]],sel=i===PZ.sel,near=PZ.sel>=0&&H.nb[PZ.sel].includes(i);
+h+=`<g class="pzhex" data-hex="${i}" style="cursor:pointer"><polygon points="${hex(x,y,z-2)}" fill="${t.c}" stroke="${PZ.solvedNow?'#3f8f3a':sel?'#2a1f16':near?'#fffaf0':'#c98a12'}" stroke-width="${PZ.solvedNow?4:sel?5:near?4:2}"/>`;
+for(let k=0;k<t.d;k++)h+=`<circle cx="${(x+(k-(t.d-1)/2)*9).toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${t.d===3?'#fbe8c8':'#6b4a12'}" opacity=".75"/>`;h+='</g>'})}
+sv.innerHTML=h}
+function pzRender(){pzSetup();const day=pzDay(),done=S.pz.last===day,next=new Date();next.setHours(24,0,0,0);const mins=Math.max(0,Math.round((next-new Date())/60000));
+$('pzTitle').textContent=(PZ.practice?'Practice: ':'Daily puzzle: ')+(PZ.type==='fence'?'fence the pens':'honeycomb sorting');
+$('pzSub').textContent=PZ.practice?'Practice puzzle, just for fun: no reward and no effect on your streak.':pzType(day)==='fence'?'Tomorrow brings a honeycomb puzzle.':'Tomorrow brings a fence puzzle.';
+$('pzStat').innerHTML=`${(S.pz.perfect||0)?`<span>Perfect solves<b>${fmt(S.pz.perfect)}</b></span>`:''}<span>Reward<b>${PZ.practice?'None (practice)':done?'Claimed':'$'+fmt(pzReward())}</b></span><span>Streak<b>${fmt(S.pz.streak)}</b></span>`;
+$('pzRules').innerHTML=PZ.type==='fence'?'<b>Fence the pens.</b> Drag across squares to build a rectangular pen. Every pen must hold <b>exactly one sign</b>, and the sign\'s number is how many squares that pen covers. Cover the whole field. Tap a pen to take it down. Pens with a problem show red and dashed.':'<b>Sort the honeycomb.</b> Tap a cell, then tap a neighbouring cell to swap them. Try to do it in the fewest possible moves, shown below the board. It\'s solved when each kind of honey (clover, wildflower and buckwheat, marked with 1, 2 and 3 dots) forms <b>one connected patch</b>.';
+$('pzInfo').textContent=PZ.type==='fence'?`${PZ.pens.length} pen${PZ.pens.length===1?'':'s'} built · ${PZ.fence.signs.length} signs`:`Moves: ${PZ.moves} · Fewest possible: ${PZ.hive.par}`;
+const win=PZ.solvedNow&&!PZ.winClosed;$('pzWin').hidden=!win;
+if(win)$('pzWin').innerHTML=`<div class="card"><h3>Solved!</h3><p style="margin:0">${PZ.type==='hive'?(PZ.moves===PZ.hive.par?`<b>Perfect!</b> ${PZ.moves} moves, the fewest possible.`:`You took <b>${PZ.moves}</b> moves. The fewest possible is <b>${PZ.hive.par}</b>.`):'Every pen holds exactly one sign, and every sign matches its pen.'}</p>${PZ.reward?`<p style="margin:0">You earned <b>$${fmt(PZ.reward)}</b>.</p>`:''}<div class="row">${PZ.type==='hive'&&PZ.moves>PZ.hive.par?`<button class="btn" data-pzagain="1">Try for ${PZ.hive.par}</button>`:PZ.type==='hive'?'<button class="btn" data-pzagain="1">Play again</button>':''}<button class="btn alt" data-pzclose="1">Close</button></div></div>`;
+const solved=PZ.solvedNow;$('pzDone').hidden=!(solved||done||PZ.practice);
+const prac=done?`<div class="row" style="margin-top:8px">${PZ.practice?'<button class="btn alt" data-pztoday="1">Back to today\'s puzzle</button>':''}<button class="btn" data-pzprac="hive">Practice honeycomb</button><button class="btn alt" data-pzprac="fence">Practice fence</button></div>`:'';
+$('pzDone').innerHTML=(PZ.practice?(solved?'<b>Practice puzzle solved!</b> Try another, or head back to today\'s puzzle.':'<b>Practice puzzle.</b> Solve it for fun, no reward.'):solved&&PZ.reward?`<b>Solved!</b> You earned <b>$${fmt(PZ.reward)}</b>${PZ.type==='hive'?` in ${PZ.moves} moves${PZ.moves===PZ.hive.par?', a perfect solve':` (fewest possible: ${PZ.hive.par})`}`:''}. The next puzzle arrives in about ${Math.floor(mins/60)} h ${mins%60} min.`:done?`<b>Today's puzzle is solved</b> and the reward is claimed. You can keep playing it for fun. The next puzzle arrives in about ${Math.floor(mins/60)} h ${mins%60} min.`:'')+prac}
+{const sv=$('pzSvg'),cell=e=>{const r=sv.getBoundingClientRect(),N=PZ.fence.N;return{x:Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N))),y:Math.max(0,Math.min(N-1,Math.floor((e.clientY-r.top)/r.height*N)))}};
+sv.addEventListener('pointerdown',e=>{if(PZ.solvedNow)return;if(PZ.type==='fence'){e.preventDefault();try{sv.setPointerCapture(e.pointerId)}catch(_){}const c=cell(e);PZ.drag={x0:c.x,y0:c.y,x1:c.x,y1:c.y};pzDraw();return}
+const g=e.target.closest('[data-hex]');if(!g)return;const i=+g.dataset.hex,H=PZ.hive;if(PZ.sel<0||PZ.sel===i){PZ.sel=PZ.sel===i?-1:i}else if(H.nb[PZ.sel].includes(i)){[H.col[PZ.sel],H.col[i]]=[H.col[i],H.col[PZ.sel]];PZ.moves++;PZ.sel=-1;pzCheck()}else PZ.sel=i;pzDraw();render()});
+sv.addEventListener('pointermove',e=>{if(PZ.type!=='fence'||!PZ.drag)return;const c=cell(e);if(c.x!==PZ.drag.x1||c.y!==PZ.drag.y1){PZ.drag.x1=c.x;PZ.drag.y1=c.y;pzDraw()}});
+const up=()=>{if(PZ.type!=='fence'||!PZ.drag)return;const d=PZ.drag;PZ.drag=null;const x0=Math.min(d.x0,d.x1),y0=Math.min(d.y0,d.y1),w=Math.abs(d.x1-d.x0)+1,hh=Math.abs(d.y1-d.y0)+1;
+const hit=pn=>!(pn.x+pn.w<=x0||x0+w<=pn.x||pn.y+pn.h<=y0||y0+hh<=pn.y);
+if(w===1&&hh===1&&PZ.pens.some(hit))PZ.pens=PZ.pens.filter(pn=>!hit(pn));else{PZ.pens=PZ.pens.filter(pn=>!hit(pn));PZ.pens.push({x:x0,y:y0,w,h:hh})}
+pzDraw();pzCheck();render()};
+sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',()=>{PZ.drag=null;pzDraw()})}
+$('pzDone').addEventListener('click',e=>{const b=e.target.closest('[data-pzprac]');if(b){pzPractice(b.dataset.pzprac);return}if(e.target.closest('[data-pztoday]')){PZ.day=-1;pzSetup();render()}});
+$('pzReset').onclick=()=>{PZ.pens=[];PZ.sel=-1;PZ.moves=0;PZ.solvedNow=false;if(PZ.type==='hive')PZ.hive.col=PZ.hive.start.slice();pzDraw();render()};
+$('pzWin').addEventListener('click',e=>{if(e.target.closest('[data-pzagain]'))$('pzReset').onclick();else if(e.target.closest('[data-pzclose]')){PZ.winClosed=true;render()}});
+
+function pcRender(){
+$('blocked').hidden=S.pc.on;$('bbody').hidden=!S.pc.on;if(!S.pc.on)return;
+const p=Math.floor(S.pc.meter*100),mins=Math.ceil((1-S.pc.meter)/pcRate()/60);
+$('pMeterBar').style.width=p+'%';$('pMeterTxt').textContent=p>=100?'Full!':`${p}% · full in about ${mins} min`;
+$('pcBeeNote').textContent=S.bee.on?'':`Play the show ${Math.max(0,3-S.pc.rounds)} more time${3-S.pc.rounds===1?'':'s'} to unlock the Bees tab.`;
+$('pcPay').innerHTML=p>=100?`The feather meter is <b>full</b>, so this show pays the full reward. A 400-point show is worth about $${fmt(niceAmt(2*steadyIpm()))}, about 2 minutes of what your farm earns.`:`The feather meter is <b>${p}% full</b>, so this show pays ${p}% of the full reward. You can play any time, just for fun too.`;
+}
+$('pcStartBtn').onclick=pcStart;$('pcAgainBtn').onclick=()=>{$('pcEndOv').hidden=true;$('pcStartOv').hidden=false;render()};
+{const sv=$('pcscene'),mv=e=>{if(!P.running)return;const r=sv.getBoundingClientRect();P.tx=(e.clientX-r.left)/r.width*800};
+sv.addEventListener('pointerdown',e=>{if(!P.running)return;e.preventDefault();try{sv.setPointerCapture(e.pointerId)}catch(_){}mv(e)});sv.addEventListener('pointermove',mv)}
+addEventListener('keydown',e=>{if(S.tab!=='birds'||!P.running)return;const k=e.key;if(k==='ArrowLeft'||k==='a'||k==='A'){P.keys.L=1;e.preventDefault()}if(k==='ArrowRight'||k==='d'||k==='D'){P.keys.R=1;e.preventDefault()}});
+addEventListener('keyup',e=>{const k=e.key;if(k==='ArrowLeft'||k==='a'||k==='A')P.keys.L=0;if(k==='ArrowRight'||k==='d'||k==='D')P.keys.R=0});
+
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('menuov').hidden){$('menuov').hidden=true;return}if(upOpen){upOpen=null;render()}}});
 const FT_KEYS={Space:0,KeyJ:1,KeyK:2,KeyL:3,Semicolon:4};
 addEventListener('keydown',e=>{if(S.tab!=='traps'||!S.ft.on)return;if(e.target.closest&&e.target.closest('input,textarea,select,button,a,[contenteditable]'))return;const i=FT_KEYS[e.code];if(i===undefined||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -1356,9 +1539,6 @@ $('sellJarsBtn').onclick=$('oSellJars').onclick=()=>{const v=sellJars(S.bee.jars
 $('mkCandleBtn').onclick=()=>{const n=makeCandles();if(n){float(`+${n} candle${n>1?'s':''}`,80,40,'star');render()}};
 $('sellCandleBtn').onclick=()=>{const v=sellCandles();if(v){float(`+$${fmt(v)}`,80,30,'star');render()}};
 $('oCandle').onclick=()=>{if(S.bee.candles)$('sellCandleBtn').onclick();else $('mkCandleBtn').onclick()};
-$('oGather').onclick=()=>$('gatherBtn').onclick();
-$('oShow').onclick=()=>$('showBtn').onclick();
-$('oInc').onclick=()=>{const B=S.av;if(B.inc.some(x=>x.left<=0)&&B.chicks.length<4)$('hatchBtn').onclick();else $('incBtn').onclick()};
 const ROOT=$('hh-game');
 ROOT.addEventListener('click',e=>{
 const mb=e.target.closest('[data-menu]');if(mb){menuOpen(menuTab||'wheel');return}
@@ -1369,7 +1549,7 @@ if(e.target.closest('#rottip')){S.tipRot=1;$('rottip').hidden=true;save();return
 const uo=e.target.closest('[data-upopen]');if(uo){upOpen=uo.dataset.upopen;upSig='';render();return}
 if(e.target.closest('[data-upclose]')||e.target.classList.contains('upov')){upOpen=null;render();return}
 const s=e.target.closest('[data-sell]');if(s){const c=S.queue.find(c=>c.id==s.dataset.sell);if(c){if(S.cartons<c.want)note(`Not enough cartons for ${c.name} — they want ${c.want}.`);else{sell(c,false,false);render()}}return}
-const tb=e.target.closest('[data-tab]');if(tb){upOpen=null;if(S.tab==='traps'&&tb.dataset.tab!=='traps')ftAbort();S.tab=tb.dataset.tab;if(S.tab==='traps'&&S.ft.on)S.ft.seen=true;if(S.tab==='bees'&&S.bee.on)S.bee.seen=true;if(S.tab==='goats'&&S.g.on)S.g.seen=true;if(S.tab==='birds'&&S.av.on)S.av.seen=true;sig.go=null;sig.gu=null;sig.ch=null;sig.bu=null;{const r=ROOT.getBoundingClientRect(),o=siteOffset();if(r.top<o)scrollTo(0,scrollY+r.top-o)}render();return}
+const tb=e.target.closest('[data-tab]');if(tb){upOpen=null;if(S.tab==='traps'&&tb.dataset.tab!=='traps')ftAbort();if(S.tab==='birds'&&tb.dataset.tab!=='birds')pcAbort();S.tab=tb.dataset.tab;if(S.tab==='traps'&&S.ft.on)S.ft.seen=true;if(S.tab==='bees'&&S.bee.on)S.bee.seen=true;if(S.tab==='goats'&&S.g.on)S.g.seen=true;if(S.tab==='birds'&&S.pc.on)S.pc.seen=true;sig.go=null;sig.gu=null;sig.ch=null;sig.bu=null;{const r=ROOT.getBoundingClientRect(),o=siteOffset();if(r.top<o)scrollTo(0,scrollY+r.top-o)}render();return}
 const ob=e.target.closest('[data-ord]');if(ob){const o=S.g.orders.find(o=>o.id==ob.dataset.ord);if(fillOrder(o,false,false))render();return}
 const kp=e.target.closest('[data-keep]');if(kp){const B=S.av,c=B.chicks.find(x=>x.id===kp.dataset.keep);if(c&&B.birds.length<aviCap()){B.birds.push(c.k);B.chicks=B.chicks.filter(x=>x!==c);note(`Your ${BR[c.k].n} chick joined the flock!`);cloudSave(false);render()}return}
 const cs=e.target.closest('[data-csell]');if(cs){const B=S.av,c=B.chicks.find(x=>x.id===cs.dataset.csell);if(c){const v=chickPrice(c.k);addCash(v);B.earned+=v;B.sold++;B.chicks=B.chicks.filter(x=>x!==c);float(`+$${fmt(v)}`,50,30,'star');note(`A collector paid $${fmt(v)} for your ${BR[c.k].n} chick.`);render()}return}
@@ -1391,7 +1571,7 @@ const TOP=ROOT.querySelector('.top');
 function siteOffset(){let off=0;const w=innerWidth;for(const x of [w*0.1,w*0.5,w*0.9])for(const el of document.elementsFromPoint(x,2)){if(ROOT.contains(el))continue;let n=el;while(n&&n!==document.body&&n!==document.documentElement){const p=getComputedStyle(n).position;if(p==='fixed'||p==='sticky'){const r=n.getBoundingClientRect();if(r.top<=2&&r.bottom<innerHeight*0.5)off=Math.max(off,r.bottom);break}n=n.parentElement}}return Math.round(off)}
 let lastOff=-1,lastH=-1;function fitTop(){const o=siteOffset();if(o!==lastOff){TOP.style.top=o+'px';lastOff=o}const h=o+TOP.offsetHeight;if(h!==lastH){ROOT.style.setProperty('--hhoff',h+'px');lastH=h}}
 if(window.ResizeObserver)new ResizeObserver(()=>fitTop()).observe(TOP);
-let _fq=0,_scT;const _scEls=[ROOT.querySelector('.top'),ROOT.querySelector('.wrap')];addEventListener('scroll',()=>{if(!_fq){_fq=1;setTimeout(()=>{_fq=0;fitTop()},200)}},{passive:true});addEventListener('resize',fitTop);
+let _fq=0,_scT;const _scEls=[ROOT.querySelector('.top'),ROOT.querySelector('.wrap')];addEventListener('resize',fitTop);
 if(window.IntersectionObserver){const io=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('offscreen',!e.isIntersecting)});for(const s of ROOT.querySelectorAll('.stage'))io.observe(s)}setTimeout(fitTop,300);setTimeout(fitTop,1500);
 {let h='';const C=['#f4d35e','#ee6c9a','#ffffff','#b48ef0','#f78f3f'];for(let i=0;i<70;i++){const x=(rnd(i+900)*540).toFixed(0),y=(232+rnd(i+950)*80).toFixed(0),c=C[i%5];h+=`<path d="M${x} ${+y+8}v-8" stroke="#4e7d23" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="4" fill="${c}"/><circle cx="${x}" cy="${y}" r="1.6" fill="#e0a800"/>`}$('flowersG').innerHTML=h}
 drawAwning();drawWheel();step();render();
