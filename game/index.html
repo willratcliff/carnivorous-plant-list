@@ -330,6 +330,9 @@
 #hh-game .pzwin h3{font:600 28px Fredoka,sans-serif;margin:0;color:#24601f}
 #hh-game .pzwin .row{justify-content:center}
 #hh-game .pzdone{background:#f3f8ec;border-radius:10px;padding:10px 12px;font-size:15px}
+#hh-game .tab.mystery{border-style:dashed;border-color:#e9b949;background:#fff7dd;color:#6b4e00}
+#hh-game .tab.mystery[aria-selected=true]{background:#e9b949;color:#2a1f16;border-style:solid}
+#hh-game .nxhint{font:600 18px/1.35 Fredoka,sans-serif;color:#6b4e00}
 /* Farm news: a fixed two-line slot in the pinned bar. New messages are bold, then fade to grey but stay readable. */
 #hh-game #note,#hh-game #note:empty{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2.7em;line-height:1.35;color:var(--muted);font-weight:600;transition:color .4s}
 #hh-game #note.fresh{color:var(--ink);font-weight:700}
@@ -355,7 +358,7 @@
 <header class="top"><div class="topgrid">
 <div class="brand"><h1>Phamcliff Farm Stand</h1><span class="hstars" id="hdrStars"></span></div><div class="money" id="money" aria-live="off">$0</div>
 <div class="counts" id="counts"></div>
-<div class="row2"><div class="tabs" role="tablist"><button class="tab" role="tab" id="tabHens" data-tab="hens">Hens</button><button class="tab" role="tab" id="tabTraps" data-tab="traps">Flytraps</button><button class="tab" role="tab" id="tabGoats" data-tab="goats">Goats</button><button class="tab" role="tab" id="tabBirds" data-tab="birds">Peacocks</button><button class="tab" role="tab" id="tabBees" data-tab="bees">Bees</button><button class="tab" role="tab" id="tabPuzzle" data-tab="puzzle">Puzzle</button></div><div class="boosts" id="boosts"></div><button class="tab menub" data-menu="1" aria-label="Farm info and settings">☰ More</button></div>
+<div class="row2"><div class="tabs" role="tablist"><button class="tab" role="tab" id="tabHens" data-tab="hens">Hens</button><button class="tab" role="tab" id="tabPuzzle" data-tab="puzzle">Puzzle</button><button class="tab" role="tab" id="tabTraps" data-tab="traps">Flytraps</button><button class="tab" role="tab" id="tabGoats" data-tab="goats">Goats</button><button class="tab" role="tab" id="tabBirds" data-tab="birds">Peacocks</button><button class="tab" role="tab" id="tabBees" data-tab="bees">Bees</button><button class="tab" role="tab" id="tabAviary" data-tab="aviary">Aviary</button><button class="tab mystery" role="tab" id="tabNext" data-tab="next">? Coming next</button></div><div class="boosts" id="boosts"></div><button class="tab menub" data-menu="1" aria-label="Farm info and settings">☰ More</button></div>
 <div id="note" aria-live="polite">Farm news shows up here.</div>
 </div></header>
 <div class="wrap">
@@ -563,6 +566,56 @@
 <div class="pzdone" id="pzDone" hidden></div>
 </div>
 </div>
+<div id="tab-next" hidden>
+<div class="card lockcard nxcard"><h2>Something new is coming to your farm…</h2><p class="nxhint" id="nxHint" style="margin:0"></p><div class="big" id="nxTxt"></div><div class="bar"><i class="tip" id="nxBar"></i></div><p class="sub" style="margin:0">When you get there, a new tab appears and this one moves on to the next surprise.</p></div>
+</div>
+<div id="tab-aviary" hidden>
+<div class="card lockcard" id="alocked"><h2>Aviary (locked)</h2><p style="margin:0">Your next farm expansion: peacocks that drop valuable feathers, rare chicks to hatch and visitors who pay to see them show off. You'll get a pair of peacocks to start.</p><div class="big" id="alockTxt"></div><div class="bar"><i class="tip" id="alockBar"></i></div></div>
+<div id="abody" hidden>
+<div class="stage"><svg id="bscene" viewBox="0 0 800 320" role="img" aria-label="Your aviary: peacocks in a garden with an incubator">
+<defs><linearGradient id="bskyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient><symbol id="bperson" viewBox="0 0 40 80">
+<ellipse cx="20" cy="77" rx="13" ry="3" fill="#000" opacity=".18"/>
+<rect x="12" y="52" width="7" height="24" rx="3" fill="#3a3550"/><rect x="21" y="52" width="7" height="24" rx="3" fill="#3a3550"/>
+<path d="M8 57Q7 30 20 28Q33 30 32 57z" style="fill:var(--shirt)"/>
+<circle cx="20" cy="18" r="10" style="fill:var(--skin)"/>
+<path d="M10 17Q11 5 20 6Q29 5 30 17Q26 10 20 11Q14 10 10 17z" style="fill:var(--hair)"/>
+</symbol><symbol id="begg" viewBox="0 0 10 13"><ellipse cx="5" cy="7" rx="4.4" ry="5.6" fill="#fbf4e6" stroke="#c9b48c" stroke-width=".8"/></symbol>
+<symbol id="peacock" viewBox="0 0 70 56">
+<ellipse cx="32" cy="53" rx="20" ry="3" fill="#000" opacity=".18"/>
+<path d="M28 38Q8 44 0 53h12q12-6 19-10z" style="fill:var(--pt)"/><circle cx="8" cy="50" r="1.6" fill="#e9b949"/><circle cx="15" cy="47" r="1.6" fill="#e9b949"/>
+<path d="M30 41v11M37 41v11" stroke="#8a7a5a" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="34" cy="34" rx="12" ry="9" style="fill:var(--pc)"/>
+<ellipse cx="31" cy="35" rx="8" ry="5" fill="#b59a6a" opacity=".55"/>
+<path d="M40 30Q44 18 46 10l4 2q-2 10-6 22z" style="fill:var(--pc)"/>
+<circle cx="48" cy="10" r="4.6" style="fill:var(--pc)"/>
+<path d="M52 9l5 2-5 1.5z" fill="#c9b48c"/><circle cx="49" cy="9" r="1.2" fill="#1d1d1d"/><path d="M47 7.5h4" stroke="#fff" stroke-width="1"/>
+<path d="M47 6l-2-5M48 5.5V0M49 6l2-5" stroke="var(--pc)" stroke-width="1"/><circle cx="45" cy="1" r="1.2" style="fill:var(--pc)"/><circle cx="48" cy="0" r="1.2" style="fill:var(--pc)"/><circle cx="51" cy="1" r="1.2" style="fill:var(--pc)"/>
+</symbol></defs>
+<rect width="800" height="320" fill="url(#bskyg)"/>
+<circle cx="40" cy="40" r="20" style="fill:var(--sun)"/>
+<path d="M0 190C140 156 300 166 430 184S660 152 800 172V320H0z" style="fill:var(--hill)"/>
+<rect y="212" width="800" height="108" style="fill:var(--grass)"/>
+<rect y="199" width="800" height="11" fill="#cdb48a"/><path d="M0 204.5H800" stroke="#fffaf0" stroke-width="1.5" stroke-dasharray="14 12"/>
+<g id="bvans"></g>
+<g id="garden"></g>
+<g><path d="M60 222V150a110 90 0 0 1 220 0v72" fill="none" stroke="#7a8a7f" stroke-width="4"/><path d="M60 222V150a110 90 0 0 1 220 0v72" fill="#cfe6d8" opacity=".35"/>
+<path d="M115 222V100M170 222V61M225 222V100M60 170h220M66 125h208" stroke="#7a8a7f" stroke-width="2" opacity=".7"/></g>
+<g transform="translate(620 160)"><rect width="110" height="56" rx="8" fill="#c97b4a"/><rect x="10" y="10" width="90" height="30" rx="5" fill="#f6e7c8"/><text x="55" y="52" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="9" fill="#fffaf0">INCUBATOR</text><g id="incEggs"></g></g>
+<g id="basket"></g>
+<g id="fan"></g>
+<g id="birds"></g>
+<g id="bcrew"></g>
+</svg><div class="ov"><button class="btn ob" id="oGather" style="left:26%">Gather</button><button class="btn ob" id="oShow" style="left:56%" hidden>Show</button><button class="btn ob" id="oInc" style="left:84%">Incubator</button><button class="btn ob upb" data-upopen="birds" id="upb-birds">Upgrades</button></div><div class="upov" id="upov-birds" hidden><div class="uppanel"><div class="uphead"><h2>Upgrades</h2><button class="btn alt" data-upclose="1">Close</button></div><div class="sub" id="upnext-birds"></div><div class="uplist" id="uplist-birds"></div></div></div></div>
+<div class="grid work">
+<div class="card"><h2>Aviary</h2><div class="big" id="flock">0</div><div class="sub" id="flockSub"></div><div class="row" id="showRow" hidden><button class="btn" id="showBtn">Tail display</button></div><div class="staff" id="bstK"></div></div>
+<div class="card"><h2>Feathers</h2><div class="big" id="featN">0 / 0</div><div class="sub" id="featSub"></div>
+<div class="row"><button class="btn" id="gatherBtn">Gather feathers</button></div></div>
+<div class="card stand"><h2>Eggs and incubator</h2><div class="sub" id="incSub"></div><div id="incList"></div>
+<div class="row"><button class="btn" id="incBtn">Incubate an egg</button><button class="btn alt" id="hatchBtn">Collect hatched chicks</button></div></div>
+<div class="card stand"><h2>Chicks</h2><div class="sub">Keep a chick to grow your flock, or sell it to a collector. Rarer breeds are worth more.</div><div id="chicks"></div></div>
+</div>
+<section hidden><h2>Bird upgrades</h2><div class="sub" id="bnext"></div><div class="ups" id="bups"></div></section>
+</div></div>
 <div id="tab-bees" hidden>
 <div class="card lockcard" id="elocked"><h2>Bee meadow (locked)</h2><p style="margin:0">Your next farm expansion: beehives in a wildflower meadow. Harvest honey, make beeswax candles and earn pollination money. Fair warning: more bees means more bees buzzing into your flytrap greenhouse.</p><div class="big" id="elockTxt"></div><div class="bar"><i class="tip" id="elockBar"></i></div></div>
 <div id="ebody" hidden>
@@ -624,7 +677,7 @@ const fresh=()=>({money:10,hens:2,nest:6,loose:0,cartons:0,sold:0,earned:0,eggs:
 let S=fresh();
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(fresh(),d)}catch(e){}
 // Bird farming became the Peacock show mini game: switch old bird farms off (money already earned stays).
-function migrate(){if(S.av&&S.av.on){S.av.on=false;S.av.lv={};S.av.chicks=[];if(Array.isArray(S.wheel)&&S.wheel.some(k=>k==='feather'||k==='chick'))S.wheel=null}}
+function migrate(){if(S.avMig)return;S.avMig=1;if(S.av&&S.av.on){S.av.on=false;S.av.lv={};S.av.chicks=[];if(Array.isArray(S.wheel)&&S.wheel.some(k=>k==='feather'||k==='chick'))S.wheel=null}}
 migrate();
 const save=()=>{S.saved=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const _pT=Object.getOwnPropertyDescriptor(Node.prototype,'textContent'),_pH=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML'),_ec={};
@@ -648,7 +701,12 @@ const tipPct=()=>rating()>=4.5?0.3:0.2;
 const PERKS=[{n:10,name:'Regulars',d:'Buyers wait 25% longer'},{n:25,name:'Word of mouth',d:'One more spot in line'},{n:50,name:'County fair ribbon',d:'+$2 per carton'},{n:100,name:'Farm famous',d:'All upgrades 15% cheaper'},{n:200,name:'Loyal customers',d:'Stand clerks earn tips too'}];
 const perk=i=>S.five>=PERKS[i].n;
 const pdisc=()=>perk(3)?0.85:1;
-const SAY={5:['Fastest eggs in the county!','Lovely service, keep the change.','In and out in no time!','Best stand around. Here\'s a little extra.'],4:['Good eggs, short wait.','Nice stand, friendly service.','Would come back.'],3:['Eggs were fine, the wait was long.','Took a while, but I got my eggs.'],1:['Waited forever and left with nothing.','No eggs, no service. Not coming back.','Gave up waiting. Disappointing.']};
+const SAY={5:['Fastest eggs in the county!','Lovely service, keep the change.','In and out in no time!','Best stand around. Here\'s a little extra.','These eggs are perfect {why}!','My kids cheered when I got home with these.','The yolks are so orange! Ten out of ten.','I barely had time to say hello. Amazing!','The hens waved at me. I think. Five stars.','Quick, friendly, and the eggs are spotless.','I\'m telling all my neighbours about this stand.','Worth the drive, every single time.','Speedy service! My pancakes thank you.','The best part of my Saturday.','Egg-cellent! Sorry, I had to.','You had my eggs ready before I found my wallet!','Fresh, fast and friendly. What more could I want?','My grandma says these are the best eggs since 1962.'],
+4:['Good eggs, short wait.','Nice stand, friendly service.','Would come back.','Great eggs {why}. A tiny wait, no big deal.','Solid eggs. The chickens seem happy.','Pretty quick! I\'ll be back next week.','Good value, and the cartons are cute.','Nice people, nice eggs.','Happy with my eggs. Almost perfect!','The rooster was loud, but the eggs are great.'],
+3:['Eggs were fine, the wait was long.','Took a while, but I got my eggs.','Good eggs, but I almost gave up waiting.','My ice cream melted in the car while I waited. Eggs are nice though.','Slow line today. Still, fresh eggs!','Okay. Not the fastest stand in town.','I read a whole magazine in line. The eggs were worth it, barely.'],
+2:['Waited too long and gave up.','Nobody got to me in time.','Left empty-handed. Maybe next time.','I waited so long the hens went to sleep.','Next time I\'ll bring a snack for the wait.'],
+1:['Waited forever and left with nothing.','No eggs, no service. Not coming back.','Gave up waiting. Disappointing.','I waited so long I grew a beard. No eggs.','I came for eggs and left with a sunburn.','The line didn\'t move, so I went to the grocery store.','No eggs {why}. Now what do I do?','I waved, I waited, I went home.','My dog and I got bored and left.']};
+const SAYV=['Simply the finest eggs I\'ve ever tasted.','I\'ll be telling everyone about your farm!','Remarkable freshness. Bravo!','Worth every penny, and then some.','I\'ve eaten eggs all over the world. These win.','Splendid! Absolutely splendid.'];
 const starTxt=n=>'<i>'+'★'.repeat(n)+'</i>'+'☆'.repeat(5-n);
 const price=()=>4+lv('price')+(perk(2)?2:0)-(haggle()?1:0);
 const spawnTime=()=>20/((1+0.3*lv('ads'))*(1+0.25*lv('social')))/repMult()/(S.b.market>0?3.5:1);
@@ -685,21 +743,24 @@ const VIPS=['A food critic','The mayor','A famous chef','A cookbook author','A T
 const newBuyer=vip=>{const want=vip?Math.min(maxWant(),1+Math.floor(Math.random()*3)):1+Math.floor(Math.random()**1.7*maxWant()),max=(60+want*5)*(perk(0)?1.25:1)*(vip?1.5:1);return{id:S.nextId++,name:vip?pick(VIPS):pick(NAMES),why:vip?pick(['for a big dinner','for a party','for the town fair']):pick(WHY),want,left:max,max,skin:pick(SKIN),shirt:vip?'#e9b949':pick(SHIRT),hair:pick(HAIR),vip:!!vip}};
 const pay=c=>c.want*price()*(c.vip?3:1)*(S.b.dbl>0?2:1);
 function float(txt,x,y,cls){const e=document.createElement('span');e.className='float'+(cls?' '+cls:'');e.textContent=txt;e.style.left=x+'%';e.style.top=y+'%';$('stage').appendChild(e);setTimeout(()=>e.remove(),1500)}
-let noteT;function note(t){const n=$('note');n.textContent=t;n.classList.add('fresh');clearTimeout(noteT);noteT=setTimeout(()=>n.classList.remove('fresh'),6000)}
-const SAYC={5:['Our customers loved it!','Right on time. Superb cheese.','Best cheese in the county.','Perfect wheels, delivered fast.'],4:['Good cheese, cut it close on timing.','Solid wheels, a little late.'],1:['Our order never came. Had to change the menu.','No cheese, no call. Finding a new supplier.','Waited all day for nothing.']};
-SAY[2]=['Waited too long and gave up.','Nobody got to me in time.','Left empty-handed. Maybe next time.'];SAYC[2]=['Our order never showed up.','Missed our delivery. Disappointing.'];
-function review(st,name,quiet,kind){
+let noteT;let noteHi=0;
+function note(t,lo){if(lo&&Date.now()-noteHi<4000)return;if(!lo)noteHi=Date.now();const n=$('note');n.textContent=t;n.classList.add('fresh');clearTimeout(noteT);noteT=setTimeout(()=>n.classList.remove('fresh'),6000)}
+const SAYC={5:['Our customers loved it!','Right on time. Superb cheese.','Best cheese in the county.','Perfect wheels, delivered fast.','The chèvre sold out in an hour!','Our chef did a happy dance in the kitchen.','Customers keep asking where we get our cheese.','Creamy, tangy and right on time.','Best tomme we\'ve ever served.','Delivered with a smile. Thank you!'],
+4:['Good cheese, cut it close on timing.','Solid wheels, a little late.','Lovely cheese. A bit later than we hoped.','Great flavour, slightly slow delivery.'],
+2:['Our order never showed up.','Missed our delivery. Disappointing.','We had to change the menu at the last minute.'],
+1:['Our order never came. Had to change the menu.','No cheese, no call. Finding a new supplier.','Waited all day for nothing.','Our cheese plate had no cheese on it. Not great.','We waited and waited. No cheese came.']};
+function review(st,name,quiet,kind,ctx){ctx=ctx||{};let said='';
 S.rev.push(st);if(S.rev.length>20)S.rev.shift();
 if(st===5){S.five++;const pk=PERKS.find(x=>x.n===S.five);if(pk&&!quiet)setTimeout(()=>note(`Five-star perk unlocked: ${pk.name}. ${pk.d}!`),2500)}
-if(!quiet){S.log.unshift({name,st,t:pick((kind==='cheese'?SAYC:SAY)[st]),k:kind||''});S.log.length=Math.min(S.log.length,6);S.rn++}
-}
+if(!quiet){const L=(ctx.vip&&st===5?SAYV:(kind==='cheese'?SAYC:SAY)[st]).filter(x=>ctx.why||!x.includes('{why}'));said=pick(L).replace('{why}',ctx.why||'');S.log.unshift({name,st,t:said,k:kind||''});S.log.length=Math.min(S.log.length,6);S.rn++;if(ctx.say)note(`${'★'.repeat(st)} ${name}: “${said}”`,1)}
+return said}
 function sell(c,quiet,auto){
 if(S.cartons<c.want)return;
 const f=c.left/c.max,base=pay(c),tip=(!auto||perk(4))&&f>0.6?Math.max(1,Math.round(base*tipPct())):0,st=tip||c.vip?5:auto||f>0.3?4:3;
 S.cartons-=c.want;S.money+=base+tip;S.earned+=base+tip;S.tips+=tip;S.sold+=c.want;S.queue=S.queue.filter(x=>x!==c);
-review(st,c.name,quiet);
+const said=review(st,c.name,quiet,'',{why:c.why,vip:c.vip,say:!auto&&!tip});
 if(!quiet){float(tip?`+$${base} +$${tip} tip!`:`+$${base}`,80,24);float('★'.repeat(st),80,40,'star');
-if(tip&&!auto)note(`${c.name} tipped you $${tip} for fast service and left a ★★★★★ review!`)}
+if(tip&&!auto)note(`${c.name} tipped you $${tip}! ★★★★★ “${said}”`)}
 }
 const fmtT=x=>{const t=Math.max(0,Math.ceil(x));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 // Farm income per minute (smoothed), not counting wheel, golden-egg or flytrap bonuses. Bonuses are sized from this so they stay proportional.
@@ -811,8 +872,8 @@ function needOf(t){const G=S.g;return G.orders.filter(o=>o.t===t).reduce((a,o)=>
 function pickType(){const G=S.g,nc=needOf('chevre'),nt=needOf('tomme');
 if(nc>0||nt>0)return nt>nc?{t:'tomme',why:`${nt} tomme short for open orders`}:{t:'chevre',why:`${nc} chèvre short for open orders`};
 return G.milk>=CH.tomme.milk?{t:'tomme',why:'no orders waiting, so tomme for the best value per liter'}:{t:'chevre',why:'no orders waiting and milk is low, so chèvre'}}
-function fillOrder(o,quiet,by){const G=S.g;if(!o||inv(o.t)<o.q)return false;addInv(o.t,-o.q);addCash(o.pay);G.sold+=o.q;G.earned+=o.pay;G.orders=G.orders.filter(x=>x!==o);const st=o.left/o.max>0.5?5:4;review(st,o.who,quiet,'cheese');
-if(!quiet){float(`+$${fmt(o.pay)} ${'★'.repeat(st)}`,50,30,'star');van('ORDER','#8f2d56','gvans');if(by)alog(`Order runner filled ${o.who}'s order (${o.q} ${CH[o.t].n.toLowerCase()})`,o.pay);else note(`${o.who} paid $${fmt(o.pay)} for ${o.q} ${CH[o.t].n.toLowerCase()} and left a ${'★'.repeat(st)} review.`)}return true}
+function fillOrder(o,quiet,by){const G=S.g;if(!o||inv(o.t)<o.q)return false;addInv(o.t,-o.q);addCash(o.pay);G.sold+=o.q;G.earned+=o.pay;G.orders=G.orders.filter(x=>x!==o);const st=o.left/o.max>0.5?5:4;const said=review(st,o.who,quiet,'cheese');
+if(!quiet){float(`+$${fmt(o.pay)} ${'★'.repeat(st)}`,50,30,'star');van('ORDER','#8f2d56','gvans');if(by)alog(`Order runner filled ${o.who}'s order (${o.q} ${CH[o.t].n.toLowerCase()})`,o.pay);else note(`${o.who} paid $${fmt(o.pay)} for ${o.q} ${CH[o.t].n.toLowerCase()} and left a ${'★'.repeat(st)} review: “${said}”`)}return true}
 function gTick(dt,quiet){
 const G=S.g;G.make='auto';
 G.acc+=dt*G.goats/milkTime();while(G.acc>=1){G.acc--;if(G.udder<udderCap())G.udder++}
@@ -821,7 +882,7 @@ for(const x of G.slots)x.left-=dt;
 if(glv('maker')){G.w.c+=dt*glv('maker')/5;while(G.w.c>=1){G.w.c--;collectReady();const t=G.make==='auto'?pickType().t:G.make;if(!startCheese(t))startCheese(t==='chevre'?'tomme':'chevre')}}
 if(!S.closed)G.ordAcc+=dt;if(G.ordAcc>=orderEvery()){G.ordAcc=0;if(G.orders.length<maxOrders()){G.orders.push(newOrder());if(!quiet&&S.tab==='goats')note('A new cheese order came in!')}}
 if(glv('runner')){G.w.r=(G.w.r||0)+dt*glv('runner')/10;while(G.w.r>=1){G.w.r--;const o=[...G.orders].sort((a,b)=>a.left-b.left).find(o=>inv(o.t)>=o.q);if(o)fillOrder(o,quiet,true)}}
-if(!S.closed)for(const o of G.orders)o.left-=dt;const lost=G.orders.filter(o=>o.left<=0);if(lost.length){G.orders=G.orders.filter(o=>o.left>0);if(!quiet){G.missed=(G.missed||0)+lost.length;for(const o of lost)review(1,o.who,false,'cheese');note(`${lost.map(o=>o.who).join(' and ')} gave up on ${lost.length>1?'their cheese orders':'a cheese order'} and left a ★ review.`)}}
+if(!S.closed)for(const o of G.orders)o.left-=dt;const lost=G.orders.filter(o=>o.left<=0);if(lost.length){G.orders=G.orders.filter(o=>o.left>0);if(!quiet){G.missed=(G.missed||0)+lost.length;let said='';for(const o of lost)said=review(1,o.who,false,'cheese');note(`${lost.map(o=>o.who).join(' and ')} gave up on ${lost.length>1?'their cheese orders':'a cheese order'}. ★ “${said}”`)}}
 if(glv('club')){G.w.u=(G.w.u||0)+dt*glv('club')/60;while(G.w.u>=1){G.w.u--;for(const t of ['tomme','chevre']){const res=G.orders.filter(o=>o.t===t).reduce((a,o)=>a+o.q,0);if(inv(t)-res>0){const v=cheeseVal(t);addInv(t,-1);addCash(v);G.sold++;G.earned+=v;if(!quiet){van('CLUB','#30638e','gvans');alog(`Cheese club member picked up a ${CH[t].n.toLowerCase()}`,v)}break}}}}
 if(glv('shop')){G.w.s+=dt/30;while(G.w.s>=1){G.w.s--;let cap=2*glv('shop'),n=0,v=0;
 for(const t of ['tomme','chevre']){const res=G.orders.filter(o=>o.t===t).reduce((a,o)=>a+o.q,0);const k=Math.max(0,Math.min(cap,inv(t)-res));if(k){addInv(t,-k);cap-=k;n+=k;v+=k*Math.round(cheeseVal(t)*0.8)}}
@@ -869,9 +930,9 @@ B.eacc+=dt*Math.floor(nb/2)/150;while(B.eacc>=1){B.eacc--;if(B.eggs<6)B.eggs++}
 for(const x of B.inc)x.left-=dt;
 if(blv('keeper')){B.w.k+=dt*blv('keeper')/10;while(B.w.k>=1){B.w.k--;gatherFeathers(true);while(incubate());hatch(true);
 for(const c of [...B.chicks])if(c.k!=='green'){const v=chickPrice(c.k);addCash(v);B.earned+=v;B.sold++;B.chicks=B.chicks.filter(x=>x!==c);if(!quiet)alog(`Collector bought a ${BR[c.k].n} chick`,v)}}}
-if(blv('garden')){B.gacc+=dt/30;while(B.gacc>=1){B.gacc--;const v=Math.round(nb*1*blv('garden')/2);addCash(v);B.earned+=v;if(!quiet&&S.tab==='birds'){van('TOURS','#6a4c93','bvans');float(`+$${v} visitors`,50,60)}}}
-if(B.show){B.show.left-=dt;if(B.show.left<=0){B.show=null;if(!quiet&&S.tab==='birds')note('The peacock folded its tail. Next time!')}}
-else if(!quiet&&S.tab==='birds'){B.showAcc+=dt;if(B.showAcc>=B.showNext){B.showAcc=0;B.showNext=120+Math.random()*120;B.show={left:15,v:Math.round(18*nb*(1+0.5*blv('garden')))};note('A peacock is fanning its tail! Tap "Show the visitors" for a bonus.')}}
+if(blv('garden')){B.gacc+=dt/30;while(B.gacc>=1){B.gacc--;const v=Math.round(nb*1*blv('garden')/2);addCash(v);B.earned+=v;if(!quiet&&S.tab==='aviary'){van('TOURS','#6a4c93','bvans');float(`+$${v} visitors`,50,60)}}}
+if(B.show){B.show.left-=dt;if(B.show.left<=0){B.show=null;if(!quiet&&S.tab==='aviary')note('The peacock folded its tail. Next time!')}}
+else if(!quiet&&S.tab==='aviary'){B.showAcc+=dt;if(B.showAcc>=B.showNext){B.showAcc=0;B.showNext=120+Math.random()*120;B.show={left:15,v:Math.round(18*nb*(1+0.5*blv('garden')))};note('Tail display! A peacock is fanning its tail. Tap "Tail display" for a bonus.')}}
 }
 const BUP=[
 {id:'bird',name:'Buy a peacock',at:0,d:()=>`${S.av.birds.length} of ${aviCap()} aviary spaces used.`},
@@ -932,7 +993,7 @@ for(const k in S.b)S.b[k]=Math.max(0,S.b[k]-dt);
 if(!quiet){S.evAcc+=dt;if(S.evAcc>=S.evNext){S.evAcc=0;S.evNext=90+Math.random()*150;luckyMoment()}}
 for(const c of S.queue)c.left-=dt*(S.b.calm>0?0.5:1);
 const gone=S.queue.filter(c=>c.left<=0);
-if(gone.length){S.queue=S.queue.filter(c=>c.left>0);S.missed+=gone.length;if(!quiet&&S.closed)note(`${gone.map(c=>c.name).join(' and ')} wandered off. The stand is closed, so no review.`);else if(!quiet){for(const c of gone)review(1,c.name,false);note(`${gone.map(c=>c.name).join(' and ')} got tired of waiting and left a ★ review.`)}}
+if(gone.length){S.queue=S.queue.filter(c=>c.left>0);S.missed+=gone.length;if(!quiet&&S.closed)note(`${gone.map(c=>c.name).join(' and ')} wandered off. The stand is closed, so no review.`);else if(!quiet){let said='';for(const c of gone)said=review(1,c.name,false,'',{why:c.why});note(`${gone.map(c=>c.name).join(' and ')} got tired of waiting. ★ “${said}”`)}}
 if(lv('clerk')){S.w.s+=dt*lv('clerk')*0.25;while(S.w.s>=1){S.w.s--;const c=S.queue.find(c=>c.want<=S.cartons);if(c)sell(c,quiet,true)}}
 if(lv('cafe')){S.w.k=(S.w.k||0)+dt*lv('cafe')/60;while(S.w.k>=1){S.w.k--;const n=4+Math.floor(Math.random()*5);if(S.cartons-n>=Math.max(0,...S.queue.map(c=>c.want))){const v=n*price();S.cartons-=n;addCash(v);S.sold+=n;S.auto.cn++;S.auto.cv+=v;if(!quiet){float(`+$${v} café order`,80,52);van('CAFÉ','#00798c');alog(`Café picked up ${n} cartons`,v)}}}}
 if(lv('grocer')){S.w.g+=dt/30;while(S.w.g>=1){S.w.g--;const n=Math.min(15*lv('grocer'),S.cartons-Math.max(6,...S.queue.map(c=>c.want)));if(n>0){const v=n*Math.ceil(price()*0.75);S.cartons-=n;addCash(v);S.sold+=n;S.auto.gn+=n;S.auto.gv+=v;if(!quiet){van('GROCER','#4f9d69');alog(`Grocery truck picked up ${n} carton${n>1?'s':''}`,v);float(`+$${v} grocer`,80,60)}}}}
@@ -940,6 +1001,8 @@ if(!S.g.on&&lv('grocer')>0){S.g.on=true;if(!quiet)note('Goat dairy unlocked! Ope
 if(S.g.on)gTick(dt,quiet);
 if(!S.pc.on&&glv('shop')>0){S.pc.on=true;if(!quiet)note('Peacock show unlocked! A molting peacock is shedding feathers in your garden. Open the Peacocks tab to catch them.')}
 if(S.pc.on)S.pc.meter=Math.min(1,S.pc.meter+dt*pcRate());
+if(!S.av.on&&S.bee.on&&S.bee.sold>=40){S.av.on=true;if(!quiet)note('Aviary unlocked! A pair of peacocks moved in for good. Open the Aviary tab.')}
+if(S.av.on)bTick(dt,quiet);
 if(!S.bee.on&&S.pc.rounds>=3){S.bee.on=true;if(!quiet)note('Bees unlocked! Open the Bees tab: two beehives are buzzing beside your peacock garden.')}
 if(S.bee.on)beeTick(dt,quiet);
 if(!S.ft.on&&S.sold>=10){S.ft.on=true;if(!quiet)note('Flytrap greenhouse unlocked! Your hens attract flies, and the flytraps are hungry. Open the Flytraps tab.')}
@@ -1051,11 +1114,11 @@ h+='<use href="#peacock" x="-30" y="-26" width="62" height="50" style="--pc:#1f5
 }
 function bRender(){
 const B=S.av;
-$('blocked').hidden=B.on;$('bbody').hidden=!B.on;if(!B.on)return;
+$('alocked').hidden=B.on;$('abody').hidden=!B.on;if(!B.on)return;
 const nb=B.birds.length,cnt={blue:0,green:0,white:0};B.birds.forEach(k=>cnt[k]++);
 $('flock').textContent=`${nb} bird${nb>1?'s':''}`;
 $('flockSub').textContent=Object.keys(cnt).filter(k=>cnt[k]).map(k=>`${cnt[k]} ${BR[k].n}`).join(' · ')+(blv('garden')?` · visitors pay $${fmt(nb*1*blv('garden'))}/min`:'');
-$('showRow').hidden=!B.show;if(B.show)$('showBtn').textContent=`Show the visitors +$${fmt(B.show.v)} (${fmtT(B.show.left)})`;
+$('showRow').hidden=!B.show;if(B.show)$('showBtn').textContent=`Tail display +$${fmt(B.show.v)} (${fmtT(B.show.left)})`;
 if(sig.fan!==!!B.show){drawFan(!!B.show);sig.fan=!!B.show}
 $('bstK').textContent=blv('keeper')?`Bird keeper level ${blv('keeper')} is looking after the flock`:'';
 const full=B.basket>=basketCap();
@@ -1080,6 +1143,14 @@ if(sig.bu!==bs){$('bnext').textContent=next?`Next unlock: ${next.name}. Hatch ${
 $('bups').innerHTML=vis.map(u=>`<div class="up"><b>${u.name}</b><button class="btn" data-bbuy="${u.id}" id="bb-${u.id}">${bmaxed(u)?(u.id==='bird'?'Aviary full':'Maxed'):'$'+fmt(bcost(u))}</button><div class="sub">${u.d()} <b style="font-size:14px">${blvTxt(u)}</b></div></div>`).join('')+(next?`<div class="up locked"><b>${next.name}</b><div class="sub">Unlocks after ${next.at} chicks hatched.</div></div>`:'');sig.bu=bs}
 for(const u of BUP){const b=$('bb-'+u.id);if(b)b.disabled=bmaxed(u)||S.money<bcost(u)}
 }
+function nextUnlock(){const L=lockInfo();
+if(!S.ft.on)return{hint:'Something hungry is waiting in a greenhouse… and it isn\'t a hen.',txt:`Sell ${Math.max(0,10-S.sold)} more carton${10-S.sold===1?'':'s'} of eggs to find out.`,p:Math.min(1,S.sold/10)};
+if(!S.g.on)return{hint:'You\'ll need a milking stool and a lot of patience for this one.',txt:L.gT,p:L.gP};
+if(!S.pc.on)return{hint:'Someone very fancy is about to strut into your garden.',txt:L.bT,p:L.bP};
+if(!S.bee.on)return{hint:'Listen closely… can you hear buzzing?',txt:`Play the show in your garden ${3-S.pc.rounds} more time${3-S.pc.rounds===1?'':'s'} to find out.`,p:Math.min(1,S.pc.rounds/3)};
+if(!S.av.on)return{hint:'Your garden peacock looks lonely. Maybe it\'s time for a whole flock…',txt:`Sell ${Math.max(0,40-S.bee.sold)} more jar${40-S.bee.sold===1?'':'s'} of honey to find out.`,p:Math.min(1,S.bee.sold/40)};
+return null}
+function nxRender(){const n=nextUnlock();if(!n)return;$('nxHint').textContent=n.hint;$('nxTxt').textContent=n.txt;$('nxBar').style.width=(100*n.p).toFixed(1)+'%'}
 function lockInfo(){
 const gro=UP.find(u=>u.id==='grocer'),shop=GUP.find(u=>u.id==='shop');
 const gT=S.g.on?'':S.sold<gro.at?`Sell ${fmt(gro.at-S.sold)} more cartons to unlock the grocery store contract on the Hens tab, then buy it ($${fmt(cost(gro))}).`:`Buy the grocery store contract ($${fmt(cost(gro))}) in the Hens tab upgrades.`;
@@ -1124,7 +1195,7 @@ birds:{list:()=>BUP,lv:id=>blv(id),cost:u=>bcost(u),maxed:u=>bmaxed(u),lvTxt:u=>
 const upReady=k=>{const K=UPK[k],p=K.prog();return K.list().filter(u=>u.at<=p&&!K.maxed(u)&&S.money>=K.cost(u)).length};
 let upSig='';
 function upRender(){
-const k=S.tab==='goats'?'goats':S.tab==='birds'?'birds':S.tab==='bees'?'bees':S.tab==='hens'?'hens':null;
+const k=S.tab==='goats'?'goats':S.tab==='aviary'?'birds':S.tab==='bees'?'bees':S.tab==='hens'?'hens':null;
 if(k){const b=$('upb-'+k);if(b){const n=upReady(k);b.innerHTML='Upgrades'+(n?`<span class="upn">${n}</span>`:'');b.classList.toggle('gold',n>0);b.classList.toggle('pulse',n>0&&!upOpen)}}
 for(const kk in UPK){const o=$('upov-'+kk);if(o)o.hidden=upOpen!==kk}
 if(!upOpen)return;
@@ -1189,16 +1260,18 @@ $('spinBtn').disabled=spinning||S.spins<1;$('spinBtn').textContent=spinning?'Spi
 $('spinTxt').textContent=S.spins>=3?'Your spins are full. Use one so the next can start charging.':`Next free spin in ${fmtT((S.spinAt-Date.now())/1000)}.`;
 }
 function render(){
-$('money').textContent='$'+fmt(S.money);rotTip();upRender();if(S.tab==='hens')ovHens();if(S.g.on&&S.tab==='goats')ovGoats();if(S.av.on&&S.tab==='birds')ovBirds();if(S.bee.on&&S.tab==='bees')ovBees();
+$('money').textContent='$'+fmt(S.money);rotTip();upRender();if(S.tab==='hens')ovHens();if(S.g.on&&S.tab==='goats')ovGoats();if(S.av.on&&S.tab==='aviary')ovBirds();if(S.bee.on&&S.tab==='bees')ovBees();
 const mOpen=!$('menuov').hidden;
-const onG=S.tab==='goats',onB=S.tab==='birds',onT=S.tab==='traps',onE=S.tab==='bees',onP=S.tab==='puzzle',L=lockInfo();
+{const lk={traps:!S.ft.on,goats:!S.g.on,birds:!S.pc.on,bees:!S.bee.on,aviary:!S.av.on};if(lk[S.tab])S.tab='next';if(S.tab==='next'&&!nextUnlock())S.tab='hens'}
+const onG=S.tab==='goats',onB=S.tab==='birds',onT=S.tab==='traps',onE=S.tab==='bees',onP=S.tab==='puzzle',onN=S.tab==='next',onA=S.tab==='aviary',L=lockInfo();
 $('tab-bees').hidden=!onE;$('tabBees').setAttribute('aria-selected',onE);
-$('tab-hens').hidden=onG||onB||onT||onE||onP;$('tab-puzzle').hidden=!onP;$('tabPuzzle').setAttribute('aria-selected',onP);$('tab-traps').hidden=!onT;$('tabTraps').setAttribute('aria-selected',onT);$('tab-goats').hidden=!onG;$('tab-birds').hidden=!onB;
-$('tabHens').setAttribute('aria-selected',!onG&&!onB&&!onT&&!onE&&!onP);$('tabGoats').setAttribute('aria-selected',onG);$('tabBirds').setAttribute('aria-selected',onB);
+$('tab-hens').hidden=onG||onB||onT||onE||onP||onN||onA;$('tab-aviary').hidden=!onA;$('tabAviary').setAttribute('aria-selected',onA);$('tab-next').hidden=!onN;$('tabNext').setAttribute('aria-selected',onN);$('tab-puzzle').hidden=!onP;$('tabPuzzle').setAttribute('aria-selected',onP);$('tab-traps').hidden=!onT;$('tabTraps').setAttribute('aria-selected',onT);$('tab-goats').hidden=!onG;$('tab-birds').hidden=!onB;
+$('tabHens').setAttribute('aria-selected',!onG&&!onB&&!onT&&!onE&&!onP&&!onN&&!onA);$('tabGoats').setAttribute('aria-selected',onG);$('tabBirds').setAttribute('aria-selected',onB);
 const tl=(el,name,on,seen)=>{el.classList.toggle('locked',!on);el.setAttribute('title',on?'':'Locked: tap to see how to unlock');el.innerHTML=name+(on?(seen?'':'<span class="new">New</span>'):'<svg class="lk" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="2" fill="currentColor"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>')};
-tl($('tabGoats'),'Goats',S.g.on,S.g.seen);tl($('tabBees'),'Bees',S.bee.on,S.bee.seen);$('elockTxt').textContent=L.eT;$('elockBar').style.width=(100*L.eP).toFixed(1)+'%';tl($('tabTraps'),'Flytraps',S.ft.on,S.ft.seen);tl($('tabBirds'),'Peacocks',S.pc.on,S.pc.seen);$('tabPuzzle').innerHTML='Puzzle'+(S.pz.last!==pzDay()&&!onP?'<span class="new">Today</span>':'');
+tl($('tabGoats'),'Goats',S.g.on,S.g.seen);tl($('tabBees'),'Bees',S.bee.on,S.bee.seen);$('elockTxt').textContent=L.eT;$('elockBar').style.width=(100*L.eP).toFixed(1)+'%';tl($('tabTraps'),'Flytraps',S.ft.on,S.ft.seen);tl($('tabBirds'),'Peacocks',S.pc.on,S.pc.seen);$('tabTraps').hidden=!S.ft.on;$('tabGoats').hidden=!S.g.on;$('tabBirds').hidden=!S.pc.on;$('tabBees').hidden=!S.bee.on;$('tabAviary').hidden=!S.av.on;tl($('tabAviary'),'Aviary',S.av.on,S.av.seen);$('tabNext').hidden=!nextUnlock();
+$('tabPuzzle').innerHTML='Puzzle'+(S.pz.last!==pzDay()&&!onP?'<span class="new">Today</span>':'');
 $('glockTxt').textContent=L.gT;$('glockBar').style.width=(100*L.gP).toFixed(1)+'%';$('blockTxt').textContent=L.bT;$('blockBar').style.width=(100*L.bP).toFixed(1)+'%';
-if(onP){pzRender();$('counts').innerHTML=`<span>Today <b>${S.pz.last===pzDay()?'Solved':'Not solved yet'}</b></span><span>Streak <b>${fmt(S.pz.streak)} day${S.pz.streak===1?'':'s'}</b></span><span>Puzzles solved <b>${fmt(S.pz.solved)}</b></span>`}else if(onE){eRender();$('counts').innerHTML=S.bee.on?`<span>Honey in hives <b>${S.bee.honey}/${hiveCap()}</b></span><span>Jars <b>${fmt(S.bee.jars)}</b></span><span>Wax <b>${Math.floor(S.bee.wax)}</b></span><span>Candles <b>${S.bee.candles}</b></span><span>Jars sold <b>${fmt(S.bee.sold)}</b></span>`:'<span>The bee meadow opens on the Birds tab</span>'}else
+if(onA){bRender();$('counts').innerHTML=S.av.on?`<span>Feathers <b>${S.av.basket}/${basketCap()}</b></span><span>Eggs <b>${S.av.eggs}</b></span><span>Hatching <b>${S.av.inc.length}</b></span><span>Chicks <b>${S.av.chicks.length}</b></span>`+(S.av.show?'<span><b>Tail display!</b></span>':''):''}else if(onN){nxRender();const n=nextUnlock();$('counts').innerHTML=n?`<span>Next surprise <b>${Math.floor(n.p*100)}%</b> of the way there</span>`:''}else if(onP){pzRender();$('counts').innerHTML=`<span>Today <b>${S.pz.last===pzDay()?'Solved':'Not solved yet'}</b></span><span>Streak <b>${fmt(S.pz.streak)} day${S.pz.streak===1?'':'s'}</b></span><span>Puzzles solved <b>${fmt(S.pz.solved)}</b></span>`}else if(onE){eRender();$('counts').innerHTML=S.bee.on?`<span>Honey in hives <b>${S.bee.honey}/${hiveCap()}</b></span><span>Jars <b>${fmt(S.bee.jars)}</b></span><span>Wax <b>${Math.floor(S.bee.wax)}</b></span><span>Candles <b>${S.bee.candles}</b></span><span>Jars sold <b>${fmt(S.bee.sold)}</b></span>`:'<span>The bee meadow opens on the Birds tab</span>'}else
 if(onT){ftRender();$('counts').innerHTML=S.ft.on?`<span>Fly meter <b>${Math.floor(S.ft.meter*100)}%</b></span><span>Best score <b>${fmt(S.ft.best)}</b></span><span>Flies caught <b>${fmt(S.ft.caught)}</b></span>`:'<span>The greenhouse opens after 10 cartons sold</span>'}else
 if(onB){pcRender();$('counts').innerHTML=S.pc.on?`<span>Feather meter <b>${Math.floor(S.pc.meter*100)}%</b></span><span>Best score <b>${fmt(S.pc.best)}</b></span><span>Shows played <b>${fmt(S.pc.rounds)}</b></span>`:'<span>The peacock show opens with the cheese shop contract</span>'}else
 if(onG){gRender();$('counts').innerHTML=S.g.on?`<span>Milk to collect <b>${S.g.udder}/${udderCap()}</b></span><span>Milk <b>${fmt(S.g.milk)} L</b></span><span>Chèvre <b>${S.g.chev}</b></span><span>Tomme <b>${S.g.tom}</b></span><span>Wheels sold <b>${fmt(S.g.sold)}</b></span>`+(S.g.orders.length?`<span>Orders <b>${S.g.orders.length}</b></span>`:''):'<span>Goat dairy opens with the grocery contract</span>'}
@@ -1508,6 +1581,13 @@ if(w===1&&hh===1&&PZ.pens.some(hit))PZ.pens=PZ.pens.filter(pn=>!hit(pn));else{PZ
 pzDraw();pzCheck();render()};
 sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',()=>{PZ.drag=null;pzDraw()})}
 $('pzDone').addEventListener('click',e=>{const b=e.target.closest('[data-pzprac]');if(b){pzPractice(b.dataset.pzprac);return}if(e.target.closest('[data-pztoday]')){PZ.day=-1;pzSetup();render()}});
+$('gatherBtn').onclick=()=>{gatherFeathers(false);render()};
+$('incBtn').onclick=()=>{if(incubate())render()};
+$('hatchBtn').onclick=()=>{const n=hatch(false);if(n){float(`+${n} chick${n>1?'s':''}`,80,40,'star');render()}};
+$('showBtn').onclick=()=>{const B=S.av;if(!B.show)return;const v=B.show.v;addCash(v);B.earned+=v;B.show=null;float(`+$${fmt(v)} tail display!`,55,25,'star');note(`The visitors loved it! They tipped $${fmt(v)}.`);render()};
+$('oGather').onclick=()=>$('gatherBtn').onclick();
+$('oShow').onclick=()=>$('showBtn').onclick();
+$('oInc').onclick=()=>{const B=S.av;if(B.inc.some(x=>x.left<=0)&&B.chicks.length<4)$('hatchBtn').onclick();else $('incBtn').onclick()};
 $('pzReset').onclick=()=>{PZ.pens=[];PZ.sel=-1;PZ.moves=0;PZ.solvedNow=false;if(PZ.type==='hive')PZ.hive.col=PZ.hive.start.slice();pzDraw();render()};
 $('pzWin').addEventListener('click',e=>{if(e.target.closest('[data-pzagain]'))$('pzReset').onclick();else if(e.target.closest('[data-pzclose]')){PZ.winClosed=true;render()}});
 
@@ -1549,7 +1629,7 @@ if(e.target.closest('#rottip')){S.tipRot=1;$('rottip').hidden=true;save();return
 const uo=e.target.closest('[data-upopen]');if(uo){upOpen=uo.dataset.upopen;upSig='';render();return}
 if(e.target.closest('[data-upclose]')||e.target.classList.contains('upov')){upOpen=null;render();return}
 const s=e.target.closest('[data-sell]');if(s){const c=S.queue.find(c=>c.id==s.dataset.sell);if(c){if(S.cartons<c.want)note(`Not enough cartons for ${c.name} — they want ${c.want}.`);else{sell(c,false,false);render()}}return}
-const tb=e.target.closest('[data-tab]');if(tb){upOpen=null;if(S.tab==='traps'&&tb.dataset.tab!=='traps')ftAbort();if(S.tab==='birds'&&tb.dataset.tab!=='birds')pcAbort();S.tab=tb.dataset.tab;if(S.tab==='traps'&&S.ft.on)S.ft.seen=true;if(S.tab==='bees'&&S.bee.on)S.bee.seen=true;if(S.tab==='goats'&&S.g.on)S.g.seen=true;if(S.tab==='birds'&&S.pc.on)S.pc.seen=true;sig.go=null;sig.gu=null;sig.ch=null;sig.bu=null;{const r=ROOT.getBoundingClientRect(),o=siteOffset();if(r.top<o)scrollTo(0,scrollY+r.top-o)}render();return}
+const tb=e.target.closest('[data-tab]');if(tb){upOpen=null;if(S.tab==='traps'&&tb.dataset.tab!=='traps')ftAbort();if(S.tab==='birds'&&tb.dataset.tab!=='birds')pcAbort();S.tab=tb.dataset.tab;if(S.tab==='traps'&&S.ft.on)S.ft.seen=true;if(S.tab==='bees'&&S.bee.on)S.bee.seen=true;if(S.tab==='goats'&&S.g.on)S.g.seen=true;if(S.tab==='birds'&&S.pc.on)S.pc.seen=true;if(S.tab==='aviary'&&S.av.on)S.av.seen=true;sig.go=null;sig.gu=null;sig.ch=null;sig.bu=null;{const r=ROOT.getBoundingClientRect(),o=siteOffset();if(r.top<o)scrollTo(0,scrollY+r.top-o)}render();return}
 const ob=e.target.closest('[data-ord]');if(ob){const o=S.g.orders.find(o=>o.id==ob.dataset.ord);if(fillOrder(o,false,false))render();return}
 const kp=e.target.closest('[data-keep]');if(kp){const B=S.av,c=B.chicks.find(x=>x.id===kp.dataset.keep);if(c&&B.birds.length<aviCap()){B.birds.push(c.k);B.chicks=B.chicks.filter(x=>x!==c);note(`Your ${BR[c.k].n} chick joined the flock!`);cloudSave(false);render()}return}
 const cs=e.target.closest('[data-csell]');if(cs){const B=S.av,c=B.chicks.find(x=>x.id===cs.dataset.csell);if(c){const v=chickPrice(c.k);addCash(v);B.earned+=v;B.sold++;B.chicks=B.chicks.filter(x=>x!==c);float(`+$${fmt(v)}`,50,30,'star');note(`A collector paid $${fmt(v)} for your ${BR[c.k].n} chick.`);render()}return}
