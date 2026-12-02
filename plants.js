@@ -245,6 +245,39 @@ const plants = [
   },
 
   {
+    name: "Pinguicula 'Sethos'",
+    category: "pinguicula",
+    species: "",
+    price: { small: "$10" },
+    shortDescription: "P. ehlersiae × moranensis. Broad, rounded leaves, pale green flushed peach-pink toward rose-edged rims. Offered as small (quarter-size) for $10.",
+    description: "Pinguicula 'Sethos' is a classic hybrid of P. ehlersiae and P. moranensis. It grows into a big, open rosette of broad, rounded leaves, pale green at the center and flushed peach-pink toward the rims, each leaf thinly edged in rose and covered in the sticky glands that catch fungus gnats and other small insects. The pink spreads further across the leaf under strong light, and it sends up lilac-purple flowers on tall stalks.\n\nIt's an easy, rewarding grower on a mineral-based mix with bright light and good airflow. Buyers receive a single rosette. Small plants are about quarter-size (~2.4 cm) for $10; the first photo shows a mature plant, the second shows the size you'll receive.",
+    image: "images/sethos.jpg",
+    images: [
+      { label: "Mature Plant", file: "images/sethos.jpg"       },
+      { label: "Small",        file: "images/sethos-small.jpg" },
+    ],
+    status: "new",
+    justAdded: "2026-12-02",
+  },
+
+  {
+    name: "Pinguicula agnata 'Red Leaf'",
+    category: "pinguicula",
+    species: "",
+    price: { small: "$15" },
+    shortDescription: "The red form of P. agnata. Glandular leaves that flush rose-pink to red under strong light. Offered as small (quarter-size) for $15.",
+    description: "Pinguicula agnata 'Red Leaf' is a red-pigmented form of P. agnata, a butterwort from northeastern Mexico. Where 'El Lobo' stays pale yellow-green with a thin red rim, 'Red Leaf' makes extra anthocyanin, and under strong light the whole rosette turns rose-pink to red, every leaf frosted with the sticky glands that catch fungus gnats and other small insects. Young plants can start out paler, cream to green with pink edges, and color up as they grow under bright light.\n\nIt's an easy, rewarding grower on a mineral-based mix with bright light and good airflow. Buyers receive a single rosette. Small plants are about quarter-size (~2.4 cm) for $15; the first photo shows a larger plant, the second shows the size you'll receive.",
+    image: "images/agnata-red-leaf.jpg",
+    images: [
+      { label: "Larger Plant", file: "images/agnata-red-leaf.jpg"       },
+      { label: "Small",        file: "images/agnata-red-leaf-small.jpg" },
+    ],
+    status: "new",
+    justAdded: "2026-12-02",
+    noReward: true,
+  },
+
+  {
     name: "Korean Shark VFT",
     category: "flytrap",
     species: "Dionaea muscipula 'Korean Shark'",
