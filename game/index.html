@@ -518,7 +518,7 @@
 <div class="card"><h2>Dairy</h2><div class="big"><span id="milkL">0</span> <span class="sub">liters of milk</span></div><div class="sub" id="milkSub"></div>
 <div class="row"><button class="btn alt" id="sellMilk">Sell milk</button></div></div>
 <div class="card stand"><h2>Cheese cave</h2><div class="sub" id="caveSub"></div><div id="slots"></div><div class="staff" id="gstC"></div>
-<div class="row"><button class="btn" id="mkChevre">Make chèvre</button><button class="btn" id="mkTomme">Make tomme</button><button class="btn alt" id="collectCheese">Collect ready cheese</button></div>
+<div class="row"><button class="btn" id="mkChevre">Make chèvre</button><button class="btn" id="mkTomme">Make tomme</button><button class="btn" id="mkFeta" hidden>Make feta</button><button class="btn" id="mkBlue" hidden>Make blue cheese</button><button class="btn alt" id="collectCheese">Collect ready cheese</button></div>
 </div>
 <div class="card stand"><h2>Cheese orders</h2><div class="inv" id="inv"></div><div class="sub" id="ordInfo">Orders pay 30% extra and expire quietly. No penalty if you miss one.</div><div class="staff" id="gstS"></div><div id="orders"></div>
 <div class="row"><button class="btn alt" id="sellCheese">Sell all cheese at base price</button><button class="btn alt" id="closeBtn2">Close for a break</button></div></div>
@@ -853,39 +853,46 @@ const penCap=()=>4+glv('pen')*4;
 const udderCap=()=>S.g.goats*4*(1+glv('stands'));
 const milkTime=()=>6/(1+0.25*glv('hay'));
 const milkPrice=()=>5;
-const CH={chevre:{n:'Chèvre',milk:3,age:40,val:18},tomme:{n:'Tomme',milk:9,age:180,val:70}};
+const CH={chevre:{n:'Chèvre',milk:3,age:40,val:18,at:0},tomme:{n:'Tomme',milk:9,age:180,val:70,at:0},feta:{n:'Feta',milk:3,age:20,val:16,at:15},blue:{n:'Blue cheese',milk:12,age:360,val:105,at:50}};
+const cheeseOn=t=>(CH[t].at||0)<=S.g.sold;const CTYPES=()=>Object.keys(CH).filter(cheeseOn);
 const cheeseVal=t=>Math.round(CH[t].val*(1+0.2*glv('label')));
 const ageTime=t=>CH[t].age/(1+0.25*glv('climate'));
 const slotCap=()=>2+glv('cave');
 const milkRate=()=>glv('milker')*(glv('machine')?3:1);
 const SHOPS=['The Corner Deli','Bistro Lune','Hill Street Market','The Wine Bar','Farm-to-Table Co.','Café Ortiz','The Picnic Basket'];
-const inv=t=>t==='chevre'?S.g.chev:S.g.tom;
-const addInv=(t,n)=>{if(t==='chevre')S.g.chev+=n;else S.g.tom+=n};
+const inv=t=>t==='chevre'?S.g.chev:t==='tomme'?S.g.tom:((S.g.ci||{})[t]||0);
+const addInv=(t,n)=>{if(t==='chevre')S.g.chev+=n;else if(t==='tomme')S.g.tom+=n;else{S.g.ci=S.g.ci||{};S.g.ci[t]=(S.g.ci[t]||0)+n}};
+const invAll=()=>CTYPES().reduce((a,t)=>a+inv(t),0);
 function startCheese(t){const G=S.g;if(G.slots.length>=slotCap()||G.milk<CH[t].milk)return false;G.milk-=CH[t].milk;const a=ageTime(t);G.slots.push({t,left:a,max:a});return true}
 function collectReady(){const G=S.g,r=G.slots.filter(x=>x.left<=0);r.forEach(x=>addInv(x.t,1));G.slots=G.slots.filter(x=>x.left>0);return r.length}
 const tastX=()=>(glv('tastings')>=2?1:0)+(glv('tastings')>=4?1:0);
 const orderMult=()=>1.3+0.1*glv('tastings')-(haggle()?0.1:0);
 const orderEvery=()=>60/(1+0.3*glv('market'))/repMult();
 const maxOrders=()=>3+(glv('market')>=2?1:0)+(glv('market')>=4?1:0);
-function newOrder(){const t=Math.random()<0.55?'chevre':'tomme',q=t==='tomme'?1+Math.floor(Math.random()*(2+tastX())):1+Math.floor(Math.random()*(3+tastX()));return{id:S.g.nid++,who:pick(SHOPS),t,q,pay:Math.round(q*cheeseVal(t)*orderMult()),left:360,max:360}}
+function newOrder(){const W={chevre:4,tomme:3,feta:2,blue:1},ts=CTYPES(),tot=ts.reduce((a,k)=>a+W[k],0);let x=Math.random()*tot,t=ts[0];for(const k of ts){x-=W[k];if(x<0){t=k;break}}const q=(t==='tomme'||t==='blue')?1+Math.floor(Math.random()*(2+tastX())):1+Math.floor(Math.random()*(3+tastX()));return{id:S.g.nid++,who:pick(SHOPS),t,q,pay:Math.round(q*cheeseVal(t)*orderMult()),left:360,max:360}}
 function needOf(t){const G=S.g;return G.orders.filter(o=>o.t===t).reduce((a,o)=>a+o.q,0)-inv(t)-G.slots.filter(x=>x.t===t).length}
-function pickType(){const G=S.g,nc=needOf('chevre'),nt=needOf('tomme');
-if(nc>0||nt>0)return nt>nc?{t:'tomme',why:`${nt} tomme short for open orders`}:{t:'chevre',why:`${nc} chèvre short for open orders`};
-return G.milk>=CH.tomme.milk?{t:'tomme',why:'no orders waiting, so tomme for the best value per liter'}:{t:'chevre',why:'no orders waiting and milk is low, so chèvre'}}
+function pickType(){const G=S.g,ts=CTYPES(),fast=(a,b)=>CH[a].age-CH[b].age;
+const need=ts.map(t=>({t,n:needOf(t)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||fast(a.t,b.t));
+for(const x of need)if(G.milk>=CH[x.t].milk)return{t:x.t,why:`${x.n} ${CH[x.t].n.toLowerCase()} short for open orders`};
+if(need.length)return{t:need[0].t,why:`${need[0].n} ${CH[need[0].t].n.toLowerCase()} short for open orders`};
+// No orders: keep every cheese evenly stocked (shelf + aging), so no order waits behind a cave full of one kind.
+const stk=t=>inv(t)+G.slots.filter(x=>x.t===t).length,ok=ts.filter(t=>G.milk>=CH[t].milk),pool=ok.length?ok:ts;
+const t=pool.slice().sort((a,b)=>stk(a)-stk(b)||fast(a,b))[0];
+return{t,why:'no orders waiting, so evening out stock: '+ts.map(k=>`${stk(k)} ${CH[k].n.toLowerCase()}`).join(', ')}}
 function fillOrder(o,quiet,by){const G=S.g;if(!o||inv(o.t)<o.q)return false;addInv(o.t,-o.q);addCash(o.pay);G.sold+=o.q;G.earned+=o.pay;G.orders=G.orders.filter(x=>x!==o);const st=o.left/o.max>0.5?5:4;const said=review(st,o.who,quiet,'cheese');
 if(!quiet){float(`+$${fmt(o.pay)} ${'★'.repeat(st)}`,50,30,'star');van('ORDER','#8f2d56','gvans');if(by)alog(`Order runner filled ${o.who}'s order (${o.q} ${CH[o.t].n.toLowerCase()})`,o.pay);else note(`${o.who} paid $${fmt(o.pay)} for ${o.q} ${CH[o.t].n.toLowerCase()} and left a ${'★'.repeat(st)} review: “${said}”`)}return true}
 function gTick(dt,quiet){
-const G=S.g;G.make='auto';
+const G=S.g;for(const k of ['feta','blue'])if(cheeseOn(k)&&!(G.cu||[]).includes(k)){(G.cu=G.cu||[]).push(k);if(!quiet)note(k==='feta'?'New cheese unlocked: Feta! It brines in just 20 seconds, perfect for quick orders.':'New cheese unlocked: Blue cheese! It takes 6 minutes in the cave, but each wheel sells for a lot.')}G.make='auto';
 G.acc+=dt*G.goats/milkTime();while(G.acc>=1){G.acc--;if(G.udder<udderCap())G.udder++}
 if(glv('milker')){G.w.m+=dt*milkRate();const n=Math.floor(G.w.m);G.w.m-=n;const k=Math.min(n,G.udder);G.udder-=k;G.milk+=k}
 for(const x of G.slots)x.left-=dt;
-if(glv('maker')){G.w.c+=dt*glv('maker')/5;while(G.w.c>=1){G.w.c--;collectReady();const t=G.make==='auto'?pickType().t:G.make;if(!startCheese(t))startCheese(t==='chevre'?'tomme':'chevre')}}
+if(glv('maker')){G.w.c+=dt*glv('maker')/5;while(G.w.c>=1){G.w.c--;collectReady();const t=G.make==='auto'?pickType().t:G.make;if(!startCheese(t)){for(const k of CTYPES().sort((a,b)=>CH[a].milk-CH[b].milk))if(startCheese(k))break}}}
 if(!S.closed)G.ordAcc+=dt;if(G.ordAcc>=orderEvery()){G.ordAcc=0;if(G.orders.length<maxOrders()){G.orders.push(newOrder());if(!quiet&&S.tab==='goats')note('A new cheese order came in!')}}
 if(glv('runner')){G.w.r=(G.w.r||0)+dt*glv('runner')/10;while(G.w.r>=1){G.w.r--;const o=[...G.orders].sort((a,b)=>a.left-b.left).find(o=>inv(o.t)>=o.q);if(o)fillOrder(o,quiet,true)}}
 if(!S.closed)for(const o of G.orders)o.left-=dt;const lost=G.orders.filter(o=>o.left<=0);if(lost.length){G.orders=G.orders.filter(o=>o.left>0);if(!quiet){G.missed=(G.missed||0)+lost.length;let said='';for(const o of lost)said=review(1,o.who,false,'cheese');note(`${lost.map(o=>o.who).join(' and ')} gave up on ${lost.length>1?'their cheese orders':'a cheese order'}. ★ “${said}”`)}}
-if(glv('club')){G.w.u=(G.w.u||0)+dt*glv('club')/60;while(G.w.u>=1){G.w.u--;for(const t of ['tomme','chevre']){const res=G.orders.filter(o=>o.t===t).reduce((a,o)=>a+o.q,0);if(inv(t)-res>0){const v=cheeseVal(t);addInv(t,-1);addCash(v);G.sold++;G.earned+=v;if(!quiet){van('CLUB','#30638e','gvans');alog(`Cheese club member picked up a ${CH[t].n.toLowerCase()}`,v)}break}}}}
+if(glv('club')){G.w.u=(G.w.u||0)+dt*glv('club')/60;while(G.w.u>=1){G.w.u--;for(const t of ['blue','tomme','chevre','feta'].filter(cheeseOn)){const res=G.orders.filter(o=>o.t===t).reduce((a,o)=>a+o.q,0);if(inv(t)-res>0){const v=cheeseVal(t);addInv(t,-1);addCash(v);G.sold++;G.earned+=v;if(!quiet){van('CLUB','#30638e','gvans');alog(`Cheese club member picked up a ${CH[t].n.toLowerCase()}`,v)}break}}}}
 if(glv('shop')){G.w.s+=dt/30;while(G.w.s>=1){G.w.s--;let cap=2*glv('shop'),n=0,v=0;
-for(const t of ['tomme','chevre']){const res=G.orders.filter(o=>o.t===t).reduce((a,o)=>a+o.q,0);const k=Math.max(0,Math.min(cap,inv(t)-res));if(k){addInv(t,-k);cap-=k;n+=k;v+=k*Math.round(cheeseVal(t)*0.8)}}
+for(const t of ['blue','tomme','chevre','feta'].filter(cheeseOn)){const res=G.orders.filter(o=>o.t===t).reduce((a,o)=>a+o.q,0);const k=Math.max(0,Math.min(cap,inv(t)-res));if(k){addInv(t,-k);cap-=k;n+=k;v+=k*Math.round(cheeseVal(t)*0.8)}}
 if(n){addCash(v);G.sold+=n;G.earned+=v;if(!quiet){van('CHEESE','#8f2d56','gvans');alog(`Cheese shop picked up ${n} wheel${n>1?'s':''}`,v)}}}}
 }
 const GUP=[
@@ -1072,14 +1079,14 @@ $('milkBtn').disabled=!G.udder;
 $('milkL').textContent=fmt(G.milk);$('milkSub').textContent=`Sell fresh at $${milkPrice()} a liter, or turn it into cheese.`;
 $('sellMilk').disabled=!G.milk;$('sellMilk').textContent=G.milk?`Sell milk ($${fmt(G.milk*milkPrice())})`:'Sell milk';
 $('gstM').textContent=glv('milker')?`${glv('milker')} milker${glv('milker')>1?'s':''} collecting ${milkRate()} L/sec${glv('machine')?' with the milking machine':''}`:'';
-$('caveSub').textContent=`${G.slots.length} of ${slotCap()} aging spots in use. Chèvre: ${CH.chevre.milk} L, ages ${fmtT(ageTime('chevre'))}, sells $${cheeseVal('chevre')}. Tomme: ${CH.tomme.milk} L, ages ${fmtT(ageTime('tomme'))}, sells $${cheeseVal('tomme')}.`;
+{const nx=Object.keys(CH).find(k=>!cheeseOn(k));$('caveSub').textContent=`${G.slots.length} of ${slotCap()} aging spots in use. `+CTYPES().map(k=>`${CH[k].n}: ${CH[k].milk} L, ages ${fmtT(ageTime(k))}, sells $${cheeseVal(k)}.`).join(' ')+(nx?` Next new cheese at ${CH[nx].at} wheels sold (${CH[nx].at-G.sold} to go).`:'')}
 $('slots').innerHTML=G.slots.map(x=>x.left<=0?`<div class="slot ready"><b>${CH[x.t].n}</b> · ready to collect!</div>`:`<div class="slot"><b>${CH[x.t].n}</b> · aging, ${fmtT(x.left)} left<div class="bar"><i class="tip" style="width:${(100*(1-x.left/x.max)).toFixed(1)}%"></i></div></div>`).join('')||'<div class="sub">The cave is empty. Make some cheese!</div>';
 const free=G.slots.length<slotCap(),ready=G.slots.filter(x=>x.left<=0).length;
-$('mkChevre').disabled=!free||G.milk<CH.chevre.milk;$('mkTomme').disabled=!free||G.milk<CH.tomme.milk;
+$('mkChevre').disabled=!free||G.milk<CH.chevre.milk;$('mkTomme').disabled=!free||G.milk<CH.tomme.milk;$('mkFeta').hidden=!cheeseOn('feta');$('mkFeta').disabled=!free||G.milk<CH.feta.milk;$('mkBlue').hidden=!cheeseOn('blue');$('mkBlue').disabled=!free||G.milk<CH.blue.milk;
 $('collectCheese').disabled=!ready;$('collectCheese').textContent=ready?`Collect ready cheese (${ready})`:'Collect ready cheese';
 $('gstC').textContent=glv('maker')?`Cheesemaker level ${glv('maker')}: next up ${CH[pickType().t].n.toLowerCase()} (${pickType().why}).`:'';
-$('inv').innerHTML=`<span>Chèvre <b>${G.chev}</b></span><span>Tomme <b>${G.tom}</b></span>`;
-$('sellCheese').disabled=!G.chev&&!G.tom;
+$('inv').innerHTML=CTYPES().map(k=>`<span>${CH[k].n} <b>${inv(k)}</b></span>`).join('');
+$('sellCheese').disabled=!invAll();
 $('ordInfo').textContent=S.closed?'The farm stand is closed: no new cheese orders, and the timers on open orders are paused.':`${fmt(G.sold)} wheel${G.sold===1?'':'s'} sold so far. Orders pay ${Math.round((orderMult()-1)*100)}% extra and arrive about every ${fmtT(orderEvery())} (up to ${maxOrders()} at once). Fill them in the first half of their time for 5★ (later is 4★). A missed order leaves a 1★ review.`;
 $('gstS').textContent=[glv('runner')?`Order runner level ${glv('runner')} is filling orders`:'',glv('club')?`Cheese club level ${glv('club')}`:'',glv('shop')?`Cheese shop contract level ${glv('shop')}`:''].filter(Boolean).join(' · ');
 const os=G.orders.map(o=>o.id).join()+'|'+glv('label');
@@ -1089,7 +1096,7 @@ if(sig.gh!==G.goats){drawGoats();sig.gh=G.goats}
 const gc=['milker','machine','maker'].map(glv).join();if(sig.gc!==gc){drawGcrew();sig.gc=gc}
 const cn=Math.min(6,Math.ceil(G.milk/10));if(sig.cn!==cn){let h='';for(let i=0;i<cn;i++)h+=`<g transform="translate(${178+i*15} 196)"><rect width="12" height="22" rx="3" fill="#c9d3dc" stroke="#7f8a94"/><rect x="3" y="-3" width="6" height="4" fill="#7f8a94"/></g>`;$('cans').innerHTML=h;sig.cn=cn}
 const wk=G.slots.map(x=>x.t[0]+(x.left<=0?1:0)).join()+'|'+Math.min(G.chev,6)+'|'+Math.min(G.tom,6);
-if(sig.wk!==wk){let h='';G.slots.slice(0,8).forEach((x,i)=>{const big=x.t==='tomme';h+=`<ellipse cx="${626+(i%4)*21}" cy="${big?190:192}" rx="${big?9:7}" ry="${big?6:4.5}" fill="${big?'#d9a441':'#f7f3ea'}" opacity="${x.left<=0?1:0.5}"/>`});
+if(sig.wk!==wk){let h='';G.slots.slice(0,8).forEach((x,i)=>{const big=x.t==='tomme'||x.t==='blue';h+=`<ellipse cx="${626+(i%4)*21}" cy="${big?190:192}" rx="${big?9:7}" ry="${big?6:4.5}" fill="${({chevre:'#f7f3ea',tomme:'#d9a441',feta:'#fffdf2',blue:'#aebcc4'})[x.t]}" opacity="${x.left<=0?1:0.5}"/>`});
 for(let i=0;i<Math.min(G.chev,4);i++)h+=`<ellipse cx="${626+i*14}" cy="213" rx="6" ry="4" fill="#f7f3ea"/>`;for(let i=0;i<Math.min(G.tom,3);i++)h+=`<ellipse cx="${684+i*12}" cy="212" rx="8" ry="5" fill="#d9a441"/>`;$('wheels').innerHTML=h;sig.wk=wk}
 const vis=GUP.filter(u=>u.at<=G.sold),next=GUP.find(u=>u.at>G.sold);
 const gs=GUP.map(u=>glv(u.id)).join()+'|'+G.goats+'|'+vis.length+'|'+(next?next.at-G.sold:0);
@@ -1274,7 +1281,7 @@ $('glockTxt').textContent=L.gT;$('glockBar').style.width=(100*L.gP).toFixed(1)+'
 if(onA){bRender();$('counts').innerHTML=S.av.on?`<span>Feathers <b>${S.av.basket}/${basketCap()}</b></span><span>Eggs <b>${S.av.eggs}</b></span><span>Hatching <b>${S.av.inc.length}</b></span><span>Chicks <b>${S.av.chicks.length}</b></span>`+(S.av.show?'<span><b>Tail display!</b></span>':''):''}else if(onN){nxRender();const n=nextUnlock();$('counts').innerHTML=n?`<span>Next surprise <b>${Math.floor(n.p*100)}%</b> of the way there</span>`:''}else if(onP){pzRender();$('counts').innerHTML=`<span>Today <b>${S.pz.last===pzDay()?'Solved':'Not solved yet'}</b></span><span>Streak <b>${fmt(S.pz.streak)} day${S.pz.streak===1?'':'s'}</b></span><span>Puzzles solved <b>${fmt(S.pz.solved)}</b></span>`}else if(onE){eRender();$('counts').innerHTML=S.bee.on?`<span>Honey in hives <b>${S.bee.honey}/${hiveCap()}</b></span><span>Jars <b>${fmt(S.bee.jars)}</b></span><span>Wax <b>${Math.floor(S.bee.wax)}</b></span><span>Candles <b>${S.bee.candles}</b></span><span>Jars sold <b>${fmt(S.bee.sold)}</b></span>`:'<span>The bee meadow opens on the Birds tab</span>'}else
 if(onT){ftRender();$('counts').innerHTML=S.ft.on?`<span>Fly meter <b>${Math.floor(S.ft.meter*100)}%</b></span><span>Best score <b>${fmt(S.ft.best)}</b></span><span>Flies caught <b>${fmt(S.ft.caught)}</b></span>`:'<span>The greenhouse opens after 10 cartons sold</span>'}else
 if(onB){pcRender();$('counts').innerHTML=S.pc.on?`<span>Feather meter <b>${Math.floor(S.pc.meter*100)}%</b></span><span>Best score <b>${fmt(S.pc.best)}</b></span><span>Shows played <b>${fmt(S.pc.rounds)}</b></span>`:'<span>The peacock show opens with the cheese shop contract</span>'}else
-if(onG){gRender();$('counts').innerHTML=S.g.on?`<span>Milk to collect <b>${S.g.udder}/${udderCap()}</b></span><span>Milk <b>${fmt(S.g.milk)} L</b></span><span>Chèvre <b>${S.g.chev}</b></span><span>Tomme <b>${S.g.tom}</b></span><span>Wheels sold <b>${fmt(S.g.sold)}</b></span>`+(S.g.orders.length?`<span>Orders <b>${S.g.orders.length}</b></span>`:''):'<span>Goat dairy opens with the grocery contract</span>'}
+if(onG){gRender();$('counts').innerHTML=S.g.on?`<span>Milk to collect <b>${S.g.udder}/${udderCap()}</b></span><span>Milk <b>${fmt(S.g.milk)} L</b></span>${CTYPES().map(k=>`<span>${CH[k].n} <b>${inv(k)}</b></span>`).join('')}<span>Wheels sold <b>${fmt(S.g.sold)}</b></span>`+(S.g.orders.length?`<span>Orders <b>${S.g.orders.length}</b></span>`:''):'<span>Goat dairy opens with the grocery contract</span>'}
 else $('counts').innerHTML=`<span>Nest <b>${S.nest}/${nestCap()}</b></span><span>Loose eggs <b>${S.loose}</b></span><span>Cartons <b>${S.cartons}</b></span>`+(S.queue.length?`<span>In line <b>${S.queue.length}</b></span>`:'');
 const onH=!onG&&!onB&&!onT&&!onE;
 $('closeBtn').textContent=$('closeBtn2').textContent=S.closed?'Open the farm stand':'Close for a break';
@@ -1336,8 +1343,10 @@ $('milkBtn').onclick=()=>{const G=S.g;if(!G.udder)return;float(`+${G.udder} L mi
 $('sellMilk').onclick=()=>{const G=S.g;if(!G.milk)return;const v=G.milk*milkPrice();addCash(v);G.earned+=v;float(`+$${fmt(v)}`,30,30,'star');G.milk=0;render()};
 $('mkChevre').onclick=()=>{if(startCheese('chevre'))render()};
 $('mkTomme').onclick=()=>{if(startCheese('tomme'))render()};
+$('mkFeta').onclick=()=>{if(startCheese('feta'))render()};
+$('mkBlue').onclick=()=>{if(startCheese('blue'))render()};
 $('collectCheese').onclick=()=>{const n=collectReady();if(n){float(`+${n} wheel${n>1?'s':''}`,80,40,'star');render()}};
-$('sellCheese').onclick=()=>{const G=S.g,v=G.chev*cheeseVal('chevre')+G.tom*cheeseVal('tomme'),n=G.chev+G.tom;if(!n)return;addCash(v);G.sold+=n;G.earned+=v;G.chev=0;G.tom=0;float(`+$${fmt(v)}`,50,30,'star');note(`Sold ${n} wheel${n>1?'s':''} of cheese for $${fmt(v)}.`);render()};
+$('sellCheese').onclick=()=>{const G=S.g,ts=CTYPES(),v=ts.reduce((a,k)=>a+inv(k)*cheeseVal(k),0),n=invAll();if(!n)return;addCash(v);G.sold+=n;G.earned+=v;for(const k of ts)addInv(k,-inv(k));float(`+$${fmt(v)}`,50,30,'star');note(`Sold ${n} wheel${n>1?'s':''} of cheese for $${fmt(v)}.`);render()};
 const pack=n=>{const k=Math.min(n,Math.floor(S.loose/6));S.loose-=k*6;S.cartons+=k;render()};
 $('pack1').onclick=()=>pack(1);$('packAll').onclick=()=>pack(1e9);
 const ftRate=()=>(1+0.05*Math.max(0,S.hens-2)+(S.g.on?0.08*S.g.goats:0))/600;
