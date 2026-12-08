@@ -60,8 +60,9 @@ window.FROST_BONUS = {
 // take it down. Thanksgiving 2026: pause Nov 23-27, orders Nov 21-29 ship Nov 30.
 // Winter 2026-27 (from Nov 29): Mondays-only shipping; customer ticks that the
 // order ships the following Monday morning. No end date yet (ends: null).
+// Dec 8 2026: Monday-only checkbox turned off (sales slump; may have been scaring buyers off).
 window.SHIPPING_PAUSE = {
-  active: true,
+  active: false,
   starts: '2026-11-29T00:00:00-05:00',
   ends:   null,
 };

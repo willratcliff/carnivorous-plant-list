@@ -79,6 +79,9 @@
 
   <main>
 
+    <!-- ── Shop sections (rendered from plants.js, grouped by category) ── -->
+    <div id="shop" class="shop"></div>
+
     <!-- ── Cephalotus showcase ──
          Copy lives here; sizes, prices, clones, mixes and gallery photos live in the
          "cephalotus" entry in plants.js and are filled in by renderCeph() below.
@@ -86,10 +89,10 @@
     <section class="ceph shop-section" id="sec-cephalotus" aria-labelledby="ceph-title" hidden>
 
       <div class="ceph-hero">
-        <img class="ceph-hero-bg" src="images/ceph-hero-rows.jpg" alt="" decoding="async" fetchpriority="high">
+        <img class="ceph-hero-bg" src="images/ceph-hero-rows.jpg" alt="" decoding="async" loading="lazy">
         <div class="ceph-hero-inner">
           <div class="ceph-hero-copy">
-            <p class="ceph-eyebrow"><span class="ceph-new">New</span> The Albany pitcher plant</p>
+            <p class="ceph-eyebrow">The Albany pitcher plant</p>
             <h2 class="ceph-title" id="ceph-title"><em>Cephalotus follicularis</em></h2>
             <p class="ceph-lede">I get asked about these a lot, so here it is all in one place.</p>
             <p class="ceph-lede ceph-lede-soft">One species, in a family all its own, from the peaty swamps of the far southwest corner of Western Australia. It evolved its pitchers completely independently of <em>Nepenthes</em> and <em>Sarracenia</em> (convergent evolution at its finest).</p>
@@ -182,9 +185,6 @@
       <button type="button" class="ceph-lb-arrow ceph-lb-next" id="ceph-lb-next" aria-label="Next photo">&#8250;</button>
       <p class="ceph-lb-count" id="ceph-lb-count"></p>
     </div>
-
-    <!-- ── Shop sections (rendered from plants.js, grouped by category) ── -->
-    <div id="shop" class="shop"></div>
 
     <!-- ── About ── -->
     <div class="about-section">
@@ -442,7 +442,7 @@
     </div>
   </div>
 
-  <script src="sales.js?v=8"></script>
+  <script src="sales.js?v=9"></script>
   <script src="plants.js?v=5"></script>
   <script>
     (function () {
@@ -500,15 +500,15 @@
       // Each plant in plants.js carries a `category`; anything unknown
       // falls into the trailing "Other" bucket so nothing disappears.
       var SECTIONS = [
-        // custom: rendered by its own block (the #sec-cephalotus showcase), not as a card grid.
-        { key: 'cephalotus', chip: 'Cephalotus',  title: 'Cephalotus',                   sub: '', custom: true },
         { key: 'flytrap',    chip: 'Flytraps',    title: 'Venus Flytraps',               sub: '<em>Dionaea muscipula</em>. Named cultivars, plus one giant of unknown parentage. Shipped bare root.' },
         { key: 'drosera',    chip: 'Sundews',     title: 'Sundews',                      sub: '<em>Drosera</em>. The easiest carnivores to keep alive, and the fastest to fill a pot.' },
         { key: 'pinguicula', chip: 'Butterworts', title: 'Butterworts',                  sub: '<em>Pinguicula</em>. Mexican butterworts: small sticky rosettes that are murder on fungus gnats.' },
         { key: 'nepenthes',  chip: 'Nepenthes',   title: 'Tropical Pitcher Plants',      sub: '<em>Nepenthes</em>. Tropical pitcher plants that do fine indoors. These ship potted.' },
         { key: 'oddities',   chip: 'Oddities',    title: 'Bladderworts &amp; Oddities',  sub: '<em>Utricularia</em>, <em>Stylidium</em>, and whatever else I could not resist propagating.' },
         { key: 'supplies',   chip: 'Supplies',    title: 'Supplies &amp; Kits',          sub: 'A $10 grow light, a fertilizer kit for trap feeding, and a beginner kit with a plant of your choice.' },
-        { key: 'other',      chip: 'Other',       title: 'Other',                        sub: '' }
+        { key: 'other',      chip: 'Other',       title: 'Other',                        sub: '' },
+        // custom: rendered by its own block (the #sec-cephalotus showcase), not as a card grid.
+        { key: 'cephalotus', chip: 'Cephalotus',  title: 'Cephalotus',                   sub: '', custom: true }
       ];
 
       var CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
@@ -644,9 +644,9 @@
             if (!customEl) return;
             customEl.hidden = false;
             var cchip = document.createElement('a');
-            cchip.className = 'jump-chip jump-chip-feature';
+            cchip.className = 'jump-chip';
             cchip.href = '#sec-' + sec.key;
-            cchip.innerHTML = sec.chip + '<span class="jump-chip-count">New</span>';
+            cchip.innerHTML = sec.chip;
             cchip.addEventListener('click', function (e) {
               e.preventDefault();
               customEl.scrollIntoView({ behavior: 'smooth', block: 'start' });

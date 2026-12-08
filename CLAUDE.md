@@ -155,7 +155,7 @@ the dates change. Send Order is blocked until it is ticked, and the order email 
 acknowledgement section (before Notes). Nov 2026: pause Nov 23-27, orders Nov 21-29 ship Nov 30.
 **Winter 2026-27 (from Nov 29):** the same box now reads "Winter shipping: Mondays only ... my order
 will ship the following Monday morning", and the email section is `Winter Shipping Acknowledged:`.
-`ends: null` (no end date yet); set `ends` or `active: false` when Monday-only shipping stops.
+**Turned off Dec 8 2026** (`active: false`) after sales dropped; flip back to `true` to restore it.
 Bump the `sales.js?v=` number in `index.html` when editing `sales.js`.
 
 ## Flytrap Citizen-Science Bonus
@@ -178,7 +178,8 @@ participant to a Google Sheet with a first check-in date one year out; see
 ## Cephalotus Showcase
 
 Cephalotus are not a normal card. The `#sec-cephalotus` block in `index.html` is a dark,
-full-width showcase at the top of the shop (first jump chip, "Cephalotus · New") with a hero
+full-width showcase at the bottom of the shop, after the card sections and before About (last
+jump chip, plain "Cephalotus"; moved down Dec 8 2026 with only Medium Behemoth in stock) with a hero
 video, a size/clone/mix picker that adds straight to the cart, a swipeable photo strip with a
 lightbox, and care notes.
 
