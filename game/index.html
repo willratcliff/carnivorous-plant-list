@@ -348,14 +348,17 @@
 #hh-game .artpick i{display:inline-block;width:14px;height:22px;border-radius:50% 50% 45% 45%;border:1px solid #0003}
 @media(max-width:600px){#hh-game .artwrap{gap:8px}}
 #hh-game .chstage{position:relative;border-radius:14px;overflow:hidden;background:#e9dfc8;margin-top:8px}
-#hh-game .chstage svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
-#hh-game .chcard h3{margin:0 0 4px}
-#hh-game .chcare{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 4px}
-#hh-game .chcare i{display:block;height:100%;transition:width .3s}
-#hh-game .chbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-#hh-game .chbtns .btn{min-height:44px}
-#hh-game .chhold{min-width:200px;min-height:56px;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none}
-#hh-game .chhold.on{filter:brightness(1.12);transform:scale(.97)}
+#hh-game .chstage svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#hh-game .supr{margin:8px 0}#hh-game .supr .bar{height:12px;border-radius:6px;margin:4px 0 2px}#hh-game .supr .bar i{transition:width .3s}
+#hh-game .evov{position:fixed;inset:0;z-index:1000;background:rgba(30,24,16,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#hh-game .streceipt{margin-top:10px;padding:12px;border:2px dashed var(--line);border-radius:12px;background:#fffdf7;font:600 15px Nunito,sans-serif}#hh-game .streceipt>div{margin:3px 0}
+#hh-game .evcard{max-width:440px;width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#hh-game .evcard h2{margin:2px 0 6px}#hh-game .evtag{font:700 12px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#b8382c}
+#hh-game .evch{display:block;width:100%;text-align:left;margin:6px 0;padding:8px 12px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Nunito,sans-serif;cursor:pointer}
+#hh-game .evch b{font-family:Fredoka,sans-serif;font-size:16px}#hh-game .evch small{display:block;color:var(--sub,#6b5a48);font-weight:600;margin-top:2px}
+#hh-game .evch.black{border-color:#2a1f16;background:#2a1f16;color:#fffaf0}#hh-game .evch.black small{color:#d8cbb8}
+#hh-game .evch:disabled{opacity:.45;cursor:default}
+#hh-game .firebtn{min-height:36px;padding:0 12px;font-size:14px;margin-left:6px}
 /* Farm news: a fixed two-line slot in the pinned bar. New messages are bold, then fade to grey but stay readable. */
 #hh-game #note,#hh-game #note:empty{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2.7em;line-height:1.35;color:var(--muted);font-weight:600;transition:color .4s}
 #hh-game #note.fresh{color:var(--ink);font-weight:700}
@@ -381,7 +384,7 @@
 <header class="top"><div class="topgrid">
 <div class="brand"><h1>Phamcliff Farm Stand</h1><div class="brandrow"><span class="hstars" id="hdrStars"></span><button class="pauseb" id="pauseBtn" type="button" aria-pressed="false">Pause</button></div></div><div class="money" id="money" aria-live="off">$0</div>
 <div class="counts" id="counts"></div>
-<div class="row2"><div class="tabs" role="tablist"><button class="tab" role="tab" id="tabHens" data-tab="hens">Hens</button><button class="tab" role="tab" id="tabPuzzle" data-tab="puzzle">Puzzle</button><button class="tab" role="tab" id="tabChores" data-tab="chores">Chores</button><button class="tab" role="tab" id="tabTraps" data-tab="traps">Flytraps</button><button class="tab" role="tab" id="tabGoats" data-tab="goats">Goats</button><button class="tab" role="tab" id="tabBirds" data-tab="birds">Feather art</button><button class="tab" role="tab" id="tabBees" data-tab="bees">Bees</button><button class="tab" role="tab" id="tabAviary" data-tab="aviary">Aviary</button><button class="tab mystery" role="tab" id="tabNext" data-tab="next">? Coming next</button></div><div class="boosts" id="boosts"></div><button class="tab menub" data-menu="1" aria-label="Farm info and settings">☰ More</button></div>
+<div class="row2"><div class="tabs" role="tablist"><button class="tab" role="tab" id="tabHens" data-tab="hens">Hens</button><button class="tab" role="tab" id="tabPuzzle" data-tab="puzzle">Puzzle</button><button class="tab" role="tab" id="tabStore" data-tab="store">Store</button><button class="tab" role="tab" id="tabTraps" data-tab="traps">Flytraps</button><button class="tab" role="tab" id="tabGoats" data-tab="goats">Goats</button><button class="tab" role="tab" id="tabBirds" data-tab="birds">Feather art</button><button class="tab" role="tab" id="tabBees" data-tab="bees">Bees</button><button class="tab" role="tab" id="tabAviary" data-tab="aviary">Aviary</button><button class="tab mystery" role="tab" id="tabNext" data-tab="next">? Coming next</button></div><div class="boosts" id="boosts"></div><button class="tab menub" data-menu="1" aria-label="Farm info and settings">☰ More</button></div>
 <div id="note" aria-live="polite">Farm news shows up here.</div>
 </div></header>
 <div class="wrap">
@@ -563,12 +566,14 @@
 <div class="sub" id="artNeed"></div>
 </div>
 </div></div>
-<div id="tab-chores" hidden>
-<div class="card chplay" id="chPlay" hidden><div class="pzhead"><div><h2 id="chTitle">Chore</h2><div class="sub" id="chHow"></div></div><div class="pzstat" id="chHud"></div></div>
-<div class="chstage"><svg id="chSvg" viewBox="0 0 360 220" role="img" aria-label="Chore mini game"></svg><div class="pzwin" id="chWin" hidden></div></div>
-<div class="row" id="chCtl"></div></div>
-<div class="card"><div class="pzhead"><div><h2>Farm chores</h2><div class="sub" id="chRankSub"></div></div><div class="pzstat" id="chRank"></div></div><div class="bar" style="height:10px;border-radius:5px;margin-top:8px"><i id="chXpBar"></i></div><div class="sub" id="chPerk" style="margin-top:6px"></div></div>
-<div class="grid chgrid" id="chList"></div>
+<div class="evov" id="evOv" hidden><div class="card evcard" role="dialog" aria-modal="true" aria-labelledby="evTitle"><div class="evtag" id="evTag"></div><h2 id="evTitle"></h2><p id="evText"></p><div id="evChoices"></div><div class="sub" id="evFoot"></div></div></div>
+<div id="tab-store" hidden>
+<div class="card" id="stPlay" hidden><div class="pzhead"><div><h2>Shopping trip</h2><div class="sub">Tap what's on your list as it rolls by. Watch the labels, and remember: no returns!</div></div><div class="pzstat" id="stHud"></div></div>
+<div class="chstage"><svg id="stSvg" viewBox="0 0 360 250" role="img" aria-label="Store conveyor belt. Tap items to put them in your cart."></svg></div><div id="stWin" hidden></div>
+<div class="row"><button class="btn alt" id="stCheckout">Check out now</button></div></div>
+<div class="card"><div class="pzhead"><div><h2>Farm &amp; Feed store</h2><div class="sub" id="stSub"></div></div><div class="pzstat" id="stStat"></div></div>
+<div id="stSup"></div><div class="sub" id="stList" style="margin-top:8px"></div><div class="row"><button class="btn" id="stGo">Go shopping</button></div></div>
+<div class="card"><h3 style="margin:0 0 6px">Storage</h3><div id="stUps"></div></div>
 </div>
 <div id="tab-puzzle" hidden>
 <div class="card pzcard">
@@ -669,7 +674,7 @@
 <div class="menuov" id="menuov" hidden><div class="menupanel" role="dialog" aria-label="Farm info"><div class="uphead"><h2>Farm info</h2><button class="btn alt" data-menuclose="1">Close</button></div><div class="mtabs"><button class="tab" data-mtab="wheel">Lucky wheel</button><button class="tab" data-mtab="how">How to play</button><button class="tab" data-mtab="rep">Reputation</button><button class="tab" data-mtab="work">Workers</button><button class="tab" data-mtab="rec">Farm record</button></div><div class="mpane" id="mp-wheel" hidden><section id="lucky"><h2>Lucky wheel</h2><div class="grid" style="margin-top:10px">
 <div class="card"><div class="wheelbox"><div class="wheel"><svg id="wheelSpin" viewBox="-110 -110 220 220" aria-hidden="true"></svg><div class="ptr"></div></div>
 <div style="flex:1 1 170px"><div class="prize" id="prize" aria-live="polite">Spin for a prize!</div><div class="sub" id="spinTxt"></div><div class="row" style="margin-top:10px"><button class="btn" id="spinBtn">Spin</button></div></div></div><div class="sub" id="poolTxt"></div><div class="chips" id="pool"></div></div>
-</div></section></div><div class="mpane" id="mp-how" hidden><section><h2>How to play</h2><div class="grid" style="margin-top:10px"><div class="card"><p class="how"><b>On a phone?</b> Turn it sideways for a bigger view of the farm.</p><p class="how" style="margin-top:10px"><b>Chores:</b> every animal needs feeding, water and cleaning. Each chore is a quick mini game on the <b>Chores</b> tab. Happy animals produce 10% more; neglected ones produce up to 30% less and customers notice. Chores also raise your farmer rank, which brings perks. Care only drains while you are playing.</p><p class="how" style="margin-top:10px">After 10 cartons sold, the <b>Flytraps</b> tab opens: your hens and goats fill a fly meter, and you can play a quick feeding round any time. A full meter pays the full cash reward.</p><p class="how" style="margin-top:10px">After you buy the grocery contract, the <b>Goats</b> tab opens: milk your goats, sell the milk or age it into cheese, and fill restaurant orders. After the cheese shop contract, the <b>Feather art</b> tab opens: copy designs using the feathers your hens (and later your peacocks) shed. Make 3 pieces to open the <b>Bees</b> tab: harvest honey and make candles, but more hives send more bees into your flytrap greenhouse.</p><p class="how" style="margin-top:10px">Gather eggs from the coop, pack 6 into a carton, and sell to buyers at your stand. Serve them while their bar is gold for a tip and a 5★ review. Let them walk off and you get a 1★ review. Sell more to unlock staff and machines. Watch for golden eggs, lucky moments and free spins on the lucky wheel. Your farm only runs while you're playing: it waits for you when you leave, and you can pause it any time.</p></div><div class="card"><h2>Surprises</h2><ul class="eff">
+</div></section></div><div class="mpane" id="mp-how" hidden><section><h2>How to play</h2><div class="grid" style="margin-top:10px"><div class="card"><p class="how"><b>On a phone?</b> Turn it sideways for a bigger view of the farm.</p><p class="how" style="margin-top:10px"><b>Running a farm costs money.</b> Your animals eat chicken feed, hay and bee sugar: buy them on the <b>Store</b> tab, but watch out for tempting extras on the belt. Hungry animals produce half as much, and if supplies stay empty for a few minutes, animals wander off. Workers earn wages every minute (fire anyone you can't afford in the Upgrades list). Storms, foxes, rats and rival farm stands will test you too.</p><p class="how" style="margin-top:10px">After 10 cartons sold, the <b>Flytraps</b> tab opens: your hens and goats fill a fly meter, and you can play a quick feeding round any time. A full meter pays the full cash reward.</p><p class="how" style="margin-top:10px">After you buy the grocery contract, the <b>Goats</b> tab opens: milk your goats, sell the milk or age it into cheese, and fill restaurant orders. After the cheese shop contract, the <b>Feather art</b> tab opens: copy designs using the feathers your hens (and later your peacocks) shed. Make 3 pieces to open the <b>Bees</b> tab: harvest honey and make candles, but more hives send more bees into your flytrap greenhouse.</p><p class="how" style="margin-top:10px">Gather eggs from the coop, pack 6 into a carton, and sell to buyers at your stand. Serve them while their bar is gold for a tip and a 5★ review. Let them walk off and you get a 1★ review. Sell more to unlock staff and machines. Watch for golden eggs, lucky moments and free spins on the lucky wheel. Your farm only runs while you're playing: it waits for you when you leave, and you can pause it any time.</p></div><div class="card"><h2>Surprises</h2><ul class="eff">
 <li><b>Golden eggs.</b> Now and then a hen lays one. Collect it for a cash bonus. Your staff leave them for you.</li>
 <li><b>Lucky moments.</b> Every few minutes something good happens: a sunny spell, a gift from the neighbours, a patient crowd, a VIP who pays triple, or a busy market day when the whole town shows up.</li>
 <li><b>Free spins.</b> You earn one every 10 minutes of play. Up to 3 wait for you. The wheel shows 8 prizes and reshuffles after every spin, and new prizes join as you open the greenhouse, the goat dairy and the aviary.</li>
@@ -686,11 +691,11 @@
 <script>
 {
 const KEY='henhouse-stand-v1';
-const fresh=()=>({money:10,hens:2,nest:6,loose:0,cartons:0,sold:0,earned:0,eggs:0,missed:0,unl:0,saved:0,rev:[],log:[],five:0,tips:0,rn:0,closed:false,gold:0,goldTot:0,spins:1,spinAt:Date.now()+600000,b:{rush:0,help:0,calm:0,dbl:0,market:0},evAcc:0,evNext:60,auto:{eggs:0,packed:0,cn:0,cv:0,gn:0,gv:0,gp:0,gpv:0},alog:[],tab:'hens',bee:{on:false,seen:false,hives:2,honey:0,acc:0,jars:0,wax:0,candles:0,lv:{},sold:0,earned:0,harvests:0,w:{k:0,p:0}},ft:{on:false,seen:false,meter:0.5,best:0,rounds:0,caught:0,earned:0},pc:{on:false,seen:false,meter:0.5,best:0,rounds:0,caught:0,earned:0},pz:{last:-1,streak:0,solved:0,earned:0},care:{hens:100,goats:100,bees:100,birds:100,xp:0,done:0,earned:0,warn:{}},art:{f:{brown:0,white:0,black:0,eye:0,pwhite:0},acc:0,made:0,earned:0,best:0,design:null,placed:null},av:{on:false,seen:false,birds:['blue','blue'],basket:0,acc:0,eggs:0,eacc:0,inc:[],chicks:[],lv:{},hatched:0,sold:0,earned:0,fsold:0,whites:0,show:null,showAcc:0,showNext:90,gacc:0,w:{k:0}},g:{on:false,seen:false,goats:2,udder:0,milk:0,chev:0,tom:0,acc:0,slots:[],lv:{},orders:[],ordAcc:45,sold:0,earned:0,w:{m:0,c:0,s:0},make:'auto',mk2:true,nid:1},lv:{},layAcc:0,spawnAcc:14,queue:[],w:{c:0,p:0,s:0,g:0},nextId:1,last:Date.now()});
+const fresh=()=>({money:10,hens:2,nest:6,loose:0,cartons:0,sold:0,earned:0,eggs:0,missed:0,unl:0,saved:0,rev:[],log:[],five:0,tips:0,rn:0,closed:false,gold:0,goldTot:0,spins:1,spinAt:Date.now()+600000,b:{rush:0,help:0,calm:0,dbl:0,market:0},evAcc:0,evNext:60,auto:{eggs:0,packed:0,cn:0,cv:0,gn:0,gv:0,gp:0,gpv:0},alog:[],tab:'hens',bee:{on:false,seen:false,hives:2,honey:0,acc:0,jars:0,wax:0,candles:0,lv:{},sold:0,earned:0,harvests:0,w:{k:0,p:0}},ft:{on:false,seen:false,meter:0.5,best:0,rounds:0,caught:0,earned:0},pc:{on:false,seen:false,meter:0.5,best:0,rounds:0,caught:0,earned:0},pz:{last:-1,streak:0,solved:0,earned:0},sup:{feed:20,hay:0,sugar:0,lv:{feed:0,hay:0,sugar:0},empty:{feed:0,hay:0,sugar:0},warn:{},spent:0,trips:0,junk:0},cal:null,conds:[],calNext:0,riv:null,rivNext:0,playT:0,payAcc:0,wagesTot:0,priceCut:0,fixTot:0,art:{f:{brown:0,white:0,black:0,eye:0,pwhite:0},acc:0,made:0,earned:0,best:0,design:null,placed:null},av:{on:false,seen:false,birds:['blue','blue'],basket:0,acc:0,eggs:0,eacc:0,inc:[],chicks:[],lv:{},hatched:0,sold:0,earned:0,fsold:0,whites:0,show:null,showAcc:0,showNext:90,gacc:0,w:{k:0}},g:{on:false,seen:false,goats:2,udder:0,milk:0,chev:0,tom:0,acc:0,slots:[],lv:{},orders:[],ordAcc:45,sold:0,earned:0,w:{m:0,c:0,s:0},make:'auto',mk2:true,nid:1},lv:{},layAcc:0,spawnAcc:14,queue:[],w:{c:0,p:0,s:0,g:0},nextId:1,last:Date.now()});
 let S=fresh();
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(fresh(),d)}catch(e){}
 // Bird farming became the Peacock show mini game: switch old bird farms off (money already earned stays).
-function migrate(){if(S.avMig)return;S.avMig=1;if(S.av&&S.av.on){S.av.on=false;S.av.lv={};S.av.chicks=[];if(Array.isArray(S.wheel)&&S.wheel.some(k=>k==='feather'||k==='chick'))S.wheel=null}}
+function migrate(){supMig();if(S.avMig)return;S.avMig=1;if(S.av&&S.av.on){S.av.on=false;S.av.lv={};S.av.chicks=[];if(Array.isArray(S.wheel)&&S.wheel.some(k=>k==='feather'||k==='chick'))S.wheel=null}}
 migrate();
 const save=()=>{S.saved=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const _pT=Object.getOwnPropertyDescriptor(Node.prototype,'textContent'),_pH=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML'),_ec={};
@@ -721,8 +726,8 @@ const SAY={5:['Fastest eggs in the county!','Lovely service, keep the change.','
 1:['Waited forever and left with nothing.','No eggs, no service. Not coming back.','Gave up waiting. Disappointing.','I waited so long I grew a beard. No eggs.','I came for eggs and left with a sunburn.','The line didn\'t move, so I went to the grocery store.','No eggs {why}. Now what do I do?','I waved, I waited, I went home.','My dog and I got bored and left.']};
 const SAYV=['Simply the finest eggs I\'ve ever tasted.','I\'ll be telling everyone about your farm!','Remarkable freshness. Bravo!','Worth every penny, and then some.','I\'ve eaten eggs all over the world. These win.','Splendid! Absolutely splendid.'];
 const starTxt=n=>'<i>'+'★'.repeat(n)+'</i>'+'☆'.repeat(5-n);
-const price=()=>4+lv('price')+(perk(2)?2:0)-(haggle()?1:0);
-const spawnTime=()=>20/((1+0.3*lv('ads'))*(1+0.25*lv('social')))/repMult()/(S.b.market>0?3.5:1);
+const price=()=>4+lv('price')+(perk(2)?2:0)-(haggle()?1:0)-((S.priceCut||0)>0?1:0);
+const spawnTime=()=>(S.riv?1+0.6*S.riv.str/100:1)*20/((1+0.3*lv('ads'))*(1+0.25*lv('social')))/repMult()/(S.b.market>0?3.5:1);
 const maxQueue=()=>(lv('ads')>=3?4:3)+(lv('social')>=3?1:0)+(perk(1)?1:0)+(S.b.market>0?3:0);
 const maxWant=()=>Math.min(8,2+Math.floor(S.sold/25));
 const collectRate=()=>lv('collector')*0.5*(lv('belt')?3:1)*(lv('rollaway')?2:1);
@@ -762,10 +767,10 @@ const SAYC={5:['Our customers loved it!','Right on time. Superb cheese.','Best c
 4:['Good cheese, cut it close on timing.','Solid wheels, a little late.','Lovely cheese. A bit later than we hoped.','Great flavour, slightly slow delivery.'],
 2:['Our order never showed up.','Missed our delivery. Disappointing.','We had to change the menu at the last minute.'],
 1:['Our order never came. Had to change the menu.','No cheese, no call. Finding a new supplier.','Waited all day for nothing.','Our cheese plate had no cheese on it. Not great.','We waited and waited. No cheese came.']};
-function review(st,name,quiet,kind,ctx){ctx=ctx||{};let said='';const cg=careGrump(kind);if(cg)st=Math.max(1,st-1);
+function review(st,name,quiet,kind,ctx){ctx=ctx||{};let said='';
 S.rev.push(st);if(S.rev.length>20)S.rev.shift();
 if(st===5){S.five++;const pk=PERKS.find(x=>x.n===S.five);if(pk&&!quiet)setTimeout(()=>note(`Five-star perk unlocked: ${pk.name}. ${pk.d}!`),2500)}
-if(!quiet){const L=(ctx.vip&&st===5?SAYV:(kind==='cheese'?SAYC:SAY)[st]).filter(x=>ctx.why||!x.includes('{why}'));said=pick(L).replace('{why}',ctx.why||'');if(cg)said=cg;S.log.unshift({name,st,t:said,k:kind||''});S.log.length=Math.min(S.log.length,6);S.rn++;if(ctx.say)note(`${'★'.repeat(st)} ${name}: “${said}”`,1)}
+if(!quiet){const L=(ctx.vip&&st===5?SAYV:(kind==='cheese'?SAYC:SAY)[st]).filter(x=>ctx.why||!x.includes('{why}'));said=pick(L).replace('{why}',ctx.why||'');S.log.unshift({name,st,t:said,k:kind||''});S.log.length=Math.min(S.log.length,6);S.rn++;if(ctx.say)note(`${'★'.repeat(st)} ${name}: “${said}”`,1)}
 return said}
 function sell(c,quiet,auto){
 if(S.cartons<c.want)return;
@@ -896,7 +901,7 @@ function fillOrder(o,quiet,by){const G=S.g;if(!o||inv(o.t)<o.q)return false;addI
 if(!quiet){float(`+$${fmt(o.pay)} ${'★'.repeat(st)}`,50,30,'star');van('ORDER','#8f2d56','gvans');if(by)alog(`Order runner filled ${o.who}'s order (${o.q} ${CH[o.t].n.toLowerCase()})`,o.pay);else note(`${o.who} paid $${fmt(o.pay)} for ${o.q} ${CH[o.t].n.toLowerCase()} and left a ${'★'.repeat(st)} review: “${said}”`)}return true}
 function gTick(dt,quiet){
 const G=S.g;for(const k of ['feta','blue'])if(cheeseOn(k)&&!(G.cu||[]).includes(k)){(G.cu=G.cu||[]).push(k);if(!quiet)note(k==='feta'?'New cheese unlocked: Feta! It brines in just 20 seconds, perfect for quick orders.':'New cheese unlocked: Blue cheese! It takes 6 minutes in the cave, but each wheel sells for a lot.')}G.make='auto';
-G.acc+=dt*G.goats/milkTime()*careMult('goats');while(G.acc>=1){G.acc--;if(G.udder<udderCap())G.udder++}
+G.acc+=dt*G.goats/milkTime()*prodMult('goats');while(G.acc>=1){G.acc--;if(G.udder<udderCap())G.udder++}
 if(glv('milker')){G.w.m+=dt*milkRate();const n=Math.floor(G.w.m);G.w.m-=n;const k=Math.min(n,G.udder);G.udder-=k;G.milk+=k}
 for(const x of G.slots)x.left-=dt;
 if(glv('maker')){G.w.c+=dt*glv('maker')/5;while(G.w.c>=1){G.w.c--;collectReady();const t=G.make==='auto'?pickType().t:G.make;if(!startCheese(t)){for(const k of CTYPES().sort((a,b)=>CH[a].milk-CH[b].milk))if(startCheese(k))break}}}
@@ -945,7 +950,7 @@ function incubate(){const B=S.av;if(!B.eggs||B.inc.length>=incCap())return false
 function hatch(quiet){const B=S.av;let n=0;while(B.inc.some(x=>x.left<=0)&&B.chicks.length<4){B.inc.splice(B.inc.findIndex(x=>x.left<=0),1);const k=rollBreed();B.chicks.push({id:Math.random().toString(36).slice(2,8),k});B.hatched++;n++;if(!quiet&&k!=='blue')note(`A ${BR[k].n.toLowerCase()} peacock chick hatched!${k==='green'?' That one is rare.':''}`)}return n}
 function bTick(dt,quiet){
 const B=S.av,nb=B.birds.length;
-B.acc+=dt*nb/featherTime()*careMult('birds');while(B.acc>=1){B.acc--;if(B.basket<basketCap())B.basket++}
+B.acc+=dt*nb/featherTime()*prodMult('birds');while(B.acc>=1){B.acc--;if(B.basket<basketCap())B.basket++}
 B.eacc+=dt*Math.floor(nb/2)/150;while(B.eacc>=1){B.eacc--;if(B.eggs<6)B.eggs++}
 for(const x of B.inc)x.left-=dt;
 if(blv('keeper')){B.w.k+=dt*blv('keeper')/10;while(B.w.k>=1){B.w.k--;gatherFeathers(true);while(incubate());hatch(true);
@@ -980,7 +985,7 @@ function sellJars(k,mult){const E=S.bee;k=Math.min(k,E.jars);if(!k)return 0;cons
 function makeCandles(){const E=S.bee,n=Math.floor(E.wax/WAX_PER_CANDLE);if(!n)return 0;E.wax-=n*WAX_PER_CANDLE;E.candles+=n;return n}
 function sellCandles(){const E=S.bee,n=E.candles;if(!n)return 0;const v=n*candleVal();E.candles=0;E.earned+=v;addCash(v);return v}
 function beeTick(dt,quiet){
-const E=S.bee;E.acc+=dt*E.hives/honeyTime()*careMult('bees');while(E.acc>=1){E.acc--;if(E.honey<hiveCap())E.honey++}
+const E=S.bee;E.acc+=dt*E.hives/honeyTime()*prodMult('bees');while(E.acc>=1){E.acc--;if(E.honey<hiveCap())E.honey++}
 if(elv('keeper')){E.w.k+=dt*elv('keeper')/10;while(E.w.k>=1){E.w.k--;harvest(true);makeCandles();const n=E.jars,v=sellJars(n)+sellCandles();if(v&&!quiet){alog(`Beekeeper sold honey and candles`,v);if(S.tab==='bees')van('HONEY','#c98a12','evans')}}}
 if(elv('pollinate')){E.w.p+=dt/60;while(E.w.p>=1){E.w.p--;const v=11*E.hives*elv('pollinate');addCash(v);E.earned+=v;if(!quiet&&S.tab==='bees')float(`+$${fmt(v)} pollination`,50,60)}}
 }
@@ -1001,8 +1006,8 @@ const belvTxt=u=>u.id==='hive'?`${S.bee.hives} hives`:`Level ${elv(u.id)} of ${u
 const beeShare=()=>Math.min(0.5,(0.18+(S.bee.on?0.05*S.bee.hives:0))*(1-0.25*elv('screens')));
 function tick(dt,quiet){
 {const e=S.earned-(S.bonusTot||0),d=e-(S.incLast??e);S.incLast=e;S.ipmT=(S.ipmT||0)+dt;const k=Math.min(1,dt/(S.ipmT<180?30:120));S.ipm=(S.ipm||0)+(d/dt*60-(S.ipm||0))*k}
-careTick(dt,quiet);
-S.layAcc+=dt*S.hens/layTime()*(S.b.rush>0?3:1)*careMult('hens');
+farmTick(dt,quiet);
+S.layAcc+=dt*S.hens/layTime()*(S.b.rush>0?3:1)*prodMult('hens');
 while(S.layAcc>=1){S.layAcc--;if(S.nest<nestCap()){S.nest++;S.eggs++}}
 // Golden eggs: about one every 3 minutes on average while hens are laying, no matter how big the flock is.
 if(S.gold<3&&S.nest<nestCap()&&Math.random()<dt/180)S.gold++;
@@ -1225,8 +1230,8 @@ if(!upOpen)return;
 const K=UPK[upOpen],p=K.prog(),vis=K.list().filter(u=>u.at<=p),next=K.list().find(u=>u.at>p);
 const sig=upOpen+'|'+vis.map(u=>u.id+K.lv(u.id)+(K.maxed(u)?'m':S.money>=K.cost(u)?'y':'n')+K.cost(u)).join()+'|'+(next?next.at-p:0)+'|'+S.hens+'|'+S.g.goats+'|'+S.av.birds.length;
 if(sig===upSig)return;upSig=sig;
-$('upnext-'+upOpen).textContent=`You have $${fmt(S.money)}. `+(next?`Next unlock: ${next.name} at ${next.at} ${K.unit} (${next.at-p} to go).`:'Everything here is unlocked.');
-$('uplist-'+upOpen).innerHTML=vis.map(u=>{const m=K.maxed(u),c=K.cost(u),lt=K.lvTxt(u);return`<div class="up"><b>${u.name}</b><button class="btn" ${K.attr}="${u.id}"${m||S.money<c?' disabled':''}>${m?K.full(u):'$'+fmt(c)}</button><div class="sub">${u.d()} ${lt?'<b style="font-size:14px">'+lt+'</b>':''}</div></div>`}).join('')+(next?`<div class="up locked"><b>${next.name}</b><div class="sub">Unlocks at ${next.at} ${K.unit}.</div></div>`:'');
+$('upnext-'+upOpen).textContent=`You have $${fmt(S.money)}. `+(areaPay(upOpen)?`Payroll here: $${fmt(areaPay(upOpen))}/min. `:'')+(next?`Next unlock: ${next.name} at ${next.at} ${K.unit} (${next.at-p} to go).`:'Everything here is unlocked.');
+$('uplist-'+upOpen).innerHTML=vis.map(u=>{const m=K.maxed(u),c=K.cost(u),lt=K.lvTxt(u);const wg=wageOf(upOpen,u.id),hired=wg?K.lv(u.id):0;return`<div class="up"><b>${u.name}</b><button class="btn" ${K.attr}="${u.id}"${m||S.money<c?' disabled':''}>${m?K.full(u):'$'+fmt(c)}</button><div class="sub">${u.d()} ${lt?'<b style="font-size:14px">'+lt+'</b>':''}${wg?`<br><b>Wages $${fmt(wg)}/min each</b>${hired?` · ${hired} on payroll <button class="btn alt firebtn" data-fire="${upOpen}:${u.id}">Fire one</button>`:''}`:''}</div></div>`}).join('')+(next?`<div class="up locked"><b>${next.name}</b><div class="sub">Unlocks at ${next.at} ${K.unit}.</div></div>`:'');
 }
 function drawHives(){
 const n=Math.min(S.bee.hives,12);let h='';
@@ -1276,7 +1281,7 @@ else{c.disabled=true;c.textContent=`Wax ${w}/${WAX_PER_CANDLE}`}
 let menuTab='wheel';function menuOpen(t){menuTab=t;$('menuov').hidden=false;for(const p of ROOT.querySelectorAll('.mpane'))p.hidden=p.id!=='mp-'+t;for(const b of ROOT.querySelectorAll('[data-mtab]'))b.setAttribute('aria-selected',b.dataset.mtab===t);sig.rn=null;sig.pool=null;sig.al=null;render()}
 const tipUntil=Date.now()+7000;
 function rotTip(){const show=!S.tipRot&&Date.now()<tipUntil&&matchMedia('(orientation:portrait) and (max-width:600px)').matches;$('rottip').hidden=!show}
-function boostsHTML(){return [careChip(),S.b.rush>0?`<span class="boost">Egg rush ${fmtT(S.b.rush)}</span>`:'',S.b.help>0?`<span class="boost">Helping hands ${fmtT(S.b.help)}</span>`:'',S.b.calm>0?`<span class="boost">Calm crowd ${fmtT(S.b.calm)}</span>`:'',S.b.dbl>0?`<span class="boost">Double sales ${fmtT(S.b.dbl)}</span>`:'',S.b.market>0?`<span class="boost" style="background:#b8382c;color:#fff">Market day ${fmtT(S.b.market)}</span>`:'',S.closed?'<span class="boost off">Stand closed</span>':'',S.g.on&&S.g.orders.length&&S.tab!=='goats'?(()=>{const m=Math.min(...S.g.orders.map(o=>o.left));return`<button class="boost" data-tab="goats" style="border:0;cursor:pointer${m<90?';background:#d1495b;color:#fff':''}">${m<90?`Cheese order ending in ${fmtT(m)}`:`${S.g.orders.length} cheese order${S.g.orders.length>1?'s':''} waiting`}</button>`})():'',,S.ft.on&&S.ft.meter>=1&&S.tab!=='traps'?'<button class="boost" data-tab="traps" style="border:0;cursor:pointer;background:#3f8f3a;color:#fff">The greenhouse is buzzing! Feed your flytraps</button>':'',S.spins>0&&!spinning?`<button class="boost" data-menuwheel="1" style="border:0;cursor:pointer">${S.spins} free spin${S.spins>1?'s':''} ready: spin the wheel</button>`:''].join('')}
+function boostsHTML(){return [costChips(),S.b.rush>0?`<span class="boost">Egg rush ${fmtT(S.b.rush)}</span>`:'',S.b.help>0?`<span class="boost">Helping hands ${fmtT(S.b.help)}</span>`:'',S.b.calm>0?`<span class="boost">Calm crowd ${fmtT(S.b.calm)}</span>`:'',S.b.dbl>0?`<span class="boost">Double sales ${fmtT(S.b.dbl)}</span>`:'',S.b.market>0?`<span class="boost" style="background:#b8382c;color:#fff">Market day ${fmtT(S.b.market)}</span>`:'',S.closed?'<span class="boost off">Stand closed</span>':'',S.g.on&&S.g.orders.length&&S.tab!=='goats'?(()=>{const m=Math.min(...S.g.orders.map(o=>o.left));return`<button class="boost" data-tab="goats" style="border:0;cursor:pointer${m<90?';background:#d1495b;color:#fff':''}">${m<90?`Cheese order ending in ${fmtT(m)}`:`${S.g.orders.length} cheese order${S.g.orders.length>1?'s':''} waiting`}</button>`})():'',,S.ft.on&&S.ft.meter>=1&&S.tab!=='traps'?'<button class="boost" data-tab="traps" style="border:0;cursor:pointer;background:#3f8f3a;color:#fff">The greenhouse is buzzing! Feed your flytraps</button>':'',S.spins>0&&!spinning?`<button class="boost" data-menuwheel="1" style="border:0;cursor:pointer">${S.spins} free spin${S.spins>1?'s':''} ready: spin the wheel</button>`:''].join('')}
 function wheelRender(){
 {const el=Object.keys(PRZ).filter(pOk),ps=el.join()+'|'+S.wheel.join();if(sig.pool!==ps){const lock=Object.keys(PRZ).length-el.length;$('poolTxt').textContent=`The wheel picks 8 of your ${el.length} prizes and reshuffles after every spin.`+(lock?` ${lock} more prize${lock>1?'s':''} unlock as your farm grows.`:' Every prize is unlocked!');$('pool').innerHTML=el.map(k=>`<span class="chip${S.wheel.includes(k)?' on':''}${PRZ[k].rare?' rare':''}">${PRZ[k].l}</span>`).join('');sig.pool=ps}}
 $('spinBtn').disabled=spinning||S.spins<1;$('spinBtn').textContent=spinning?'Spinning…':S.spins?`Spin (${S.spins} left)`:'No spins yet';
@@ -1287,15 +1292,15 @@ function render(){
 $('money').textContent='$'+fmt(S.money);rotTip();upRender();if(S.tab==='hens')ovHens();if(S.g.on&&S.tab==='goats')ovGoats();if(S.av.on&&S.tab==='aviary')ovBirds();if(S.bee.on&&S.tab==='bees')ovBees();
 const mOpen=!$('menuov').hidden;
 {const lk={traps:!S.ft.on,goats:!S.g.on,birds:!S.pc.on,bees:!S.bee.on,aviary:!S.av.on};if(lk[S.tab])S.tab='next';if(S.tab==='next'&&!nextUnlock())S.tab='hens'}
-const onG=S.tab==='goats',onB=S.tab==='birds',onT=S.tab==='traps',onE=S.tab==='bees',onP=S.tab==='puzzle',onN=S.tab==='next',onA=S.tab==='aviary',onC=S.tab==='chores',L=lockInfo();$('tab-chores').hidden=!onC;$('tabChores').setAttribute('aria-selected',onC);$('tabChores').innerHTML='Chores'+(careNeed()&&!onC?'<span class="new" style="background:#b8382c;color:#fff">!</span>':'');
+const onG=S.tab==='goats',onB=S.tab==='birds',onT=S.tab==='traps',onE=S.tab==='bees',onP=S.tab==='puzzle',onN=S.tab==='next',onA=S.tab==='aviary',onS=S.tab==='store',L=lockInfo();$('tab-store').hidden=!onS;$('tabStore').setAttribute('aria-selected',onS);$('tabStore').innerHTML='Store'+(supLow()&&!onS?'<span class="new" style="background:#b8382c;color:#fff">!</span>':'');evRender();
 $('tab-bees').hidden=!onE;$('tabBees').setAttribute('aria-selected',onE);
-$('tab-hens').hidden=onG||onB||onT||onE||onP||onN||onA||onC;$('tab-aviary').hidden=!onA;$('tabAviary').setAttribute('aria-selected',onA);$('tab-next').hidden=!onN;$('tabNext').setAttribute('aria-selected',onN);$('tab-puzzle').hidden=!onP;$('tabPuzzle').setAttribute('aria-selected',onP);$('tab-traps').hidden=!onT;$('tabTraps').setAttribute('aria-selected',onT);$('tab-goats').hidden=!onG;$('tab-birds').hidden=!onB;
-$('tabHens').setAttribute('aria-selected',!onG&&!onB&&!onT&&!onE&&!onP&&!onN&&!onA&&!onC);$('tabGoats').setAttribute('aria-selected',onG);$('tabBirds').setAttribute('aria-selected',onB);
+$('tab-hens').hidden=onG||onB||onT||onE||onP||onN||onA||onS;$('tab-aviary').hidden=!onA;$('tabAviary').setAttribute('aria-selected',onA);$('tab-next').hidden=!onN;$('tabNext').setAttribute('aria-selected',onN);$('tab-puzzle').hidden=!onP;$('tabPuzzle').setAttribute('aria-selected',onP);$('tab-traps').hidden=!onT;$('tabTraps').setAttribute('aria-selected',onT);$('tab-goats').hidden=!onG;$('tab-birds').hidden=!onB;
+$('tabHens').setAttribute('aria-selected',!onG&&!onB&&!onT&&!onE&&!onP&&!onN&&!onA&&!onS);$('tabGoats').setAttribute('aria-selected',onG);$('tabBirds').setAttribute('aria-selected',onB);
 const tl=(el,name,on,seen)=>{el.classList.toggle('locked',!on);el.setAttribute('title',on?'':'Locked: tap to see how to unlock');el.innerHTML=name+(on?(seen?'':'<span class="new">New</span>'):'<svg class="lk" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="2" fill="currentColor"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>')};
 tl($('tabGoats'),'Goats',S.g.on,S.g.seen);tl($('tabBees'),'Bees',S.bee.on,S.bee.seen);$('elockTxt').textContent=L.eT;$('elockBar').style.width=(100*L.eP).toFixed(1)+'%';tl($('tabTraps'),'Flytraps',S.ft.on,S.ft.seen);tl($('tabBirds'),'Feather art',S.pc.on,S.pc.seen);$('tabTraps').hidden=!S.ft.on;$('tabGoats').hidden=!S.g.on;$('tabBirds').hidden=!S.pc.on;$('tabBees').hidden=!S.bee.on;$('tabAviary').hidden=!S.av.on;tl($('tabAviary'),'Aviary',S.av.on,S.av.seen);$('tabNext').hidden=!nextUnlock();
 $('tabPuzzle').innerHTML='Puzzle'+(S.pz.last!==pzDay()&&!onP?'<span class="new">Today</span>':'');
 $('glockTxt').textContent=L.gT;$('glockBar').style.width=(100*L.gP).toFixed(1)+'%';$('blockTxt').textContent=L.bT;$('blockBar').style.width=(100*L.bP).toFixed(1)+'%';
-if(onC){chRender();$('counts').innerHTML=careAnimals().map(a=>`<span>${a.n} <b>${Math.round(S.care[a.k])}%</b></span>`).join('')+`<span>Rank <b>${rankOf().n}</b></span>`}else if(onA){bRender();$('counts').innerHTML=S.av.on?`<span>Feathers <b>${S.av.basket}/${basketCap()}</b></span><span>Eggs <b>${S.av.eggs}</b></span><span>Hatching <b>${S.av.inc.length}</b></span><span>Chicks <b>${S.av.chicks.length}</b></span>`+(S.av.show?'<span><b>Tail display!</b></span>':''):''}else if(onN){nxRender();const n=nextUnlock();$('counts').innerHTML=n?`<span>Next surprise <b>${Math.floor(n.p*100)}%</b> of the way there</span>`:''}else if(onP){pzRender();$('counts').innerHTML=`<span>Today <b>${S.pz.last===pzDay()?'Solved':'Not solved yet'}</b></span><span>Streak <b>${fmt(S.pz.streak)} day${S.pz.streak===1?'':'s'}</b></span><span>Puzzles solved <b>${fmt(S.pz.solved)}</b></span>`}else if(onE){eRender();$('counts').innerHTML=S.bee.on?`<span>Honey in hives <b>${S.bee.honey}/${hiveCap()}</b></span><span>Jars <b>${fmt(S.bee.jars)}</b></span><span>Wax <b>${Math.floor(S.bee.wax)}</b></span><span>Candles <b>${S.bee.candles}</b></span><span>Jars sold <b>${fmt(S.bee.sold)}</b></span>`:'<span>The bee meadow opens on the Birds tab</span>'}else
+if(onS){stRender();$('counts').innerHTML=supActive().map(k=>`<span>${SUP[k].s} <b>${fmt1(S.sup[k])}/${SUP[k].cap()}</b></span>`).join('')+`<span>Payroll <b>$${fmt(payroll())}/min</b></span>`}else if(onA){bRender();$('counts').innerHTML=S.av.on?`<span>Feathers <b>${S.av.basket}/${basketCap()}</b></span><span>Eggs <b>${S.av.eggs}</b></span><span>Hatching <b>${S.av.inc.length}</b></span><span>Chicks <b>${S.av.chicks.length}</b></span>`+(S.av.show?'<span><b>Tail display!</b></span>':''):''}else if(onN){nxRender();const n=nextUnlock();$('counts').innerHTML=n?`<span>Next surprise <b>${Math.floor(n.p*100)}%</b> of the way there</span>`:''}else if(onP){pzRender();$('counts').innerHTML=`<span>Today <b>${S.pz.last===pzDay()?'Solved':'Not solved yet'}</b></span><span>Streak <b>${fmt(S.pz.streak)} day${S.pz.streak===1?'':'s'}</b></span><span>Puzzles solved <b>${fmt(S.pz.solved)}</b></span>`}else if(onE){eRender();$('counts').innerHTML=S.bee.on?`<span>Honey in hives <b>${S.bee.honey}/${hiveCap()}</b></span><span>Jars <b>${fmt(S.bee.jars)}</b></span><span>Wax <b>${Math.floor(S.bee.wax)}</b></span><span>Candles <b>${S.bee.candles}</b></span><span>Jars sold <b>${fmt(S.bee.sold)}</b></span>`:'<span>The bee meadow opens on the Birds tab</span>'}else
 if(onT){ftRender();$('counts').innerHTML=S.ft.on?`<span>Fly meter <b>${Math.floor(S.ft.meter*100)}%</b></span><span>Best score <b>${fmt(S.ft.best)}</b></span><span>Flies caught <b>${fmt(S.ft.caught)}</b></span>`:'<span>The greenhouse opens after 10 cartons sold</span>'}else
 if(onB){artRender();$('counts').innerHTML=S.pc.on?Object.keys(FTY).filter(k=>S.art.f[k]||k!=='eye'&&k!=='pwhite').map(k=>`<span>${FTY[k].s} <b>${S.art.f[k]}</b></span>`).join('')+`<span>Pieces made <b>${S.art.made}</b></span>`:'<span>Feather art opens with the cheese shop contract</span>'}else
 if(onG){gRender();$('counts').innerHTML=S.g.on?`<span>Milk to collect <b>${S.g.udder}/${udderCap()}</b></span><span>Milk <b>${fmt(S.g.milk)} L</b></span>${CTYPES().map(k=>`<span>${CH[k].n} <b>${inv(k)}</b></span>`).join('')}<span>Wheels sold <b>${fmt(S.g.sold)}</b></span>`+(S.g.orders.length?`<span>Orders <b>${S.g.orders.length}</b></span>`:''):'<span>Goat dairy opens with the grocery contract</span>'}
@@ -1307,7 +1312,7 @@ if(mOpen&&menuTab==='wheel'){wheelRender()}
 if(onH){
 const full=S.nest>=nestCap();
 $('nestN').textContent=`${S.nest} / ${nestCap()}`;
-$('nestSub').textContent=full?'Nests full! Hens stopped laying.':`eggs in nests · ${S.hens} hens lay ${Math.round(S.hens*60/layTime()*(S.b.rush>0?3:1)*careMult('hens'))}/min`;
+$('nestSub').textContent=full?'Nests full! Hens stopped laying.':`eggs in nests · ${S.hens} hens lay ${Math.round(S.hens*60/layTime()*(S.b.rush>0?3:1)*prodMult('hens'))}/min`;
 $('nestSub').style.color=full?'var(--red)':'';
 $('goldTxt').textContent=S.gold?`${S.gold} golden egg${S.gold>1?'s':''}! Tap Collect.`:'';
 $('signTxt').textContent=S.closed?'CLOSED':S.b.market>0?'MARKET DAY':`EGGS $${price()}`;
@@ -1346,7 +1351,7 @@ function step(){
 const now=Date.now(),gap=Math.max(0,now-S.last);
 // The farm only runs while you're playing: paused, hidden (another app/tab, phone locked) and away time don't count.
 // The free-spin countdown waits too.
-if(S.paused||document.hidden||gap>30000){S.last=now;S.spinAt+=gap;if(gap>30000&&!document.hidden&&!S.paused)note('Welcome back! Your farm waited for you while you were away.');render();return}
+if(S.paused||S.cal||document.hidden||gap>30000){S.last=now;S.spinAt+=gap;if(gap>30000&&!document.hidden&&!S.paused)note('Welcome back! Your farm waited for you while you were away.');render();return}
 if(S.spins>=3)S.spinAt=now+600000;else while(now>=S.spinAt&&S.spins<3){S.spins++;S.spinAt+=600000}if(S.spins>=3&&S.spinAt<now)S.spinAt=now+600000;
 S.last=now;if(gap<=0){render();return}
 simulate(gap/1000,false);
@@ -1477,100 +1482,192 @@ $('ftStartBtn').onclick=ftStart;$('ftAgainBtn').onclick=()=>{$('ftEndOv').hidden
 $('ftscene').addEventListener('pointerdown',e=>{const h=e.target.closest('.fthit');if(h){e.preventDefault();ftTap(+h.dataset.i)}});
 
 
-// ---- Farm chores: care meters, chore mini games, farmer rank ----
-const CARE_A=[{k:'hens',n:'Hens',prod:'egg laying',on:()=>true},{k:'goats',n:'Goats',prod:'milk',on:()=>S.g.on},{k:'bees',n:'Bees',prod:'honey',on:()=>S.bee.on},{k:'birds',n:'Peacocks',prod:'feathers',on:()=>S.av.on}];
-const careAnimals=()=>CARE_A.filter(a=>a.on());
-const RANKS=[[0,'Farmhand'],[100,'Chore champ'],[300,'Barn boss'],[700,'Head farmer'],[1500,'Farm manager'],[3000,'Farm legend']];
-const rankOf=()=>{const x=S.care.xp;let i=0;while(i+1<RANKS.length&&x>=RANKS[i+1][0])i++;return{i,n:RANKS[i][1],next:RANKS[i+1]}};
-const careDrain=()=>100/(40*60)*(1-0.08*rankOf().i); // full to empty in about 40 minutes of play, slower at higher ranks
-const careMult=k=>{const c=S.care?S.care[k]:100;return c>=70?1.1:c>=40?1:c>=20?0.85:0.7};
-const careWord=c=>c>=70?['Happy','#3f8f3a']:c>=40?['Okay','#c9a227']:c>=20?['Needs care','#d9822b']:['Neglected','#b8382c'];
-const careNeed=()=>careAnimals().some(a=>S.care[a.k]<40);
-function careTick(dt,quiet){const C=S.care,d=dt*careDrain();for(const a of careAnimals()){const b=C[a.k];C[a.k]=Math.max(0,b-d);const w=C.warn;
- if(b>=40&&C[a.k]<40&&!quiet&&!(w[a.k]>=1)){w[a.k]=1;note(`Your ${a.n.toLowerCase()} need care, so their ${a.prod} has slowed down. Do their chores on the Chores tab.`)}
- if(b>=20&&C[a.k]<20&&!quiet&&!(w[a.k]>=2)){w[a.k]=2;note(`Your ${a.n.toLowerCase()} feel neglected. ${a.prod[0].toUpperCase()+a.prod.slice(1)} is way down and customers are noticing.`)}
- if(C[a.k]>=40)w[a.k]=0}}
-const CARE_SAY={hens:['The hens looked scruffy and hungry. Worrying.','Saw a muddy, empty water dish by the coop. Not great.','The coop smelled... strong. Eggs were fine, I guess.','Those poor hens needed a good meal.'],
- goats:['The goats were bleating for hay the whole time I was there.','The barn needed a good mucking out. Phew.','The cheese is fine, but those goats looked neglected.'],
- bees:['The bees seemed cranky. Somebody check on those hives!','Honey was okay but the hives looked unkempt.']};
-function careGrump(kind){if(!S.care)return null;const k=kind==='cheese'?'goats':kind==='honey'?'bees':(!kind||kind==='eggs')?'hens':null;if(!k)return null;const c=S.care[k];const pr=c<20?0.3:c<40?0.1:0;return Math.random()<pr?pick(CARE_SAY[k]):null}
-function careChip(){if(S.tab==='chores')return'';const a=careAnimals().filter(a=>S.care[a.k]<40).sort((x,y)=>S.care[x.k]-S.care[y.k])[0];return a?`<button class="boost" data-tab="chores" style="border:0;cursor:pointer;background:#b8382c;color:#fff">${a.n} need care!</button>`:''}
-const CHORES=[
- {id:'hfeed',a:'hens',n:'Feed the hens',type:'tap',t:'hen',bg:'yard',how:'Tap each hungry hen to toss her some feed.'},
- {id:'hwater',a:'hens',n:'Fill the waterers',type:'fill',bg:'yard',how:'Hold the button to fill each waterer. Let go when the water reaches the line.'},
- {id:'hcoop',a:'hens',n:'Clean the coop',type:'tap',t:'muck',bg:'coop',how:'Tap every mess to scoop it out of the coop.'},
- {id:'gfeed',a:'goats',n:'Put out hay',type:'tap',t:'goat',bg:'barn',how:'Tap each goat to give it an armful of hay.'},
- {id:'gwater',a:'goats',n:'Water the goats',type:'fill',bg:'barn',how:'Hold to fill each bucket. Let go at the line.'},
- {id:'gmuck',a:'goats',n:'Muck out the barn',type:'tap',t:'muck',bg:'barn',how:'Tap every pile to shovel it out.'},
- {id:'ghoof',a:'goats',n:'Trim hooves',type:'time',bg:'barn',how:'Tap Trim when the marker is in the green. Four hooves per goat.'},
- {id:'bwater',a:'bees',n:'Refill the bee water',type:'fill',bg:'meadow',how:'Hold to fill each dish. Let go at the line.'},
- {id:'bcheck',a:'bees',n:'Check the hives',type:'tap',t:'frame',bg:'meadow',how:'Tap each frame to check it for the queen and pests.'},
- {id:'pfeed',a:'birds',n:'Feed the peacocks',type:'tap',t:'bird',bg:'aviary',how:'Tap each peacock to scatter some seed.'},
- {id:'pclean',a:'birds',n:'Tidy the aviary',type:'tap',t:'leaf',bg:'aviary',how:'Tap the dropped feathers and leaves to tidy up.'}];
-const CH_BG={yard:['#bfe3f2','#c9a46a'],coop:['#e9d6a8','#b08a55'],barn:['#d9c08a','#c9a85f'],meadow:['#cfe8f5','#8fc46a'],aviary:['#d7efe0','#7fb46a']};
-let CHG=null;
-function chEl(t,a,parent){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.appendChild(e);return e}
-function chScene(bg){const sv=$('chSvg'),c=CH_BG[bg];sv.innerHTML='';chEl('rect',{width:360,height:220,fill:c[0]},sv);chEl('rect',{y:bg==='coop'||bg==='barn'?60:90,width:360,height:160,fill:c[1]},sv);
- if(bg==='barn'||bg==='coop'){for(let x=0;x<360;x+=24)chEl('path',{d:`M${x} 60V0`,stroke:'#000',opacity:.06,'stroke-width':2},sv)}
- if(bg==='aviary'){for(let x=12;x<360;x+=28)chEl('path',{d:`M${x} 0V220`,stroke:'#fff',opacity:.35,'stroke-width':1.5},sv)}
- return sv}
-function chTarget(kind,g){if(kind==='hen')return chEl('use',{href:'#hen',x:-24,y:-30,width:50,height:45,style:`--hc:${pick(['#c8743a','#fffaf0','#e0b070','#3b2b24'])}`},g);
- if(kind==='goat')return chEl('use',{href:'#goat',x:-30,y:-34,width:62,height:50},g);
- if(kind==='muck'){chEl('ellipse',{cx:0,cy:4,rx:20,ry:9,fill:'#6b4a2b'},g);chEl('ellipse',{cx:-3,cy:-2,rx:12,ry:7,fill:'#7d5833'},g);chEl('circle',{cx:8,cy:-12,r:2,fill:'#222'},g);return chEl('circle',{cx:-10,cy:-16,r:2,fill:'#222'},g)}
- if(kind==='frame'){chEl('rect',{x:-16,y:-22,width:32,height:40,rx:3,fill:'#e9b949',stroke:'#8a6a10','stroke-width':2},g);for(let i=0;i<3;i++)chEl('path',{d:`M-12 ${-14+i*11}h24`,stroke:'#b8862a','stroke-width':2},g);return g}
- if(kind==='bird'){chEl('path',{d:'M0 0C-30 -10 -34 -40 -10 -44C0 -30 10 -30 10 -44C34 -40 30 -10 0 0Z',fill:'#2f8a5a',opacity:.9},g);for(const x of[-14,0,14])chEl('circle',{cx:x,cy:-34,r:4,fill:'#e9b949'},g);chEl('ellipse',{cx:0,cy:2,rx:9,ry:12,fill:'#1f5fa8'},g);return chEl('circle',{cx:3,cy:-12,r:5,fill:'#1f5fa8'},g)}
- if(kind==='leaf'){const f=Math.random()<0.5;chEl('path',{d:'M0 10C10 0 10 -14 0 -22C-10 -14 -10 0 0 10Z',fill:f?'#a5652f':'#7a9a3a',transform:`rotate(${Math.round(Math.random()*120-60)})`},g);return g}}
-function chStart(id){const c=CHORES.find(x=>x.id===id);if(!c)return;CHG={c,t0:performance.now(),done:false};$('chPlay').hidden=false;$('chWin').hidden=true;$('chTitle').textContent=c.n;$('chHow').textContent=c.how;$('chCtl').innerHTML='';
- const sv=chScene(c.bg);
- if(c.type==='tap'){const n=c.t==='frame'?6:c.t==='muck'||c.t==='leaf'?8:6,moving=['hen','goat','bird'].includes(c.t);CHG.items=Array.from({length:n},(_,i)=>{const g=chEl('g',{'data-i':i,style:'cursor:pointer'},sv);chTarget(c.t,g);chEl('circle',{r:26,fill:'transparent'},g);
-   const x=30+((i*61+Math.random()*40)%300),y=c.t==='frame'?70+Math.floor(i/3)*80:(c.bg==='coop'||c.bg==='barn'?95:120)+Math.random()*80;return{g,x,y,vx:moving?(Math.random()<.5?-1:1)*(18+Math.random()*22):0,done:false}});
-  CHG.limit=10;sv.onpointerdown=e=>{const g=e.target.closest('[data-i]');if(!g||!CHG||CHG.done)return;const it=CHG.items[+g.dataset.i];if(it.done)return;it.done=true;chPop(it);e.preventDefault()}}
- if(c.type==='fill'){CHG.k=0;CHG.n=3;CHG.lv=0;CHG.res=[];CHG.hold=false;CHG.band=[0.7,0.86];
-  CHG.tr=[0,1,2].map(i=>{const g=chEl('g',{transform:`translate(${40+i*105} 70)`},sv);chEl('rect',{width:70,height:110,rx:8,fill:'#e8eef2',stroke:'#5b6b78','stroke-width':3},g);const w=chEl('rect',{x:3,y:107,width:64,height:0,fill:'#4a9fd8'},g);
-   chEl('path',{d:`M-4 ${110-110*0.86}h78`,stroke:'#3f8f3a','stroke-width':2,'stroke-dasharray':'4 3'},g);chEl('path',{d:`M-4 ${110-110*0.7}h78`,stroke:'#3f8f3a','stroke-width':2,'stroke-dasharray':'4 3'},g);
-   const lab=chEl('text',{x:35,y:132,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#2a1f16'},g);lab.textContent='';return{g,w,lab}});
-  $('chCtl').innerHTML='<button class="btn chhold" id="chHold">Hold to fill</button>';const hb=$('chHold');
-  const dn=e=>{e.preventDefault();if(CHG&&!CHG.done&&CHG.k<CHG.n){CHG.hold=true;hb.classList.add('on')}},up=()=>{if(CHG&&CHG.hold){CHG.hold=false;hb.classList.remove('on');chFillGrade()}};
-  hb.addEventListener('pointerdown',dn);hb.addEventListener('pointerup',up);hb.addEventListener('pointerleave',up);hb.addEventListener('pointercancel',up);hb.addEventListener('contextmenu',e=>e.preventDefault())}
- if(c.type==='time'){CHG.k=0;CHG.n=4;CHG.res=[];CHG.pos=0;CHG.dir=1;CHG.speed=0.55;chZone();
-  chEl('use',{href:'#goat',x:110,y:20,width:140,height:114},sv);CHG.hooves=[0,1,2,3].map(i=>chEl('circle',{cx:150+i*22,cy:150,r:8,fill:'#fffaf0',stroke:'#4a4038','stroke-width':2},sv));
-  chEl('rect',{x:30,y:176,width:300,height:20,rx:10,fill:'#fffaf0',stroke:'#4a4038','stroke-width':2},sv);CHG.zoneEl=chEl('rect',{y:178,height:16,rx:8,fill:'#7cc36a'},sv);CHG.mk=chEl('rect',{y:170,width:6,height:32,rx:3,fill:'#2a1f16'},sv);
-  $('chCtl').innerHTML='<button class="btn chhold" id="chTrim">Trim!</button>';$('chTrim').addEventListener('pointerdown',e=>{e.preventDefault();chTrim()})}
- chFrame.last=performance.now();requestAnimationFrame(chFrame);render();
- $('chPlay').scrollIntoView({block:'nearest',behavior:'smooth'})}
-function chPop(it){it.g.style.transition='opacity .35s, transform .35s';it.g.setAttribute('opacity','0.25');const ok=chEl('text',{x:it.x,y:it.y-30,'text-anchor':'middle','font-size':18,'font-weight':800,fill:'#2f7a2a'},$('chSvg'));ok.textContent=CHG.c.t==='muck'||CHG.c.t==='leaf'?'Clean!':CHG.c.t==='frame'?'Checked':'Fed!';setTimeout(()=>ok.remove(),600);
- if(CHG.c.t==='muck'||CHG.c.t==='leaf')it.g.setAttribute('opacity','0');if(CHG.items.every(x=>x.done))chFinish(1)}
-function chZone(){const w=0.16-0.02*CHG.k;CHG.zone=[0.1+Math.random()*(0.8-w),0];CHG.zone[1]=CHG.zone[0]+w}
-function chTrim(){if(!CHG||CHG.done||CHG.c.type!=='time'||CHG.k>=CHG.n)return;const p=CHG.pos,[a,b]=CHG.zone,g=p>=a&&p<=b?1:(p>=a-0.06&&p<=b+0.06)?0.6:0.2;CHG.res.push(g);CHG.hooves[CHG.k].setAttribute('fill',g===1?'#7cc36a':g>0.5?'#e9b949':'#e07a6a');CHG.k++;CHG.speed+=0.18;
- const t=chEl('text',{x:180,y:165,'text-anchor':'middle','font-size':16,'font-weight':800,fill:'#2a1f16'},$('chSvg'));t.textContent=g===1?'Perfect trim!':g>0.5?'Close enough':'Oops, a bit off';setTimeout(()=>t.remove(),700);
- if(CHG.k>=CHG.n)setTimeout(()=>chFinish(CHG.res.reduce((x,y)=>x+y,0)/CHG.n),500);else chZone()}
-function chFillGrade(){const v=CHG.lv,[a,b]=CHG.band,g=v>1?0.2:v>=a&&v<=b?1:(v>=a-0.08&&v<=b+0.08)?0.6:0.25;CHG.res.push(g);const T=CHG.tr[CHG.k];T.lab.textContent=v>1?'Spilled!':g===1?'Perfect':g>0.5?'Close':'Off';T.lab.setAttribute('fill',g===1?'#2f7a2a':'#8a3a2a');
- CHG.k++;CHG.lv=0;if(CHG.k>=CHG.n){setTimeout(()=>chFinish(CHG.res.reduce((x,y)=>x+y,0)/CHG.n),450)}}
-function chFrame(now){if(!CHG||CHG.done)return;if(S.tab!=='chores'){chAbort();return}const dt=Math.min(0.05,(now-chFrame.last)/1000);chFrame.last=now;const c=CHG.c;
- if(c.type==='tap'){const left=Math.max(0,CHG.limit-(now-CHG.t0)/1000);for(const it of CHG.items){if(!it.done&&it.vx){it.x+=it.vx*dt;if(it.x<26||it.x>334){it.vx*=-1;it.x=Math.max(26,Math.min(334,it.x))}}it.g.setAttribute('transform',`translate(${it.x.toFixed(1)} ${it.y.toFixed(1)})${it.vx<0?' scale(-1 1)':''}`)}
-  $('chHud').innerHTML=`<span>Time<b>${Math.ceil(left)}</b></span><span>Done<b>${CHG.items.filter(x=>x.done).length}/${CHG.items.length}</b></span>`;if(left<=0){chFinish(CHG.items.filter(x=>x.done).length/CHG.items.length);return}}
- if(c.type==='fill'){if(CHG.hold){CHG.lv+=dt*(0.42+0.14*CHG.k);if(CHG.lv>1.04){CHG.hold=false;$('chHold').classList.remove('on');chFillGrade()}}const T=CHG.tr[Math.min(CHG.k,CHG.n-1)];if(CHG.k<CHG.n){const h=Math.min(104,104*CHG.lv);T.w.setAttribute('height',h);T.w.setAttribute('y',107-h)}
-  $('chHud').innerHTML=`<span>Filled<b>${CHG.k}/${CHG.n}</b></span>`}
- if(c.type==='time'&&CHG.k<CHG.n){CHG.pos+=CHG.dir*CHG.speed*dt;if(CHG.pos>1){CHG.pos=1;CHG.dir=-1}if(CHG.pos<0){CHG.pos=0;CHG.dir=1}CHG.mk.setAttribute('x',30+CHG.pos*294);CHG.zoneEl.setAttribute('x',30+CHG.zone[0]*300);CHG.zoneEl.setAttribute('width',(CHG.zone[1]-CHG.zone[0])*300);
-  $('chHud').innerHTML=`<span>Hooves<b>${CHG.k}/${CHG.n}</b></span>`}
- requestAnimationFrame(chFrame)}
-function chFinish(score){if(!CHG||CHG.done)return;CHG.done=true;const c=CHG.c,C=S.care,before=C[c.a],r0=rankOf().i;
- const gain=Math.round(15+45*score);C[c.a]=Math.min(100,before+gain);const xp=Math.round((8+22*score)*(before>=90?0.5:1));C.xp+=xp;C.done++;
- const need=Math.max(0.25,Math.min(1,(100-before)/60)),cash=Math.max(score>0?3:0,Math.round(niceAmt(Math.max(30,steadyIpm()*0.6))*score*need*(1+0.1*r0)));
- if(cash){addCash(cash);C.earned+=cash;S.bonusTot=(S.bonusTot||0)+cash}
- const stars=score>=0.95?3:score>=0.6?2:1,r1=rankOf();
- $('chWin').innerHTML=`<div class="card"><h3>${'★'.repeat(stars)}${'☆'.repeat(3-stars)} ${stars===3?'Great job!':stars===2?'Nice work!':'Done, sort of!'}</h3><p style="margin:0">${CARE_A.find(a=>a.k===c.a).n} care +${Math.round(C[c.a]-before)}% · +${xp} XP${cash?` · +$${fmt(cash)}`:''}</p>${r1.i>r0?`<p style="margin:6px 0 0"><b>Promoted to ${r1.n}!</b></p>`:''}<div class="row"><button class="btn" data-chdone="1">Done</button><button class="btn alt" data-chagain="${c.id}">Again</button></div></div>`;
- $('chWin').hidden=false;$('chCtl').innerHTML='';if(r1.i>r0)note(`Promoted to ${r1.n}! Care now drains ${8*r1.i}% slower and chores pay ${10*r1.i}% more.`);cloudSave(false);render()}
-function chAbort(){CHG=null;$('chPlay').hidden=true}
-function chRender(){const C=S.care,r=rankOf(),lo=RANKS[r.i][0],hi=r.next?r.next[0]:lo;
- $('chRank').innerHTML=`<span>Rank<b>${r.n}</b></span><span>Chores done<b>${fmt(C.done)}</b></span>`;
- $('chRankSub').textContent=r.next?`${fmt(C.xp-lo)} / ${fmt(hi-lo)} XP to ${r.next[1]}`:`Top rank reached. ${fmt(C.xp)} XP`;$('chXpBar').style.width=(r.next?100*(C.xp-lo)/(hi-lo):100).toFixed(1)+'%';
- $('chPerk').textContent=r.i?`Rank perk: care drains ${8*r.i}% slower and chores pay ${10*r.i}% more.`:'Do chores to earn XP and rank up. Each rank brings a perk.';
- const html=careAnimals().map(a=>{const c=C[a.k],[w,col]=careWord(c),m=careMult(a.k),eff=m>1?`+10% ${a.prod}`:m<1?`${Math.round((m-1)*100)}% ${a.prod}`:`normal ${a.prod}`;
-  return`<div class="card chcard"><h3>${a.n}</h3><div class="sub"><b style="color:${col}">${w}</b> · ${eff}</div><div class="chcare"><i style="width:${c.toFixed(1)}%;background:${col}"></i></div><div class="sub">Care ${Math.round(c)}%</div><div class="chbtns">${CHORES.filter(x=>x.a===a.k).map(x=>`<button class="btn ${c<40?'':'alt'}" data-chore="${x.id}"${CHG&&!CHG.done?' disabled':''}>${x.n}</button>`).join('')}</div></div>`}).join('');
- if(html!==chRender.h){$('chList').innerHTML=html;chRender.h=html}}
-$('chList').addEventListener('click',e=>{const b=e.target.closest('[data-chore]');if(b&&!(CHG&&!CHG.done))chStart(b.dataset.chore)});
-$('chWin').addEventListener('click',e=>{if(e.target.closest('[data-chdone]')){chAbort();render()}const a=e.target.closest('[data-chagain]');if(a)chStart(a.dataset.chagain)});
+// ---- Running costs: supplies + feed store game, wages, calamities, rival stands ----
+function supMig(){if(S.supMig)return;S.supMig=1;S.sup=Object.assign({feed:20,hay:0,sugar:0,lv:{feed:0,hay:0,sugar:0},empty:{feed:0,hay:0,sugar:0},warn:{},spent:0,trips:0,junk:0},S.sup||{});
+ S.sup.feed=20;if(S.g&&S.g.on){S.sup.hay=20;S.sup.gotHay=1}if(S.bee&&S.bee.on){S.sup.sugar=10;S.sup.gotSugar=1}S.conds=S.conds||[];S.calNext=Math.max(S.calNext||0,(S.playT||0)+420);S.rivNext=Math.max(S.rivNext||0,(S.playT||0)+900)}
+const fmt1=x=>x>=10?fmt(Math.floor(x)):(Math.floor(x*10)/10).toString();
+const SUP={feed:{n:'Chicken feed',s:'Feed',unit:'bag',units:'bags',price:22,col:'#d9a441',cap:()=>20+20*S.sup.lv.feed,use:()=>S.hens*0.055+(S.av.on?S.av.birds.length*0.07:0),who:'hens and peacocks',up:'Bigger feed bin',ub:60},
+ hay:{n:'Hay',s:'Hay',unit:'bale',units:'bales',price:14,col:'#c9b458',cap:()=>20+20*S.sup.lv.hay,use:()=>S.g.on?S.g.goats*0.3:0,who:'goats',up:'Bigger hay loft',ub:400},
+ sugar:{n:'Bee sugar',s:'Sugar',unit:'sack',units:'sacks',price:20,col:'#efe6d2',cap:()=>10+10*S.sup.lv.sugar,use:()=>S.bee.on?S.bee.hives*0.3:0,who:'bees',up:'Bigger sugar shed',ub:600}};
+const supActive=()=>Object.keys(SUP).filter(k=>k==='feed'||(k==='hay'&&S.g.on)||(k==='sugar'&&S.bee.on));
+const supMins=k=>{const u=SUP[k].use();return u>0?S.sup[k]/u:Infinity};
+const supLow=()=>supActive().some(k=>supMins(k)<2);
+const supMult=k=>S.sup[k]>0?1:0.5;
+const hasCond=id=>(S.conds||[]).some(c=>c.id===id);
+function prodMult(a){const heat=hasCond('heat')||hasCond('water')?0.6:1;
+ if(a==='hens')return supMult('feed')*heat;if(a==='goats')return supMult('hay')*(hasCond('barn')?0.6:1)*heat;if(a==='birds')return supMult('feed');if(a==='bees')return supMult('sugar')*(hasCond('mites')?0.7:1);return 1}
+const STAFF={hens:{collector:[2,'egg collector'],packer:[3,'packer'],clerk:[5,'stand clerk']},goats:{milker:[12,'milker'],maker:[20,'cheesemaker'],runner:[18,'order runner']},birds:{keeper:[25,'bird keeper']},bees:{keeper:[60,'beekeeper']}};
+const staffLv=k=>k==='hens'?S.lv:k==='goats'?S.g.lv:k==='birds'?S.av.lv:S.bee.lv;
+const wageOf=(k,id)=>STAFF[k]&&STAFF[k][id]?STAFF[k][id][0]:0;
+const areaPay=k=>{const L=staffLv(k)||{};return Object.keys(STAFF[k]||{}).reduce((a,id)=>a+STAFF[k][id][0]*(L[id]||0),0)};
+const payroll=()=>Object.keys(STAFF).reduce((a,k)=>a+areaPay(k),0);
+const FIRE_LINES=[(n,r)=>`${n} the ${r} packed up and left. They took a stapler.`,(n,r)=>`${n} the ${r} cried a little, then took the leftover donuts.`,(n,r)=>`${n} the ${r} said "Fine! I'll go work for the goats next door."`,(n,r)=>`${n} the ${r} handed back the hairnet and walked off into the sunset.`,(n,r)=>`${n} the ${r} is free to pursue a career in interpretive dance.`];
+function fire(k,id,why){const L=staffLv(k);if(!L||!(L[id]>0))return false;L[id]--;const r=STAFF[k][id][1],n=pick(NAMES);note(why==='pay'?`You couldn't make payroll, so ${n} the ${r} quit.`:pick(FIRE_LINES)(n,r));upSig='';return true}
+const cst=(k,min)=>Math.max(min,niceAmt(Math.max(1,steadyIpm())*k));
+function farmTick(dt,quiet){S.playT=(S.playT||0)+dt;const P=S.sup;
+ if(S.g.on&&!P.gotHay){P.gotHay=1;P.hay=SUP.hay.cap();if(!quiet)note('The goats came with a loft full of hay. Buy more at the Store when it runs low.')}
+ if(S.bee.on&&!P.gotSugar){P.gotSugar=1;P.sugar=SUP.sugar.cap();if(!quiet)note('The hives came with a shed full of bee sugar. Buy more at the Store when it runs low.')}
+ for(const k of supActive()){const u=SUP[k].use();if(u<=0)continue;const b=P[k];P[k]=Math.max(0,b-u*dt/60);const m=P[k]/u;
+  if(m<2&&!P.warn[k]&&P[k]>0){P.warn[k]=1;if(!quiet)note(`${SUP[k].n} is running low, about 2 minutes left. Visit the Store.`)}
+  if(b>0&&P[k]<=0&&!quiet)note(`Out of ${SUP[k].n.toLowerCase()}! Your ${SUP[k].who} are hungry and producing half as much. Restock at the Store before they wander off.`);
+  if(P[k]<=0){P.empty[k]+=dt;if(P.empty[k]>=180){P.empty[k]-=60;starve(k,quiet)}}else P.empty[k]=0}
+ // wages
+ S.payAcc+=payroll()*dt/60;const due=Math.floor(S.payAcc);if(due>0){S.payAcc-=due;if(S.money>=due){S.money-=due;S.wagesTot=(S.wagesTot||0)+due}else{S.payAcc=0;let best=null;for(const k in STAFF)for(const id in STAFF[k])if((staffLv(k)[id]||0)>0&&(!best||STAFF[k][id][0]>STAFF[best[0]][best[1]][0]))best=[k,id];if(best)fire(best[0],best[1],'pay')}}
+ if(S.priceCut>0)S.priceCut=Math.max(0,S.priceCut-dt);
+ // ongoing problems get worse if ignored
+ for(const c of S.conds){if(c.until&&S.playT>=c.until){S.conds=S.conds.filter(x=>x!==c);if(!quiet)note(c.endTxt||'That problem has passed.');continue}
+  if(c.esc&&S.playT>=c.esc){c.esc=S.playT+240;const t=CONDS[c.id]&&CONDS[c.id].worse&&CONDS[c.id].worse();if(t&&!quiet)note(t)}}
+ // rival
+ if(S.riv){S.riv.str=Math.max(0,S.riv.str-dt*100/720);if(S.riv.str<=0){if(!quiet)note(`${S.riv.name} closed up shop and moved away. Your buyers are back!`);S.riv=null;S.rivNext=S.playT+900+Math.random()*420}}
+ else if(S.sold>=120&&S.playT>=S.rivNext&&!S.cal&&!quiet){S.riv={name:pick(RIVALS),str:100,cd:0};S.cal={rival:1,first:1}}
+ // calamities
+ if(!S.cal&&!quiet&&S.sold>=40&&S.playT>=S.calNext){const ok=CALS.filter(c=>c.when()&&!hasCond(c.id));if(ok.length){S.cal={id:pick(ok).id}}S.calNext=S.playT+300+Math.random()*240}}
+function starve(k,quiet){let t='';if(k==='feed'){if(S.hens>2){S.hens--;t='A hungry hen wandered off to find food.'}else if(S.av.on&&S.av.birds.length>1){const i=S.av.birds.lastIndexOf('blue');S.av.birds.splice(i>=0?i:S.av.birds.length-1,1);t='A hungry peacock flew off to find food.'}}
+ if(k==='hay'&&S.g.goats>1){S.g.goats--;t='A hungry goat jumped the fence and left.'}
+ if(k==='sugar'&&S.bee.hives>1){S.bee.hives--;t='One hive starved and the bees swarmed away.'}
+ if(t&&!quiet)note(t+' Restock at the Store!')}
+function badReview(name,text){S.rev.push(1);if(S.rev.length>20)S.rev.shift();(S.log=S.log||[]).unshift({name,st:1,t:text,k:''});S.log.length=Math.min(S.log.length,6);note(`★ ${name}: “${text}”`)}
+// ---- calamities: pick a fix, or live with it ----
+const CONDS={barn:{n:'Leaky barn',eff:'−40% milk',fix:()=>cst(4,300),worse:()=>{if(S.g.goats>1){S.g.goats--;return'The leaky barn wall caved in and a goat ran off! Fix the barn.'}}},
+ mites:{n:'Mites in the hives',eff:'−30% honey',fix:()=>cst(2,400),worse:()=>{if(S.bee.hives>1){S.bee.hives--;return'Mites wiped out a hive! Treat the others.'}}},
+ heat:{n:'Heat wave',eff:'−40% eggs and milk',fix:()=>cst(1.2,80)},
+ water:{n:'Water off',eff:'−40% eggs and milk',fix:()=>cst(1.2,90)}};
+const addCond=(id,extra)=>{S.conds=(S.conds||[]).filter(c=>c.id!==id);S.conds.push(Object.assign({id,t:S.playT},extra||{}))};
+const payFix=v=>{S.money-=v;S.fixTot=(S.fixTot||0)+v};
+const CALS=[
+ {id:'barn',when:()=>S.g.on,tag:'Storm damage',title:'The barn roof is falling apart!',text:"Last night's storm ripped shingles off the goat barn. Rain is getting in and the goats are miserable.",ch:()=>[
+  {t:'Repair it properly',c:cst(3,300),go:()=>'Good as new. The goats are dry and happy.'},
+  {t:'Patch it with duct tape',c:cst(0.5,50),go:()=>{if(Math.random()<0.5){addCond('barn',{esc:S.playT+240});return'The tape peeled off in the next rain. The barn is leaking again!'}return'The tape is holding... for now.'}},
+  {t:'Leave it for now',c:0,sub:'Milk drops 40%, and it gets worse',go:()=>{addCond('barn',{esc:S.playT+240});return'The goats huddle in the dry corner. Fix the barn from the alert at the top.'}}]},
+ {id:'fox',when:()=>S.hens>=4&&!S.foxProof,tag:'Danger',title:'A fox is prowling!',text:'Something has been sniffing around the henhouse at night. There are fox tracks everywhere.',ch:()=>[
+  {t:'Build a fox-proof fence',c:cst(2.5,150),sub:'Foxes never bother you again',go:()=>{S.foxProof=1;return'Not even a fox can get through that. Hens safe for good.'}},
+  {t:"Borrow the neighbor's dog",c:cst(0.4,30),go:()=>{if(Math.random()<0.7)return'The dog chased the fox off. Good dog!';const n=Math.min(2,S.hens-2);S.hens-=n;return`The dog fell asleep on the porch. The fox got ${n} hen${n===1?'':'s'}.`}},
+  {t:'Hope for the best',c:0,go:()=>{if(Math.random()<0.4)return'The fox wandered off. Lucky!';const n=Math.max(0,Math.min(1+Math.floor(Math.random()*3),S.hens-2));S.hens-=n;return n?`The fox got ${n} hen${n===1?'':'s'}. Ouch.`:'The fox found nothing worth taking.'}}]},
+ {id:'rats',when:()=>!S.cat&&S.sup.feed>2,tag:'Pests',title:'Rats in the feed bin!',text:'Rats chewed into the feed bin and are feasting on your chicken feed.',ch:()=>[
+  {t:'Adopt a barn cat',c:cst(1,80),sub:'Rats never come back',go:()=>{S.cat=1;S.sup.feed*=0.9;return'Meet Whiskers, head of pest control. The rats are gone for good.'}},
+  {t:'Set some traps',c:cst(0.25,20),go:()=>{S.sup.feed*=0.85;if(Math.random()<0.5){S.calNext=Math.min(S.calNext,S.playT+120)}return'Got most of them. You lost a little feed.'}},
+  {t:'Ignore them',c:0,go:()=>{S.sup.feed*=0.55;return'The rats ate almost half your feed. Bold little guys.'}}]},
+ {id:'escape',when:()=>S.g.on&&S.g.goats>=2,tag:'Oops',title:'Goat on the loose!',text:"One of your goats squeezed through the fence and ate the neighbor's prize roses.",ch:()=>[
+  {t:'Pay for new roses',c:cst(1.2,120),go:()=>'The neighbor accepted, a little grumpily.'},
+  ...(S.g.chev+S.g.tom>0?[{t:'Send cheese as an apology',c:0,sub:'Costs you up to 3 wheels',go:()=>{let n=3;const a=Math.min(n,S.g.chev);S.g.chev-=a;n-=a;S.g.tom-=Math.min(n,S.g.tom);return'They loved the cheese. All forgiven!'}}]:[]),
+  {t:'Blame the deer',c:0,black:1,sub:'Sneaky. Might work.',go:()=>{if(Math.random()<0.5)return'They believed you. The deer have a terrible reputation.';const v=cst(2.4,240);payFix(v);badReview('Your neighbor','Blamed the deer?! I SAW your goat eating my roses.');return`They didn't buy it. You paid $${fmt(v)} for the roses AND got a 1-star review.`}}]},
+ {id:'mites',when:()=>S.bee.on,tag:'Pests',title:'Mites in the hives!',text:'Varroa mites are spreading through your beehives.',ch:()=>[
+  {t:'Treat all the hives',c:cst(1.5,300),go:()=>'Treated. The bees are buzzing happily again.'},
+  {t:'Ignore it',c:0,sub:'Honey drops 30%, and hives may die',go:()=>{addCond('mites',{esc:S.playT+240});return'The bees look itchy. Treat them from the alert at the top.'}}]},
+ {id:'heat',when:()=>S.hens>=3,tag:'Weather',title:'Heat wave!',text:"It's scorching. The animals are panting in the shade and nobody feels like laying eggs.",ch:()=>[
+  {t:'Buy fans and misters',c:cst(1,60),go:()=>'Cool breezes for everyone. Production unaffected.'},
+  {t:'Tough it out',c:0,sub:'Eggs and milk drop 40% for 3 minutes',go:()=>{addCond('heat',{until:S.playT+180,endTxt:'The heat wave broke. Everyone perks up.'});return'Hot, hot, hot. It should pass in a few minutes.'}}]},
+ {id:'inspect',when:()=>S.sold>=60,tag:'Visitor',title:'Surprise inspection!',text:'A health inspector just pulled up to your farm stand with a clipboard.',ch:()=>[
+  {t:'Deep clean first',c:cst(0.8,50),go:()=>{review(5,'The inspector',true);return'Spotless! The inspector left a 5-star review.'}},
+  {t:'Wing it',c:0,go:()=>{if(Math.random()<0.6)return'You passed. Barely.';const v=cst(1.5,100);payFix(v);badReview('The health inspector','Eggs on the floor. Feathers in the cash box.');return`You failed. That's a $${fmt(v)} fine and a 1-star review.`}}]},
+ {id:'pipe',when:()=>S.sold>=40,tag:'Breakdown',title:'Burst pipe!',text:'A water pipe burst by the coop. Water everywhere!',ch:()=>[
+  {t:'Call a plumber',c:cst(1.2,90),go:()=>'Fixed in an hour. Pricey, but done right.'},
+  {t:'Shut off the water for now',c:0,sub:'Eggs and milk drop 40% for 2 minutes',go:()=>{addCond('water',{until:S.playT+120,endTxt:'The water is back on. Everyone had a big drink.'});return'Thirsty animals for a couple of minutes, but no bill.'}},
+  {t:'Fix it yourself',c:cst(0.3,25),go:()=>{if(Math.random()<0.5)return'You fixed it! Who needs a plumber?';const v=cst(1.5,110);payFix(v);return`You made it worse and had to call the plumber anyway. Another $${fmt(v)}.`}}]}];
+// ---- rival farm stands ----
+const RIVALS=["Mildred's Mega Eggs","Barnaby Crump's Egg Hut","Count Cluckula's Eggs","Penelope Pecksniff's Eggporium","Sir Yolks-a-Lot"];
+const RIV_CH=()=>[
+ {t:'Free tasting day',c:cst(1.5,60),sub:'Honest. Win buyers back with great eggs.',go:()=>{S.riv.str-=35;review(5,'A taster',true);return'Everyone agreed: your eggs are better. A taster left a 5-star review.'}},
+ {t:'Price war: $1 off for 3 minutes',c:0,sub:'Honest. Cheaper eggs pull buyers over.',go:()=>{S.riv.str-=25;S.priceCut=180;return'Eggs are $1 cheaper for 3 minutes. Buyers are noticing.'}},
+ {t:'Buy out their stand',c:cst(6,500),sub:'Honest, but expensive. They leave for good.',go:()=>{S.riv.str=0;return'They took the money and retired to Florida. Everybody wins.'}},
+ {t:'Turn their sign around',c:0,black:1,sub:'Sneaky. Works often, but you might get caught.',go:()=>sneak(0.7,30,'Their customers drove right past them!','Someone turned my sign around. I know it was you.',0.5)},
+ {t:'Spread a rumor their eggs taste like socks',c:0,black:1,sub:'Very sneaky. Big effect, bigger risk.',go:()=>sneak(0.6,45,'Nobody wants sock eggs. Their line is empty!','Spreading rumors about the neighbors? Shameful.',0,2)},
+ {t:'Send your loudest rooster over',c:0,black:1,sub:'Sneaky and noisy.',go:()=>sneak(0.65,35,'COCK-A-DOODLE-DOO! Their customers fled.','Your rooster screamed at my customers for an hour.',0.8)}];
+function sneak(p,hit,win,caughtTxt,fineK,reviews){if(Math.random()<p){S.riv.str-=hit;return win}const nm=S.riv.name.replace(/'s .*/,'');let t=`You got caught! ${nm} is furious.`;
+ if(fineK){const v=cst(fineK,30);payFix(v);t+=` You paid a $${fmt(v)} fine.`}for(let i=0;i<(reviews||1);i++)badReview(nm,caughtTxt);S.riv.str=Math.min(100,S.riv.str+10);return t+' And it showed up in your reviews.'}
+// ---- the decision card ----
+let evRes=null,evSig='';
+function evChoices(){const E=S.cal;if(!E)return[];if(E.rival)return RIV_CH();if(E.cond){const C=CONDS[E.cond];return[{t:`Fix it now`,c:C.fix(),go:()=>{S.conds=S.conds.filter(x=>x.id!==E.cond);return`Fixed. No more ${C.n.toLowerCase()}.`}},{t:'Not yet',c:0,go:()=>null}]}const c=CALS.find(x=>x.id===E.id);return c?c.ch():[]}
+function evRender(){const ov=$('evOv'),E=S.cal;ov.hidden=!E;if(!E){evSig='';return}
+ const ch=evChoices(),sig=JSON.stringify(E)+'|'+(evRes||'')+'|'+ch.map(c=>c.c+(S.money>=c.c?'y':'n')).join()+'|'+(S.riv?Math.round(S.riv.str)+'|'+Math.ceil(Math.max(0,(S.riv.cd||0)-S.playT)):'');if(sig===evSig)return;evSig=sig;
+ let tag,title,text;if(E.rival){tag='Competition';title=E.first?'A rival farm stand moved in!':S.riv.name;text=E.first?`${S.riv.name} just opened across the road, and some of your buyers are going there instead. How will you deal with them?`:`Still stealing your buyers. Their pull: ${Math.round(S.riv.str)}%. They'll give up on their own eventually, or you can speed things along.`}
+ else if(E.cond){const C=CONDS[E.cond];tag='Problem';title=C.n;text=`This is costing you: ${C.eff}. Fix it before it gets worse?`}
+ else{const c=CALS.find(x=>x.id===E.id);tag=c.tag;title=c.title;text=c.text}
+ $('evTag').textContent=tag;$('evTitle').textContent=title;
+ if(evRes){$('evText').textContent=evRes;$('evChoices').innerHTML='<button class="btn" data-evok="1">OK</button>';$('evFoot').textContent='';return}
+ $('evText').textContent=text;const cd=E.rival?Math.max(0,(S.riv.cd||0)-S.playT):0;
+ const broke=!E.rival&&!E.cond&&ch.every(c=>S.money<c.c);$('evChoices').innerHTML=(broke?'<button class="evch" data-evbroke="1"><b>I can\'t afford any of these</b><small>You\'ll have to live with it.</small></button>':'')+ch.map((c,i)=>`<button class="evch${c.black?' black':''}" data-evc="${i}"${S.money<c.c||cd>0&&!E.first?' disabled':''}><b>${c.t}</b>${c.c?` · $${fmt(c.c)}`:''}${c.sub?`<small>${c.sub}</small>`:''}</button>`).join('')+(E.rival&&!E.first?'<button class="btn alt" data-evclose="1">Close</button>':'');
+ $('evFoot').textContent=cd>0&&!E.first?`You can make your next move in ${Math.ceil(cd)} seconds.`:'The farm waits while you decide.'}
+function evPick(i){const E=S.cal,c=evChoices()[i];if(!c||S.money<c.c)return;if(c.c)payFix(c.c);const r=c.go();if(E.rival&&S.riv){S.riv.cd=S.playT+30;if(S.riv.str<=0){note(`${S.riv.name} closed up shop!`);S.riv=null;S.rivNext=S.playT+900+Math.random()*420}}
+ if(r===null){S.cal=null;evRes=null}else evRes=r;cloudSave(false);render()}
+function costChips(){const out=[];const lo=supActive().filter(k=>supMins(k)<2).sort((a,b)=>supMins(a)-supMins(b))[0];
+ if(lo&&S.tab!=='store')out.push(`<button class="boost" data-tab="store" style="border:0;cursor:pointer;background:#b8382c;color:#fff">${S.sup[lo]<=0?'Out of '+SUP[lo].s.toLowerCase()+'!':SUP[lo].s+' low!'} Go to the store</button>`);
+ for(const c of S.conds||[])if(CONDS[c.id]&&!c.until)out.push(`<button class="boost" data-evcond="${c.id}" style="border:0;cursor:pointer;background:#b8382c;color:#fff">${CONDS[c.id].n}: fix it</button>`);else if(c.until)out.push(`<span class="boost">${CONDS[c.id].n} ${fmtT(c.until-S.playT)}</span>`);
+ if(S.riv)out.push(`<button class="boost" data-evriv="1" style="border:0;cursor:pointer;background:#2a1f16;color:#fff">Rival: ${S.riv.name} (${Math.round(S.riv.str)}%)</button>`);
+ if(S.priceCut>0)out.push(`<span class="boost">$1 off eggs ${fmtT(S.priceCut)}</span>`);return out.join('')}
+function costClick(e){const t=e.target;
+ const f=t.closest('[data-fire]');if(f){const [k,id]=f.dataset.fire.split(':');fire(k,id);render();return true}
+ const c=t.closest('[data-evc]');if(c&&!c.disabled){evPick(+c.dataset.evc);return true}
+ if(t.closest('[data-evok]')){const E=S.cal;evRes=null;if(E&&E.rival&&S.riv&&E.first){S.cal={rival:1}}else S.cal=null;if(E&&E.rival&&E.first&&S.riv)S.cal=null;render();return true}
+ if(t.closest('[data-evclose]')){S.cal=null;render();return true}
+ if(t.closest('[data-evbroke]')){evRes='You did what you could. Your neighbors pitched in a little, and life goes on.';render();return true}
+ const cd=t.closest('[data-evcond]');if(cd){S.cal={cond:cd.dataset.evcond};evRes=null;render();return true}
+ if(t.closest('[data-evriv]')&&S.riv){S.cal={rival:1};evRes=null;render();return true}
+ const su=t.closest('[data-supup]');if(su){const k=su.dataset.supup,v=supUpCost(k);if(S.money>=v&&S.sup.lv[k]<6){S.money-=v;S.sup.lv[k]++;note(`${SUP[k].up} built! It holds ${SUP[k].cap()} ${SUP[k].units} now.`);render()}return true}
+ return false}
+// ---- Store tab + shopping game ----
+const supUpCost=k=>Math.round(SUP[k].ub*Math.pow(2.2,S.sup.lv[k]));
+const supNeed=()=>{const o={};for(const k of supActive()){const n=Math.floor(SUP[k].cap()-S.sup[k]);if(n>0)o[k]=n}return o};
+function stRender(){const P=S.sup,need=supNeed(),ks=Object.keys(need);
+ $('stSub').textContent=`Supplies used: about $${fmt(Math.round(supActive().reduce((a,k)=>a+SUP[k].use()*SUP[k].price,0)))}/min · Payroll: $${fmt(payroll())}/min`;
+ $('stStat').innerHTML=`<span>Trips<b>${fmt(P.trips)}</b></span><span>Spent<b>$${fmt(P.spent)}</b></span>`;
+ $('stSup').innerHTML=supActive().map(k=>{const c=SUP[k].cap(),m=supMins(k),pct=100*P[k]/c,col=P[k]<=0?'#b8382c':m<2?'#d9822b':'var(--ok)';
+  return`<div class="supr"><b>${SUP[k].n}</b>: ${fmt1(P[k])} / ${c} ${SUP[k].units} <span class="sub">· ${P[k]<=0?'<b style="color:#b8382c">EMPTY: your '+SUP[k].who+' are hungry!</b>':m===Infinity?'nobody eating yet':'about '+(m<1?'<1':Math.floor(m))+' min left'}</span><div class="bar"><i style="width:${pct.toFixed(1)}%;background:${col}"></i></div><div class="sub">Your ${SUP[k].who} eat ${fmt1(SUP[k].use())} ${SUP[k].units}/min. Regular price $${SUP[k].price} a ${SUP[k].unit}.</div></div>`}).join('');
+ $('stList').textContent=ks.length?'Your list: '+ks.map(k=>`${need[k]} ${need[k]===1?SUP[k].unit:SUP[k].units} of ${SUP[k].n.toLowerCase()}`).join(', ')+'.':'Your storage is full. Nothing to buy right now.';
+ $('stGo').disabled=!ks.length||!!SG;
+ const ups=supActive().map(k=>{const v=supUpCost(k),mx=P.lv[k]>=6;return`<div class="up"><b>${SUP[k].up}</b><button class="btn" data-supup="${k}"${mx||S.money<v?' disabled':''}>${mx?'Maxed':'$'+fmt(v)}</button><div class="sub">Holds ${SUP[k].cap()} ${SUP[k].units} now, +${k==='sugar'?10:20} per level. Fewer trips to the store.</div></div>`}).join('');if(ups!==stRender.u){$('stUps').innerHTML=ups;stRender.u=ups}}
+const JUNK=[['Chicken sweater',24,'Your hen looks very cozy. She does not care.'],['Rhinestone goat collar',60,'Fabulous. No other effect.'],['Singing rubber chicken',12,'It squeaks the farm song. Forever.'],['Tiny hats for hens',48,'Adorable. The hens are unimpressed.'],
+ ['Farm snow globe',18,'Pretty. It will gather dust.'],['Bee sunglasses',35,'Very cool bees. Same honey.'],['Inflatable scarecrow',90,'It scares you more than the crows.'],['Monogrammed shovel',140,'It shovels the same muck.'],['Self-heating hay',300,'Warm hay! Nobody asked for warm hay.'],
+ ['Peacock mirror',420,'The peacock stares at himself all day.'],['Goat trampoline',650,'The goats love it. Production unchanged.'],['Gold-plated feeder',1800,'Shiny! The hens still eat off the ground.'],['Robot egg polisher',2400,'It polishes eggs. They were already fine.'],['Hot tub for goats',5200,'Very relaxing. The goats refuse to get in.'],['Diamond milk pail',9000,'The milk tastes exactly the same.']];
+const FANCY={feed:['Premium feed',39],hay:['Organic hay',26],sugar:['Gourmet sugar',34]};
+let SG=null;
+function stStart(){const need=supNeed();if(!Object.keys(need).length||SG)return;SG={need,got:{},waste:0,bill:0,lines:{},junk:[],items:[],t0:performance.now(),dur:22,acc:0.4,coupon:0,couponSeen:0,done:false};
+ $('stPlay').hidden=false;$('stWin').hidden=true;$('stCheckout').hidden=false;const sv=$('stSvg');sv.innerHTML='';
+ const E=(t,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e};
+ E('rect',{width:360,height:250,fill:'#f3ead6'});E('rect',{y:0,width:360,height:46,fill:'#2c3a2a'});SG.listEl=E('text',{x:10,y:19,fill:'#fffaf0','font-size':12,'font-weight':700});SG.list2=E('text',{x:10,y:37,fill:'#f2c230','font-size':12,'font-weight':700});
+ E('rect',{y:150,width:360,height:56,fill:'#4a4038'});for(let x=0;x<360;x+=20)E('path',{d:`M${x} 150v56`,stroke:'#5f544b','stroke-width':3,class:'beltl'});
+ E('text',{x:350,y:236,'text-anchor':'end','font-size':12,'font-weight':800,fill:'#b8382c'}).textContent='NO RETURNS';
+ SG.layer=E('g',{});SG.fx=E('g',{});SG.E=E;
+ sv.onpointerdown=e=>{const g=e.target.closest('[data-it]');if(!g||!SG||SG.done)return;e.preventDefault();stGrab(SG.items.find(x=>x.id===+g.dataset.it))};
+ stFrame.last=performance.now();requestAnimationFrame(stFrame);render();$('stPlay').scrollIntoView({block:'nearest',behavior:'smooth'})}
+let stId=0;
+function stSpawn(){const r=Math.random(),open=Object.keys(SG.need).filter(k=>(SG.got[k]||0)<SG.need[k]),ks=Object.keys(SG.need);let it;
+ if(r<0.42&&open.length){const k=pick(open);it={k,kind:'need',label:SUP[k].n,price:SUP[k].price,col:SUP[k].col}}
+ else if(r<0.56&&ks.length){const k=pick(ks);it={k,kind:'fancy',label:FANCY[k][0],price:FANCY[k][1],col:SUP[k].col}}
+ else if(r<0.61&&ks.length){const k=pick(ks);it={k,kind:'clear',label:'Dented '+SUP[k].unit,sub:'CLEARANCE',price:Math.round(SUP[k].price*0.65),col:SUP[k].col}}
+ else if(r<0.64&&!SG.couponSeen){SG.couponSeen=1;it={kind:'coupon',label:'Coupon',sub:'20% OFF',price:0,col:'#f2c230'}}
+ else if(r<0.67){it={kind:'boost',label:'Mealworm treats',sub:'Egg rush!',price:30,col:'#c98a5a'}}
+ else{const aff=JUNK.filter(j=>j[1]<=Math.max(60,S.money*0.5));const j=pick(aff.length?aff:JUNK.slice(0,4));it={kind:'junk',label:j[0],price:j[1],fun:j[2],col:pick(['#e07a9a','#7ab8e0','#b48ae0','#e0b04a','#8ad0a0'])}}
+ it.id=++stId;it.x=380;it.y=150;const g=SG.E('g',{'data-it':it.id,style:'cursor:pointer'},SG.layer);SG.E('rect',{x:-44,y:-62,width:88,height:62,rx:8,fill:it.col,stroke:'#2a1f16','stroke-width':2},g);
+ const words=it.label.split(' '),l1=[],l2=[];for(const w of words)((l1.join(' ')+' '+w).length<=12&&!l2.length?l1:l2).push(w);
+ SG.E('text',{x:0,y:-40,'text-anchor':'middle','font-size':11.5,'font-weight':800,fill:'#2a1f16'},g).textContent=l1.join(' ');if(l2.length)SG.E('text',{x:0,y:-27,'text-anchor':'middle','font-size':11.5,'font-weight':800,fill:'#2a1f16'},g).textContent=l2.join(' ');
+ if(it.sub)SG.E('text',{x:0,y:-14,'text-anchor':'middle','font-size':9.5,'font-weight':800,fill:'#8a1f1a'},g).textContent=it.sub;
+ SG.E('circle',{cx:34,cy:-58,r:15,fill:'#fffaf0',stroke:'#2a1f16','stroke-width':1.5},g);SG.E('text',{x:34,y:-54,'text-anchor':'middle','font-size':it.price>=1000?8:10,'font-weight':800,fill:'#2a1f16'},g).textContent=it.kind==='coupon'?'FREE':'$'+fmt(it.price);
+ it.g=g;SG.items.push(it)}
+function stFloat(x,y,t,col){const e=SG.E('text',{x,y,'text-anchor':'middle','font-size':15,'font-weight':900,fill:col||'#2a1f16'},SG.fx);e.textContent=t;let k=0;const up=()=>{k+=0.05;e.setAttribute('y',y-30*k);e.setAttribute('opacity',1-k);if(k<1)requestAnimationFrame(up);else e.remove()};up()}
+function stGrab(it){if(!it||it.taken)return;const left=S.money-SG.bill;
+ if(it.kind==='coupon'){it.taken=1;SG.coupon=1;it.g.remove();stFloat(it.x,it.y-70,'20% off!','#2f7a2a');return}
+ if(it.price>left){stFloat(it.x,it.y-70,'Card declined!','#b8382c');return}
+ it.taken=1;it.g.remove();SG.bill+=it.price;stFloat(it.x,it.y-70,'+$'+fmt(it.price),it.kind==='junk'||it.kind==='fancy'?'#b8382c':'#2a1f16');
+ if(it.k){const room=SG.need[it.k]-(SG.got[it.k]||0);if(room>0)SG.got[it.k]=(SG.got[it.k]||0)+1;else SG.waste+=it.price;const key=it.kind==='need'?it.label:it.label+(it.kind==='clear'?' (clearance)':'');SG.lines[key]=SG.lines[key]||{n:0,p:it.price,k:it.k,kind:it.kind};SG.lines[key].n++}
+ else SG.junk.push(it)}
+function stFrame(now){if(!SG||SG.done)return;if(S.tab!=='store'){stEnd();return}const dt=Math.min(0.05,(now-stFrame.last)/1000);stFrame.last=now;const el=(now-SG.t0)/1000,left=SG.dur-el,sp=70+el*2.4;
+ {const last=SG.items[SG.items.length-1];if(!last||last.x<380-102)stSpawn()}
+ for(const it of SG.items){if(it.taken)continue;it.x-=sp*dt;it.g.setAttribute('transform',`translate(${it.x.toFixed(1)} ${it.y})`);if(it.x<-50){it.taken=1;it.g.remove()}}
+ SG.items=SG.items.filter(x=>!x.taken);
+ const ks=Object.keys(SG.need);SG.listEl.textContent='LIST: '+ks.map(k=>`${SUP[k].s} ${SG.got[k]||0}/${SG.need[k]}`).join(' · ');SG.list2.textContent=`BILL $${fmt(Math.round(SG.bill*(SG.coupon?0.8:1)))}${SG.coupon?' (coupon!)':''} · You have $${fmt(S.money)}`;
+ $('stHud').innerHTML=`<span>Time<b>${Math.max(0,Math.ceil(left))}</b></span>`;if(left<=0){stEnd();return}requestAnimationFrame(stFrame)}
+function stEnd(){if(!SG||SG.done)return;SG.done=true;$('stCheckout').hidden=true;const P=S.sup,total=Math.round(SG.bill*(SG.coupon?0.8:1));
+ for(const k in SG.got)P[k]=Math.min(SUP[k].cap(),P[k]+SG.got[k]);for(const k in SG.got)if(P[k]>0){P.warn[k]=0;P.empty[k]=0}
+ S.money-=total;P.spent+=total;P.trips++;P.junk+=SG.junk.length;if(SG.junk.some(j=>j.kind==='boost'))S.b.rush=Math.max(S.b.rush||0,45);
+ const ideal=Object.keys(SG.got).reduce((a,k)=>a+SG.got[k]*SUP[k].price,0),over=total-ideal,still=Object.keys(SG.need).filter(k=>(SG.got[k]||0)<SG.need[k]);
+ const stars=total<=ideal*1.05?3:total<=ideal*1.3?2:1;
+ const rows=Object.entries(SG.lines).map(([n,l])=>`<div>${l.n} × ${n} <span style="float:right">$${fmt(l.n*l.p)}</span></div>`).join('')+SG.junk.map(j=>`<div style="color:#8a3a2a">${j.label} <span style="float:right">$${fmt(j.price)}</span><div class="sub" style="color:#6b5a48">${j.kind==='boost'?'Egg rush for 45 seconds!':j.fun}</div></div>`).join('');
+ $('stWin').innerHTML=`<div class="streceipt"><h3 style="text-align:center;margin:4px 0 8px">${'★'.repeat(stars)}${'☆'.repeat(3-stars)} ${stars===3?'Smart shopper!':stars===2?'Not bad!':'Big spender!'}</h3>${rows||'<div>Nothing! You left empty-handed.</div>'}${SG.coupon?`<div style="color:#2f7a2a">Coupon 20% off <span style="float:right">−$${fmt(Math.round(SG.bill*0.2))}</span></div>`:''}<div style="border-top:2px solid #2a1f16;margin-top:6px;padding-top:4px"><b>Total</b><b style="float:right">$${fmt(total)}</b></div>
+  <p class="sub" style="margin:6px 0 0">${over>0?`$${fmt(over)} more than the plain list price.`:'Under list price. Nice!'}${SG.waste?` $${fmt(SG.waste)} of it didn't fit in storage and went to waste.`:''}${still.length?` You forgot: ${still.map(k=>{const n=SG.need[k]-(SG.got[k]||0);return`${n} ${n===1?SUP[k].unit:SUP[k].units} of ${SUP[k].s.toLowerCase()}`}).join(', ')}. Another trip will get them.`:''}</p><div class="row" style="justify-content:center"><button class="btn" data-stdone="1">Head home</button></div></div>`;
+ $('stWin').hidden=false;note(`Shopping trip: spent $${fmt(total)}${SG.junk.length?`, including ${SG.junk.length} thing${SG.junk.length>1?'s':''} you didn't need`:''}.`);cloudSave(false);render()}
+$('stGo').onclick=stStart;$('stCheckout').onclick=()=>stEnd();
+$('stWin').addEventListener('click',e=>{if(e.target.closest('[data-stdone]')){SG=null;$('stPlay').hidden=true;render()}});
 // ---- Feather art: copy a design with the feathers your birds shed ----
 const FTY={brown:{n:'Brown hen feather',s:'Brown',c:'#a5652f',v:1},white:{n:'White hen feather',s:'White',c:'#f4efe4',v:1},black:{n:'Black hen feather',s:'Black',c:'#3b2b24',v:1},eye:{n:'Peacock eye feather',s:'Peacock eye',c:'#2f8a5a',v:20},pwhite:{n:'White peacock feather',s:'White peacock',c:'#fffdf6',v:30}};
 const HEN_FT=['white','brown','white','brown','black','white'];
@@ -1717,6 +1814,7 @@ ROOT.addEventListener('click',e=>{
 const mb=e.target.closest('[data-menu]');if(mb){menuOpen(menuTab||'wheel');return}
 if(e.target.closest('[data-menuwheel]')){menuOpen('wheel');return}
 if(e.target.closest('[data-menuclose]')||e.target.id==='menuov'){$('menuov').hidden=true;return}
+if(costClick(e))return;
 const mt=e.target.closest('[data-mtab]');if(mt){menuOpen(mt.dataset.mtab);return}
 if(e.target.closest('#rottip')){S.tipRot=1;$('rottip').hidden=true;save();return}
 const uo=e.target.closest('[data-upopen]');if(uo){upOpen=uo.dataset.upopen;upSig='';render();return}
