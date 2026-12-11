@@ -569,7 +569,7 @@
 <div class="evov" id="evOv" hidden><div class="card evcard" role="dialog" aria-modal="true" aria-labelledby="evTitle"><div class="evtag" id="evTag"></div><h2 id="evTitle"></h2><p id="evText"></p><div id="evChoices"></div><div class="sub" id="evFoot"></div></div></div>
 <div id="tab-store" hidden>
 <div class="card" id="stPlay" hidden><div class="pzhead"><div><h2>Shopping trip</h2><div class="sub">Tap what's on your list as it rolls by. Watch the labels, and remember: no returns!</div></div><div class="pzstat" id="stHud"></div></div>
-<div class="chstage"><svg id="stSvg" viewBox="0 0 360 250" role="img" aria-label="Store conveyor belt. Tap items to put them in your cart."></svg></div><div id="stWin" hidden></div>
+<div class="chstage"><svg id="stSvg" style="touch-action:none;user-select:none;-webkit-user-select:none" viewBox="0 0 360 250" role="img" aria-label="Store conveyor belt. Tap items to put them in your cart."></svg></div><div id="stWin" hidden></div>
 <div class="row"><button class="btn alt" id="stCheckout">Check out now</button></div></div>
 <div class="card"><div class="pzhead"><div><h2>Farm &amp; Feed store</h2><div class="sub" id="stSub"></div></div><div class="pzstat" id="stStat"></div></div>
 <div id="stSup"></div><div class="sub" id="stList" style="margin-top:8px"></div><div class="row"><button class="btn" id="stGo">Go shopping</button></div></div>
@@ -1522,7 +1522,7 @@ function farmTick(dt,quiet){S.playT=(S.playT||0)+dt;const P=S.sup;
  if(S.riv){S.riv.str=Math.max(0,S.riv.str-dt*100/720);if(S.riv.str<=0){if(!quiet)note(`${S.riv.name} closed up shop and moved away. Your buyers are back!`);S.riv=null;S.rivNext=S.playT+900+Math.random()*420}}
  else if(RIVAL_ON&&S.sold>=120&&S.playT>=S.rivNext&&!S.cal&&!quiet){S.riv={name:pick(RIVALS),str:100,cd:0};S.cal={rival:1,first:1}}
  // calamities
- if(!S.cal&&!quiet&&S.sold>=40&&S.playT>=S.calNext){const ok=CALS.filter(c=>c.when()&&!hasCond(c.id));if(ok.length){S.cal={id:pick(ok).id}}S.calNext=S.playT+300+Math.random()*240}}
+ if(!S.cal&&!SG&&!quiet&&S.sold>=40&&S.playT>=S.calNext){const ok=CALS.filter(c=>c.when()&&!hasCond(c.id));if(ok.length){S.cal={id:pick(ok).id}}S.calNext=S.playT+300+Math.random()*240}}
 function starve(k,quiet){let t='';if(k==='feed'){if(S.hens>2){S.hens--;t='A hungry hen wandered off to find food.'}else if(S.av.on&&S.av.birds.length>1){const i=S.av.birds.lastIndexOf('blue');S.av.birds.splice(i>=0?i:S.av.birds.length-1,1);t='A hungry peacock flew off to find food.'}}
  if(k==='hay'&&S.g.goats>1){S.g.goats--;t='A hungry goat jumped the fence and left.'}
  if(k==='sugar'&&S.bee.hives>1){S.bee.hives--;t='One hive starved and the bees swarmed away.'}
@@ -1652,13 +1652,17 @@ function stGrab(it){if(!it||it.taken)return;const left=S.money-SG.bill;
  it.taken=1;it.g.remove();SG.bill+=it.price;stFloat(it.x,it.y-70,'+$'+fmt(it.price),it.kind==='junk'||it.kind==='fancy'?'#b8382c':'#2a1f16');
  if(it.k){const room=SG.need[it.k]-(SG.got[it.k]||0);if(room>0)SG.got[it.k]=(SG.got[it.k]||0)+1;else SG.waste+=it.price;const key=it.kind==='need'?it.label:it.label+(it.kind==='clear'?' (clearance)':'');SG.lines[key]=SG.lines[key]||{n:0,p:it.price,k:it.k,kind:it.kind};SG.lines[key].n++}
  else SG.junk.push(it)}
-function stFrame(now){if(!SG||SG.done)return;if(S.tab!=='store'){stEnd();return}const dt=Math.min(0.05,(now-stFrame.last)/1000);stFrame.last=now;const el=(now-SG.t0)/1000,left=SG.dur-el,sp=70+el*2.4;
+function stFrame(now){if(!SG||SG.done)return;now=performance.now();SG.beat=now;try{stStep(now)}catch(err){console.error(err);stEnd();return}if(SG&&!SG.done)requestAnimationFrame(stFrame)}
+function stStep(now){if(S.tab!=='store'){stEnd();return}const dt=Math.max(0,Math.min(0.12,(now-stFrame.last)/1000));stFrame.last=now;const el=(now-SG.t0)/1000,left=SG.dur-el,sp=70+el*2.4;
  {const last=SG.items[SG.items.length-1];if(!last||last.x<380-102)stSpawn()}
  for(const it of SG.items){if(it.taken)continue;it.x-=sp*dt;it.g.setAttribute('transform',`translate(${it.x.toFixed(1)} ${it.y})`);if(it.x<-50){it.taken=1;it.g.remove()}}
  SG.items=SG.items.filter(x=>!x.taken);
- const ks=Object.keys(SG.need);SG.listEl.textContent='LIST: '+ks.map(k=>`${SUP[k].s} ${SG.got[k]||0}/${SG.need[k]}`).join(' · ');SG.list2.textContent=`BILL $${fmt(Math.round(SG.bill*(SG.coupon?0.8:1)))}${SG.coupon?' (coupon!)':''} · You have $${fmt(S.money)}`;
- $('stHud').innerHTML=`<span>Time<b>${Math.max(0,Math.ceil(left))}</b></span>`;if(left<=0){stEnd();return}requestAnimationFrame(stFrame)}
-function stEnd(){if(!SG||SG.done)return;SG.done=true;$('stCheckout').hidden=true;const P=S.sup,total=Math.round(SG.bill*(SG.coupon?0.8:1));
+ const ks=Object.keys(SG.need),l1='LIST: '+ks.map(k=>`${SUP[k].s} ${SG.got[k]||0}/${SG.need[k]}`).join(' · '),l2=`BILL $${fmt(Math.round(SG.bill*(SG.coupon?0.8:1)))}${SG.coupon?' (coupon!)':''} · You have $${fmt(S.money)}`,hud=`<span>Time<b>${Math.max(0,Math.ceil(left))}</b></span>`;
+ if(l1!==SG.t1){SG.listEl.textContent=l1;SG.t1=l1}if(l2!==SG.t2){SG.list2.textContent=l2;SG.t2=l2}if(hud!==SG.th){$('stHud').innerHTML=hud;SG.th=hud}if(left<=0)stEnd()}
+// backup timer: if the animation ever stalls, keep the belt moving and always reach checkout
+setInterval(()=>{if(!SG||SG.done)return;const now=performance.now();if((now-SG.t0)/1000>=SG.dur+0.5){stEnd();return}if(!document.hidden&&now-(SG.beat||0)>400){try{stStep(now)}catch(err){console.error(err);stEnd()}}},250);
+function stEnd(){if(!SG||SG.done)return;SG.done=true;$('stCheckout').hidden=true;try{stReceipt()}catch(err){console.error(err);$('stWin').innerHTML='<div class="streceipt"><h3 style="text-align:center">Checked out!</h3><div class="row" style="justify-content:center"><button class="btn" data-stdone="1">Head home</button></div></div>';$('stWin').hidden=false;try{render()}catch(_){}}}
+function stReceipt(){const P=S.sup,total=Math.round(SG.bill*(SG.coupon?0.8:1));
  for(const k in SG.got)P[k]=Math.min(SUP[k].cap(),P[k]+SG.got[k]);for(const k in SG.got)if(P[k]>0){P.warn[k]=0;P.empty[k]=0}
  S.money-=total;P.spent+=total;P.trips++;P.junk+=SG.junk.length;if(SG.junk.some(j=>j.kind==='boost'))S.b.rush=Math.max(S.b.rush||0,45);
  const ideal=Object.keys(SG.got).reduce((a,k)=>a+SG.got[k]*SUP[k].price,0),over=total-ideal,still=Object.keys(SG.need).filter(k=>(SG.got[k]||0)<SG.need[k]);
