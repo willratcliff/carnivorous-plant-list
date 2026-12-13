@@ -665,6 +665,22 @@ const plants = [
   },
 
   {
+    name: "Giant <em>Drosera spatulata</em> S1",
+    category: "drosera",
+    species: "Drosera spatulata · S1 seedlings from one giant mother plant",
+    priceTiers: [
+      { label: "Single Seedling", price: "$15" },
+      { label: "Clump",           price: "$25" },
+    ],
+    shortDescription: "I grew out thousands of <em>D. spatulata</em> seedlings, and one was by far the biggest. These are S1 seedlings from that plant, and they vary in size, color, rosette density, even flower color. Shipped bare root.",
+    description: "Up for sale are S1 seedlings from a giant <em>Drosera spatulata</em>. I grew out thousands of <em>D. spatulata</em> seedlings, and one of them was by far the largest plant in the bunch. Every seedling here comes from selfed seed off that same mother plant.\n\nBecause these are seedlings and not divisions, they are not clones of the mother, and they vary. Some are bigger than others, the color shifts from plant to plant, some make denser rosettes than others, and they even differ in flower color (some bloom white, some pink). I can't get enough of these giant spats, and they've been selling well at the market. Part of the fun is seeing which way yours goes.\n\nGROWING\nPeat or a peat and perlite mix kept wet, mineral-free water (distilled, RO, or rain) in a tray, and as much light as you can give it. Strong light is what brings out the red.\n\nAvailable as a single seedling or as a clump of multiple rosettes, shipped bare root. Orders placed now ship Monday, December 21.",
+    image: "images/d-spatulata-giant-s1.jpg",
+    images: [],
+    status: "new",
+    justAdded: "2026-12-13",
+  },
+
+  {
     name: "<em>Nepenthes</em> 'Lady Luck'",
     category: "nepenthes",
     species: "Nepenthes 'Lady Luck'",
