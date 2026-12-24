@@ -218,6 +218,21 @@ const plants = [
   },
 
   {
+    name: "Pinguicula emarginata × hemiepiphytica",
+    category: "pinguicula",
+    species: "",
+    price: { small: "$15", medium: "$20", large: "$25" },
+    shortDescription: "A Mexican butterwort hybrid with bright green, spoon-shaped leaves edged in pink.",
+    description: "This is a cross between two Mexican butterworts, <em>Pinguicula emarginata</em> and <em>P. hemiepiphytica</em>. The plants in my video have bright green leaves with a narrow pink border and gently cupped margins. Like other Mexican pings, they use the sticky surface of their leaves to catch fungus gnats and other little insects.\n\nGROWING\nGive them bright light, mineral-free water, and an airy, low-nutrient mix. Keep the medium moist during active growth, rather than leaving the rosettes submerged.",
+    image: "images/emarginata-x-hemiepiphytica.jpg",
+    video: "images/emarginata-x-hemiepiphytica.mp4",
+    images: [],
+    status: "new",
+    justAdded: "2026-12-24",
+    noReward: true,
+  },
+
+  {
     name: "Pinguicula esseriana",
     category: "pinguicula",
     species: "",
@@ -746,8 +761,40 @@ const plants = [
     description: "Up for sale is a potted division of <em>Utricularia alpina</em>, one of the most elegant bladderworts in cultivation. This epiphytic species from the tropical Americas produces broad, strap-like leaves and stunning large white flowers with a yellow patch, striking enough to compete with any orchid on a windowsill. The plant is established in live sphagnum moss, with well-developed stolons running through the medium.\n\nWHY U. ALPINA?\nMost <em>Utricularia</em> are tiny, threadlike things that disappear into their pots. Alpina is the opposite: it grows large, makes a real presence, and when it blooms, it stops people in their tracks. The flowers are among the showiest in the genus, and a well-grown specimen in live sphagnum looks genuinely spectacular.\n\nGROWING\nGrow it just like a Venus flytrap or sundew: pot it in pure sphagnum and sit it in a tray of distilled or rain water. It does well under grow lights or in a bright window. Once established, it grows steadily and blooms reliably.",
     image: "images/u-alpina.jpg",
     images: [],
-    status: "sold",
+    status: "new",
+    justAdded: "2026-12-24",
   },
+
+  {
+    name: "<em>Utricularia alpina × humboldtii</em>",
+    category: "oddities",
+    species: "Utricularia alpina × humboldtii",
+    flatPrice: "$20",
+    price: {},
+    shortDescription: "A hybrid of two showy tropical bladderworts, grown for their substantial leaves and orchid-like blooms.",
+    description: "A cross between <em>Utricularia alpina</em> and <em>U. humboldtii</em>, two of the large tropical bladderworts. What I find so cool about this group is that the leaves and flowers are the part you see, but the carnivorous machinery is hidden away in the moss: tiny bladder traps that suck in microscopic prey.\n\nGROWING\nGrow it in loose sphagnum, keep it moist with distilled, rain or RO water, and give it bright filtered light.",
+    image: "",
+    images: [],
+    status: "new",
+    justAdded: "2026-12-24",
+    noReward: true,
+  },
+
+  {
+    name: "<em>Utricularia nelumbifolia</em>",
+    category: "oddities",
+    species: "Utricularia nelumbifolia",
+    flatPrice: "$30",
+    price: {},
+    shortDescription: "An unusual tropical bladderwort with round, lotus-like leaves held above the moss on long stalks.",
+    description: "This is one of the most unusual bladderworts. The leaves of <em>Utricularia nelumbifolia</em> look a lot like tiny lily pads suspended on stalks, as you can see from the photo. In its native Brazil it grows in the wet habitat provided by bromeliads. The traps are tiny submerged or hidden bladders, not the leaves themselves.\n\nGROWING\nKeep it in moist, airy sphagnum with bright filtered light and mineral-free water. Do not let the moss dry out.",
+    image: "images/utricularia-nelumbifolia.jpg",
+    images: [],
+    status: "new",
+    justAdded: "2026-12-24",
+    noReward: true,
+  },
+
 
 ];
 
