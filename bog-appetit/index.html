@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) location.replace('https:' + location.href.slice(5)); // phones only connect to a secure page
+</script>
   <title>Bog Appétit! A carnivorous plant party game — Phamcliff Farm</title>
   <meta name="description" content="A free party game for 2 to 8 guests in a landscape of carnivorous plants. One big screen for everybody, phones as controllers. Nothing to install." />
   <meta name="robots" content="noindex" />
@@ -29,7 +31,7 @@
     footer { margin-top: 24px; }
     #ba { --wine: #a3143a; --gold: #e9b949; --cream: #fff6e2; --dark: #2a160f; overflow: clip; }
     #ba [hidden] { display: none !important; }
-    #ba .ba-hero { position: relative; min-height: min(780px, 88vh); display: grid; gap: 26px; align-items: end; background: #3b3417 url(hero.jpg?v=dd83d313) 50% 62% / cover no-repeat; color: #fff; }
+    #ba .ba-hero { position: relative; min-height: min(780px, 88vh); display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: end; background: #3b3417 url(hero.jpg?v=dd83d313) 50% 62% / cover no-repeat; color: #fff; }
     #ba .ba-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 14, 4, .5) 0, rgba(20, 14, 4, 0) 34%, rgba(20, 14, 4, 0) 52%, rgba(20, 14, 4, .78) 100%); }
     #ba .ba-top, #ba .ba-cta { position: relative; z-index: 1; width: min(1120px, 100%); margin: 0 auto; padding: 0 24px; }
     #ba .ba-top { align-self: start; padding-top: clamp(22px, 5vh, 52px); }
@@ -45,10 +47,10 @@
     #ba .ba-pad { background: #fff3da; color: var(--dark); border: 3px solid var(--dark); border-radius: 20px; padding: 18px 18px 20px; box-shadow: 0 6px 0 rgba(20, 8, 4, .6); }
     #ba .ba-pad h2 { font: 400 27px/1.05 Shrikhand, Fraunces, serif; letter-spacing: 0; color: var(--wine); }
     #ba .ba-cta .ba-pad p { font-size: 16px; line-height: 1.4; margin: 8px 0 12px; text-shadow: none; }
-    #ba .ba-pad form { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
-    #ba .ba-pad input { min-width: 0; font: 700 24px/1 Inter, sans-serif; letter-spacing: .22em; text-transform: uppercase; text-align: center; border: 3px solid var(--dark); border-radius: 13px; padding: 12px 6px; background: #fff; color: var(--dark); }
+    #ba .ba-pad form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+    #ba .ba-pad input { width: 100%; min-width: 0; font: 700 24px/1 Inter, sans-serif; letter-spacing: .22em; text-transform: uppercase; text-align: center; border: 3px solid var(--dark); border-radius: 13px; padding: 12px 6px; background: #fff; color: var(--dark); }
     #ba .ba-pad .ba-go { font-size: 22px; padding: 12px 20px 15px; border-radius: 13px; box-shadow: 0 4px 0 rgba(20, 8, 4, .6); }
-    #ba .ba-pad .ba-big { border-top: 2px dashed #d8b779; margin-top: 16px; padding-top: 14px; font-size: 15px; line-height: 1.45; }
+    #ba .ba-cta .ba-pad .ba-big { border-top: 2px dashed #d8b779; margin: 22px 0 0; padding-top: 14px; font-size: 15px; line-height: 1.45; }
     #ba .ba-wrap { width: min(1120px, 100%); margin: 0 auto; padding: 0 24px; }
     #ba section { padding: clamp(36px, 6vw, 64px) 0 0; }
     #ba section > .ba-wrap > h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.15; margin-bottom: 20px; }
@@ -63,7 +65,7 @@
     #ba figcaption { padding: 10px 16px 12px; color: rgba(255, 255, 255, .92); font-size: 14px; line-height: 1.4; } #ba figcaption b { font-family: Fraunces, serif; font-weight: 600; font-size: 16px; }
     #ba .ba-more .ba-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 40px; } #ba .ba-more h3 { font-size: 19px; margin-bottom: 4px; } #ba .ba-more p a { color: var(--accent); }
     #ba .ba-again { text-align: center; padding-top: 44px; }
-    @media (max-width: 800px) { #ba ol, #ba .ba-more .ba-cols { grid-template-columns: 1fr; } #ba figure, #ba figure.ba-third { grid-column: span 12; } #ba .ba-hero { background-position: 42% 62%; } }
+    @media (max-width: 800px) { #ba ol, #ba .ba-more .ba-cols { grid-template-columns: minmax(0, 1fr); } #ba figure, #ba figure.ba-third { grid-column: span 12; } #ba .ba-hero { background-position: 42% 62%; } }
   </style>
 </head>
 <body>
