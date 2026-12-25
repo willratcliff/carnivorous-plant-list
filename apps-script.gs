@@ -4,6 +4,15 @@
 // customer opted into the citizen-science flytrap experiment, appends a row to a tracking
 // spreadsheet so they can be checked on later.
 //
+// Also keeps the record of single-use discount codes (`once: true` in sales.js):
+// doGet tells the cart whether a code has been used, and doPost uses it up when
+// the order comes in. If an order falls through, see releaseOneTimeCode below.
+//
+// NOT what is deployed right now: the live script (version 6, Dec 25 2026) is this file
+// minus the experiment logging, which was never deployed. Deploying this file adds
+// Sheets/Drive access, and orders can fail until Will authorizes it, so run
+// setupExperimentSheet from the editor (and approve the prompt) BEFORE deploying.
+//
 // After editing this file: paste it into the Apps Script project, then
 // Deploy > Manage deployments > Edit > Version: New version > Deploy.
 // The first run that touches the spreadsheet will ask you to authorize
@@ -17,11 +26,21 @@ var EXPERIMENT_HEADERS = [
 var CHECK_IN_DAYS = 365;   // first check-in; Will is most curious a year or two out
 
 function doPost(e) {
+  var claimedCode = "";
+  var orderSent = false;
   try {
     var data = JSON.parse(e.postData.contents);
     var subject = "Plant Order - Phamcliff Farm";
 
+    if (data.oneTimeCode) {
+      if (!claimOneTimeCode(data.oneTimeCode, data.customerEmail)) {
+        return jsonReply({ status: "code_used" });   // nothing is emailed
+      }
+      claimedCode = data.oneTimeCode;
+    }
+
     GmailApp.sendEmail("will@phamcliff.com", subject, "New order received:\n\n" + data.body);
+    orderSent = true;
 
     if (data.customerEmail) {
       var confirmation = "Hi,\n\n" +
@@ -61,15 +80,77 @@ function doPost(e) {
       }
     }
 
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: "ok" }))
-      .setMimeType(ContentService.MimeType.JSON);
+    return jsonReply({ status: "ok" });
 
   } catch (err) {
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
-      .setMimeType(ContentService.MimeType.JSON);
+    // The order never reached Will, so give the customer their code back.
+    if (claimedCode && !orderSent) {
+      PropertiesService.getScriptProperties().deleteProperty(oneTimeKey(codeHash(claimedCode)));
+    }
+    return jsonReply({ status: "error", orderSent: orderSent, message: err.toString() });
   }
+}
+
+function jsonReply(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// ── Single-use discount codes ───────────────────────────────────────
+// Used codes are remembered in script properties, by SHA-256 hash (the same
+// hash as in sales.js), with when and by whom they were used.
+
+// The cart calls .../exec?codeStatus=<hash> when a one-time code is applied.
+function doGet(e) {
+  var hash = String((e && e.parameter && e.parameter.codeStatus) || "").toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(hash)) return jsonReply({ status: "ok" });
+  var used = PropertiesService.getScriptProperties().getProperty(oneTimeKey(hash)) !== null;
+  return jsonReply({ status: "ok", used: used });
+}
+
+function oneTimeKey(hash) { return "ONCE_" + hash; }
+
+function codeHash(code) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,
+    String(code).trim().toUpperCase(), Utilities.Charset.UTF_8);
+  return bytes.map(function (b) {
+    return ("0" + (b & 0xff).toString(16)).slice(-2);
+  }).join("");
+}
+
+// Marks the code used and returns true, or returns false if it already was.
+// The lock stops two orders sent at the same moment from both getting it.
+function claimOneTimeCode(code, email) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var key = oneTimeKey(codeHash(code));
+    if (props.getProperty(key) !== null) return false;
+    props.setProperty(key, JSON.stringify({ usedAt: new Date().toISOString(), email: email || "" }));
+    return true;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Run from the editor to see which one-time codes have been used, and by whom.
+function listUsedOneTimeCodes() {
+  var all = PropertiesService.getScriptProperties().getProperties();
+  Object.keys(all).forEach(function (k) {
+    if (k.indexOf("ONCE_") === 0) Logger.log(k.slice(5) + "  " + all[k]);
+  });
+}
+
+// Makes a used code work again (e.g. the order was never paid for). Put the code
+// between the quotes, run this from the editor, then blank it again.
+// No redeploy needed, and don't save the code into the public repo copy.
+function releaseOneTimeCode() {
+  var code = "";
+  if (!code) { Logger.log("Put the code between the quotes first."); return; }
+  PropertiesService.getScriptProperties().deleteProperty(oneTimeKey(codeHash(code)));
+  Logger.log("Released.");
 }
 
 // Returns the tracking spreadsheet, creating it (in your Drive root) on first

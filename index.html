@@ -442,7 +442,7 @@
     </div>
   </div>
 
-  <script src="sales.js?v=9"></script>
+  <script src="sales.js?v=10"></script>
   <script src="plants.js?v=8"></script>
   <script>
     (function () {
@@ -1284,6 +1284,8 @@
       // ── Cart ────────────────────────────────────────────────────
       var cart = [];
       var appliedDiscount = null;
+      var appliedCodeText = '';   // what the customer typed; sent with the order for one-time codes
+      var ORDER_URL = 'https://script.google.com/macros/s/AKfycbyJnmfdYwvRckhsoYN4j9xZ8zasOpks8ccBSysA6hG-VIMlBLSPf7hKNoMyumsQEVawdQ/exec';
       var cartPanel    = document.getElementById('cart-panel');
       var cartOverlay  = document.getElementById('cart-overlay');
       var cartBadge    = document.getElementById('cart-badge');
@@ -1643,6 +1645,29 @@
         });
       }
 
+      // One-time codes (`once: true` in sales.js): ask the Apps Script whether the code
+      // has been used. Resolves true/false; rejects if the script can't be reached.
+      function oneTimeCodeUsed(hash) {
+        return fetch(ORDER_URL + '?codeStatus=' + hash)
+          .then(function (res) { return res.json(); })
+          .then(function (reply) {
+            if (!reply || typeof reply.used !== 'boolean') throw new Error('no code status');
+            return reply.used;
+          });
+      }
+
+      function applyDiscount(match, codeText) {
+        var status = document.getElementById('discount-status');
+        appliedDiscount = match;
+        appliedCodeText = codeText;
+        document.getElementById('discount-code-row').style.display = 'none';
+        document.getElementById('discount-applied-row').style.display = 'flex';
+        document.getElementById('discount-applied-label').textContent = '✓ ' + match.label;
+        status.textContent = '';
+        status.className = 'discount-status';
+        renderCart();
+      }
+
       document.getElementById('cart-discount-btn').addEventListener('click', function () {
         var input = document.getElementById('cart-discount-input').value.toUpperCase().trim();
         var status = document.getElementById('discount-status');
@@ -1661,14 +1686,26 @@
                   { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric' }) + '.'
               : 'Sorry, ' + match.label + ' has expired.';
             status.className = 'discount-status error';
-          } else if (match) {
-            appliedDiscount = match;
-            document.getElementById('discount-code-row').style.display = 'none';
-            document.getElementById('discount-applied-row').style.display = 'flex';
-            document.getElementById('discount-applied-label').textContent = '✓ ' + match.label;
-            status.textContent = '';
+          } else if (match && match.once) {
+            var applyBtn = document.getElementById('cart-discount-btn');
+            applyBtn.disabled = true;
+            status.textContent = 'Checking code\u2026';
             status.className = 'discount-status';
-            renderCart();
+            oneTimeCodeUsed(hash).then(function (used) {
+              applyBtn.disabled = false;
+              if (used) {
+                status.textContent = 'Sorry, this code has already been used.';
+                status.className = 'discount-status error';
+              } else {
+                applyDiscount(match, input);
+              }
+            }).catch(function () {
+              applyBtn.disabled = false;
+              status.textContent = 'Couldn\u2019t check that code just now. Please try again in a minute.';
+              status.className = 'discount-status error';
+            });
+          } else if (match) {
+            applyDiscount(match, input);
           } else {
             status.textContent = 'Invalid discount code.';
             status.className = 'discount-status error';
@@ -1680,14 +1717,16 @@
         if (e.key === 'Enter') document.getElementById('cart-discount-btn').click();
       });
 
-      document.getElementById('discount-remove-btn').addEventListener('click', function () {
+      function clearDiscount() {
         appliedDiscount = null;
+        appliedCodeText = '';
         document.getElementById('discount-code-row').style.display = 'flex';
         document.getElementById('discount-applied-row').style.display = 'none';
         document.getElementById('cart-discount-input').value = '';
         document.getElementById('discount-status').textContent = '';
         renderCart();
-      });
+      }
+      document.getElementById('discount-remove-btn').addEventListener('click', clearDiscount);
 
       document.getElementById('cart-email-btn').addEventListener('click', function () {
         if (cart.length === 0) { alert('Your cart is empty.'); return; }
@@ -1804,11 +1843,29 @@
         btn.disabled = true;
 
         var submittedEmail = cartEmail.value.trim();
-        fetch('https://script.google.com/macros/s/AKfycbyJnmfdYwvRckhsoYN4j9xZ8zasOpks8ccBSysA6hG-VIMlBLSPf7hKNoMyumsQEVawdQ/exec', {
+        // A one-time code is used up by the Apps Script as the order goes in, so for those
+        // orders the reply has to be read (cors). Every other order is sent as before.
+        var onceCode = (appliedDiscount && appliedDiscount.once) ? appliedCodeText : '';
+        var payload = { body: body, customerEmail: submittedEmail, experiment: experiment };
+        if (onceCode) payload.oneTimeCode = onceCode;
+        fetch(ORDER_URL, {
           method: 'POST',
-          mode: 'no-cors',
-          body: JSON.stringify({ body: body, customerEmail: submittedEmail, experiment: experiment })
-        }).then(function () {
+          mode: onceCode ? 'cors' : 'no-cors',
+          body: JSON.stringify(payload)
+        }).then(function (res) {
+          return onceCode ? res.json() : null;
+        }).then(function (reply) {
+          if (reply && reply.status === 'code_used') {
+            clearDiscount();
+            var usedStatus = document.getElementById('discount-status');
+            usedStatus.textContent = 'Sorry, this code has already been used.';
+            usedStatus.className = 'discount-status error';
+            btn.textContent = 'Send Order';
+            btn.disabled = false;
+            alert('That discount code has already been used, so this order was not sent. The code has been removed; please check your new total and send again. (If you just placed this order, look for the confirmation email first.)');
+            return;
+          }
+          if (reply && reply.status !== 'ok' && !reply.orderSent) throw new Error('order not sent');
           cart = [];
           heatpackChk.checked = false;
           pauseChk.checked = false;
@@ -1828,6 +1885,7 @@
           document.querySelectorAll('input[name="payment"]').forEach(function(r){ r.checked = false; });
           paymentInstructions.style.display = 'none';
           appliedDiscount = null;
+          appliedCodeText = '';
           document.getElementById('discount-code-row').style.display = 'flex';
           document.getElementById('discount-applied-row').style.display = 'none';
           document.getElementById('cart-discount-input').value = '';

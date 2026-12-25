@@ -140,6 +140,14 @@ Both live in `sales.js`. Codes are SHA-256 hashes in `window.DISCOUNT_CODES`
 - **`type: 'bogo'`** (older): cheapest eligible item free; shows as a Discount line.
 - Optional `starts` / `ends` (ISO 8601 with offset; -05:00 in winter) limit when a code
   works; outside the window the cart says "Too early!" or "has expired".
+- **`once: true`** makes a code single-use: the first order placed with it uses it up for
+  everyone. The cart asks the Apps Script whether the code is still good when it is applied, and
+  the script marks it used as the order comes in (used codes live in its script properties).
+  Deployed Dec 25 2026 as Apps Script version 6, which is `apps-script.gs` minus the experiment
+  logging (see the note at the top of that file before deploying it whole). If the script can't be
+  reached, the cart says it couldn't check the code and gives no discount. An unpaid order still uses the code; run
+  `releaseOneTimeCode` in the Apps Script editor to free it. This repo is public, so never write
+  a one-time code in it, only the hash. Current: one 25% code, added Dec 25 2026, no end date.
 - **Advertise a code** with a banner-only entry in `window.SALES` (`plant: null`,
   `type: 'banner'`, `bannerText`, `starts`, `ends`); the end date is appended automatically.
 

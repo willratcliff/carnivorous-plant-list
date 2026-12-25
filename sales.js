@@ -146,6 +146,11 @@ window.SaleHelpers = {
 //              AFTER the discount (calcTotals in index.html), so a code can
 //              drop an order below a reward tier.
 // Optional `starts` / `ends` (ISO 8601 with offset) limit when a code works.
+// Optional `once: true` makes a code single-use: the first order placed with it
+// uses it up for everyone. The Apps Script keeps the record (apps-script.gs), so
+// this needs the deployed version that has claimOneTimeCode. This file is public:
+// use a long random code, and never write the code itself in a label, a comment
+// or CLAUDE.md. Only the hash goes here.
 window.DISCOUNT_CODES = [
   {
     // BLACKFLYDAY: Black Friday sale, Nov 17 -> Cyber Monday (Nov 30) 2026, 25% off
@@ -155,6 +160,14 @@ window.DISCOUNT_CODES = [
     percent: 25,
     starts: '2026-11-17T00:00:00-05:00',
     ends:   '2026-11-30T23:59:59-05:00',
+  },
+  {
+    // Single-use 25% off, added Dec 25 2026. No end date.
+    hash: '16c68d061f742a9e7a1a9864d8b4bbf0c9a0d5784b73c34542a916bb5dc30098',
+    label: 'One-time code',
+    type: 'percent',
+    percent: 25,
+    once: true,
   },
 ];
 
