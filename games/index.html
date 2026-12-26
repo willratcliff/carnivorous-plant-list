@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Games · Phamcliff Farm</title>
+  <meta name="description" content="Two free browser games from Phamcliff Farm: Bog Appétit!, a party game for 2 to 8 hosted by a Venus flytrap, and Phamcliff Farm Stand, a cozy farm game." />
+  <meta name="theme-color" content="#1d2a1f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Phamcliff Farm" />
+  <meta property="og:title" content="Games · Phamcliff Farm" />
+  <meta property="og:description" content="Two free browser games: a party game hosted by a Venus flytrap, and a cozy farm stand. Nothing to install." />
+  <meta property="og:url" content="https://phamcliff.com/games/" />
+  <meta property="og:image" content="https://phamcliff.com/games/preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Bugs at dinner with a Venus flytrap, above a red chicken coop and an egg stand" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Fredoka:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=20261225" />
+  <style>
+    /* Each cover wears its own game's lettering and colors; everything else is the shop's. */
+    @font-face { font-family: Shrikhand; src: url(../bog-appetit/shrikhand.woff2) format("woff2"); font-display: swap; }
+    .games { max-width: 1024px; padding: 36px 32px 72px; }
+    .games-head { margin-bottom: 26px; }
+    .games-head h1 { font-size: 2.6rem; line-height: 1.1; }
+    .games-head p { color: var(--ink-soft); font-size: 1.05rem; margin-top: 6px; }
+
+    .cover { position: relative; container-type: inline-size; border-radius: 18px; overflow: hidden; color: var(--cover-ink); background: var(--cover-bg); box-shadow: var(--shadow-sm); transition: box-shadow 0.2s; }
+    .cover + .cover { margin-top: 28px; }
+    .cover:hover { box-shadow: var(--shadow-lg); }
+    .cover-bog  { --cover-bg: #2a160f; --cover-ink: #fff6e2; --cover-btn: #a3143a; --cover-btn-hover: #bd1c48; --cover-ring: #e9b949; }
+    .cover-farm { --cover-bg: #fff8ea; --cover-ink: #2a1f16; --cover-btn: #b8382c; --cover-btn-hover: #9d2c22; --cover-ring: #2a1f16; }
+
+    .cover-art { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; }
+    .cover-bog .cover-art { object-position: 50% 0; }
+    .cover h2 { position: absolute; letter-spacing: 0; }
+    .cover-bog h2 { top: 4.4cqw; left: 4cqw; font: 400 7.6cqw/0.88 Shrikhand, Fraunces, serif; color: #fff6e2; rotate: -3deg; text-shadow: 0 0.35cqw 0 #2a160f, 0 1cqw 3cqw rgba(0, 0, 0, 0.55); }
+    .cover-bog h2 b { font-weight: 400; color: #a5dd55; }
+    .cover-farm h2 { top: 4.6cqw; left: 33cqw; font: 600 5.6cqw/0.98 Fredoka, Inter, sans-serif; color: #2a1f16; }
+
+    .cover-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 32px; padding: 22px 28px 24px; }
+    .cover-text, .cover-need { text-wrap: pretty; }
+    .cover-text { font-size: 1.02rem; line-height: 1.55; }
+    .cover-need { font-size: 0.9rem; line-height: 1.5; margin-top: 6px; opacity: 0.86; }
+    .cover-play { background: var(--cover-btn); color: #fff; font-weight: 600; font-size: 1.05rem; text-decoration: none; white-space: nowrap; padding: 13px 34px; border-radius: 999px; transition: background 0.15s; }
+    .cover-play::after { content: ""; position: absolute; inset: 0; border-radius: 18px; } /* the whole cover is the link */
+    .cover:hover .cover-play { background: var(--cover-btn-hover); }
+    .cover-play:focus-visible { outline: none; }
+    .cover-play:focus-visible::after { outline: 4px solid var(--cover-ring); outline-offset: -4px; }
+
+    @media (max-width: 640px) {
+      .games { padding: 22px 14px 48px; }
+      .games-head { margin-bottom: 18px; }
+      .games-head h1 { font-size: 2rem; }
+      .games-head p { font-size: 1rem; }
+      .cover + .cover { margin-top: 18px; }
+      .cover-art { aspect-ratio: 16 / 10; }
+      .cover-bog .cover-art { object-position: 50% 0; }
+      .cover-farm .cover-art { object-position: 0 100%; }
+      /* No room over the picture on a phone: the title moves down with the text. */
+      .cover h2 { position: static; margin: 16px 20px 0; }
+      .cover-bog h2 { font-size: 2.3rem; line-height: 1; rotate: none; text-shadow: none; }
+      .cover-farm h2 { font-size: 1.75rem; line-height: 1.1; }
+      .cover h2 br { display: none; }
+      .cover-body { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 8px 20px 20px; }
+      .cover-play { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Sticky header ── -->
+  <header class="site-header">
+    <a class="logo" href="../index.html" style="text-decoration:none; color:#fff; display:flex; align-items:center; gap:10px;"><img src="../images/phamcliff-logo.png" alt="Phamcliff Farm logo" style="height:44px; width:44px; object-fit:cover; border-radius:6px;"> Phamcliff Farm</a>
+    <nav class="site-nav" id="site-nav">
+      <a class="nav-link" href="../index.html">← Shop</a>
+      <a class="nav-link" href="../care.html">Care Guide</a>
+      <a class="nav-link" href="../dormancy.html">Dormancy</a>
+      <a class="nav-link" href="../nutricote.html">Nutricote</a>
+      <a class="nav-link nav-link-active" href="./">Games</a>
+    </nav>
+    <div class="header-actions">
+      <button class="hamburger-btn" id="hamburger-btn" aria-label="Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main class="games">
+    <div class="games-head">
+      <h1>Games</h1>
+      <p>Free, right in your browser, nothing to install.</p>
+    </div>
+
+    <!-- To add a game: copy one <article>, give it a cover-NAME class with its colors above. -->
+    <article class="cover cover-bog">
+      <img class="cover-art" src="../bog-appetit/hero.jpg" width="1920" height="860" alt="Eight bugs among dinner plates, with a Venus flytrap in a mustache and monocle behind them">
+      <h2><b>Bog</b><br> Appétit!</h2>
+      <div class="cover-body">
+        <div>
+          <p class="cover-text">A party game where a Venus flytrap hosts dinner and the guests are on the menu. Three boards and 38 mini-games.</p>
+          <p class="cover-need">2 to 8 players, about 25 minutes. Open it on a computer or TV; your phones are the controllers.</p>
+        </div>
+        <a class="cover-play" href="../bog-appetit/" aria-label="Play Bog Appétit!">Play</a>
+      </div>
+    </article>
+
+    <article class="cover cover-farm">
+      <img class="cover-art" src="farm-stand.jpg" width="1600" height="640" alt="A red coop with a dozen hens in the yard and buyers lined up at an egg stand">
+      <h2>Phamcliff<br> Farm Stand</h2>
+      <div class="cover-body">
+        <div>
+          <p class="cover-text">Start with two hens and $10. Sell enough eggs and you can add a flytrap greenhouse, goats, bees and more.</p>
+          <p class="cover-need">One player, on a phone or computer. Your farm saves in your browser and waits for you.</p>
+        </div>
+        <a class="cover-play" href="../game/" aria-label="Play Phamcliff Farm Stand">Play</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    &copy; 2025 Phamcliff Farm &mdash; Grown by an evolutionary biologist, shipped with care.
+  </footer>
+
+  <script>
+    document.getElementById('hamburger-btn').addEventListener('click', function () {
+      document.getElementById('site-nav').classList.toggle('nav-open');
+    });
+  </script>
+</body>
+</html>

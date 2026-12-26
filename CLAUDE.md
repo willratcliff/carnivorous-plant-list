@@ -19,7 +19,9 @@ This project is regularly updated via Claude Code. Common tasks include:
 - **Committing and pushing** — commit via Claude Code, push via GitHub Desktop
 
 Other pages: `care.html` (care guide), `dormancy.html` (dormancy essay), `nutricote.html`
-(trap-feeding method), `game/index.html` (Phamcliff Farm Stand, a farm game, at phamcliff.com/game).
+(trap-feeding method), `games/index.html` (the games page, at phamcliff.com/games),
+`game/index.html` (Phamcliff Farm Stand, a farm game, at phamcliff.com/game),
+`bog-appetit/` (Bog Appétit!, a party game, at phamcliff.com/bog-appetit).
 The Reviews and Trading pages were removed in September 2026.
 
 After changes are committed, the user pushes via **GitHub Desktop**.
@@ -34,9 +36,15 @@ plants.js         — ALL inventory data lives here (edit this to update the sit
 sales.js          — time-boxed promotions, discount codes, and the EXPERIMENT toggle
 apps-script.gs    — Google Apps Script the cart posts to (emails + experiment sheet); redeploy after edits
 experiment/       — flytrap citizen-science tracker (README + gitignored participants.csv)
+games/            — games page (phamcliff.com/games): one cover per game, linking to game/ and bog-appetit/. The nav on
+                    every page has a single "Games" link here. To add a game, copy an <article class="cover ...">.
+                    farm-stand.jpg is a picture of the farm game; the Bog cover uses bog-appetit/hero.jpg and
+                    shrikhand.woff2, so keep those two names. preview.jpg is the link-share image.
+bog-appetit/      — Bog Appétit! party game, built from its own source (see its README). A new build replaces
+                    bog-appetit/index.html, so check afterwards that its nav has the single "Games" link.
 game/index.html   — Phamcliff Farm Stand game (phamcliff.com/game); site header/nav/footer wrap a self-contained
                     #hh-game block (its own CSS, JS and localStorage save). Links use ../ paths. No shipping or
-                    sale banners on this page, so sales.js is not loaded. Nav on every page links to game/.
+                    sale banners on this page, so sales.js is not loaded. Nav links to games/.
 images/           — full-size plant photos (JPG, 1200px wide) used in the detail modal
 images/thumbs/    — 700px card thumbnails, same filenames (regenerate when adding a photo)
 CLAUDE.md         — this file
