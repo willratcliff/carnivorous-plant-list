@@ -44,6 +44,8 @@
     .cover-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 32px; padding: 22px 28px 24px; }
     .cover-text, .cover-need { text-wrap: pretty; }
     .cover-text { font-size: 1.02rem; line-height: 1.55; }
+    .cover-by { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 0.95rem; font-weight: 600; }
+    .cover-by img { width: 36px; height: 36px; border-radius: 50%; flex: none; }
     .cover-need { font-size: 0.9rem; line-height: 1.5; margin-top: 6px; opacity: 0.86; }
     .cover-play { background: var(--cover-btn); color: #fff; font-weight: 600; font-size: 1.05rem; text-decoration: none; white-space: nowrap; padding: 13px 34px; border-radius: 999px; transition: background 0.15s; }
     .cover-play::after { content: ""; position: absolute; inset: 0; border-radius: 18px; } /* the whole cover is the link */
@@ -99,8 +101,9 @@
       <h2><b>Bog</b><br> Appétit!</h2>
       <div class="cover-body">
         <div>
-          <p class="cover-text">A party game where a Venus flytrap hosts dinner and the guests are on the menu. Three boards and 38 mini-games.</p>
+          <p class="cover-text">Think Mario Party, but a Venus flytrap hosts dinner, you play the bugs, and it’s full of carnivorous plant facts and trivia. Three boards and 38 mini-games.</p>
           <p class="cover-need">2 to 8 players, about 25 minutes. Open it on a computer or TV; your phones are the controllers.</p>
+          <p class="cover-by"><img src="../images/about-will-face.jpg" alt="" width="36" height="36">Made by Will to play with his family over the holidays</p>
         </div>
         <a class="cover-play" href="../bog-appetit/" aria-label="Play Bog Appétit!">Play</a>
       </div>
